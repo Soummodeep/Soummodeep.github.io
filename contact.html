@@ -174,9 +174,11 @@
             <img src="Infinity.png" alt="Infinity Logo" class="corner-logo">
         </header>
 
-        <form action="https://web3forms.com" method="POST">
+        <form action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="4fa845fa-88b0-4127-aa1a-de22cacf34ae">
             <input type="hidden" name="subject" value="New message from soummodeep.github.io">
+            <input type="hidden" name="redirect" value="https://soummodeep.github.io/contact.html">
+            <input type="checkbox" name="botcheck" style="display: none;">
 
             <label for="name">Name</label>
             <input id="name" name="name" type="text" placeholder="Your name" required>
