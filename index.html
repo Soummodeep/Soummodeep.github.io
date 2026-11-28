@@ -49,6 +49,32 @@
             border: 1px solid var(--border);
         }
 
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav a.active {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         header {
             display: flex;
             justify-content: space-between;
@@ -162,6 +188,11 @@
 <body>
 
     <main class="container">
+        <nav>
+            <a href="index.html" class="active">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
         <header>
             <div class="header-text">
                 <h1>Soummodeep Das</h1>
