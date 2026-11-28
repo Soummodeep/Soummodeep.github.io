@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soummodeep Das</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #5a6268;
+            --accent: #2563eb;
+            --border: #e9ecef;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --card-bg: #1e1e1e;
+                --text-main: #e4e6eb;
+                --text-muted: #a0a6ad;
+                --accent: #60a5fa;
+                --border: #2d2d2d;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.85rem;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+        }
+
+        .note {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-style: italic;
+            background: var(--bg-color);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .socials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.75rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .socials-grid li {
+            background: var(--bg-color);
+            padding: 0.65rem 0.9rem;
+            border-radius: 6px;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .socials-grid strong {
+            display: inline-block;
+            min-width: 85px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .secret {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>Soummodeep Das</h1>
+            <p class="subtitle">An unknown human trying to find his purpose in life.</p>
+        </header>
+
+        <section>
+            <h2>About</h2>
+            <p>Don't know much to say; not really good at intros, you know.</p>
+            <p>
+                I like math and participate in the Math Olympiad. I am from Bangladesh. 
+                I usually do proof-based math and am a student of <strong>OTIS-WEB</strong> by Evan Chen.
+            </p>
+        </section>
+
+        <section>
+            <h2>Some Achievements</h2>
+            <ul>
+                <li><strong>2nd Position</strong> at BdPhO 2026 in Category A</li>
+                <li><strong>1st Runner-up (16th)</strong> at BdMO 2026 in Junior Category <em>(I was expecting much better and was really sad when I found my results)</em></li>
+                <li><strong>1st Position</strong> at BdMO 2025 in Primary Category</li>
+            </ul>
+            <p class="note">All of them are national round results, as I couldn't care less about regionals.</p>
+        </section>
+
+        <section>
+            <h2>Socials</h2>
+            <ul class="socials-grid">
+                <li><strong>GitHub:</strong> <a href="https://github.com/Soummodeep" target="_blank" rel="noopener noreferrer">Soummodeep</a></li>
+                <li><strong>Telegram:</strong> <a href="https://t.me/computatrum_princeps_foederatum" target="_blank" rel="noopener noreferrer">computatrum_princeps_foederatum</a></li>
+                <li><strong>Discord:</strong> <code>computatrum_princeps_foederatum</code></li>
+                <li><strong>Mail:</strong> <a href="mailto:dsoumya452@gmail.com">dsoumya452@gmail.com</a></li>
+                <li><strong>AoPS:</strong> <a href="https://artofproblemsolving.com/community/user/Soummo" target="_blank" rel="noopener noreferrer">Soummo</a></li>
+                <li><strong>Instagram:</strong> <span class="secret">Can't tell you, it's a secret.</span></li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>
