@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head <link rel="icon" type="image/png" href="Infinity.png">
-
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soummodeep Das</title>
+    <!-- Browser tab icon (favicon) -->
+    <link rel="icon" type="image/png" href="Infinity.png">
     <style>
         :root {
             --bg-color: #f8f9fa;
@@ -16,7 +17,7 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            : root {
+            :root {
                 --bg-color: #121212;
                 --card-bg: #1e1e1e;
                 --text-main: #e4e6eb;
@@ -38,6 +39,7 @@
         }
 
         .container {
+            position: relative;
             max-width: 680px;
             width: 100%;
             background-color: var(--card-bg);
@@ -48,9 +50,25 @@
         }
 
         header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
             border-bottom: 1px solid var(--border);
             padding-bottom: 1.5rem;
             margin-bottom: 2rem;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .corner-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            border-radius: 10px;
+            flex-shrink: 0;
         }
 
         h1 {
@@ -132,14 +150,24 @@
             color: var(--text-muted);
             font-style: italic;
         }
+
+        @media (max-width: 480px) {
+            .corner-logo {
+                width: 44px;
+                height: 44px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <main class="container">
         <header>
-            <h1>Soummodeep Das</h1>
-            <p class="subtitle">An unknown human trying to find his purpose in life.</p>
+            <div class="header-text">
+                <h1>Soummodeep Das</h1>
+                <p class="subtitle">An unknown human trying to find his purpose in life.</p>
+            </div>
+            <img src="Infinity.png" alt="Infinity Logo" class="corner-logo">
         </header>
 
         <section>
