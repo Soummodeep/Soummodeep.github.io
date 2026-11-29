@@ -1,1 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Olympiad Guide | Soummodeep Das</title>
+    <!-- Browser tab icon (favicon) -->
+    <link rel="icon" type="image/png" href="Infinity.png">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #5a6268;
+            --accent: #2563eb;
+            --border: #e9ecef;
+            --blood-red: #dc2626;
+        }
 
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --card-bg: #1e1e1e;
+                --text-main: #e4e6eb;
+                --text-muted: #a0a6ad;
+                --accent: #60a5fa;
+                --border: #2d2d2d;
+                --blood-red: #ef4444;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .corner-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .blood-warning {
+            color: var(--blood-red);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-shadow: 0 0 10px rgba(220, 38, 38, 0.35);
+        }
+
+        .book-callout {
+            background: var(--bg-color);
+            padding: 0.85rem 1.15rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .book-callout ul {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        .note {
+            font-size: 0.95rem;
+            background: var(--bg-color);
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .corner-logo {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <div class="header-text">
+                <h1>Math Olympiad Guide</h1>
+                <p class="subtitle">Soummodeep Das</p>
+            </div>
+            <img src="Infinity.png" alt="Infinity Logo" class="corner-logo">
+        </header>
+
+        <article>
+            <p>
+                So, if you are reading this, you are probably someone who is new to math olympiads and wants to improve,
+                or else one of my friends (friends?) who are looking through what I wrote here. If it's the second case,
+                <span class="blood-warning">CLICK OFF THIS PAGE BEFORE I MAKE YOU CLICK OFF THIS PAGE</span>.
+            </p>
+
+            <p>
+                So, assuming they left, only the Math Olympiad beginners are left here. I will try to answer the
+                "Umm... I am new to math olympiads, I am testing stuff out, and I want to know how to start." question.
+            </p>
+
+            <p>
+                First of all, in math olympiads, the most important skill is <strong>the skill to self-study</strong>.
+                There are not many criteria to start math olympiads, but you must be able to read problems, write solutions,
+                think about problems, and try to solve them practically on your own. You can seek help from others, but you
+                must not fully rely on teachers to learn things in math olympiads. It is also important that you are
+                comfortable reading books, handouts, problem sets, etc.
+            </p>
+
+            <p>
+                So, assuming you do indeed meet the criteria, let's begin with the resources you should follow. These
+                resources and this guideline are nothing beyond my humble opinion, and they might be bad. But it's what I
+                did and think others should do. So, trust me at your own risk.
+            </p>
+
+            <p>
+                Before I start, all resources are ultimately born from <a href="https://artofproblemsolving.com" target="_blank" rel="noopener noreferrer">aops.com</a>;
+                it's not only a forum for math olympiads, it's <em>the</em> forum for math olympiads. Most problems from
+                all competitions are found there. You can post solutions and read solutions of other users who posted.
+            </p>
+
+            <p>First, I believe that:</p>
+
+            <div class="book-callout">
+                <ul>
+                    <li><strong>The Art and Craft of Problem-Solving</strong> by Paul Zeitz</li>
+                </ul>
+            </div>
+
+            <p>
+                is the optimal first math olympiad book. It was made to be easy to read, give you a good understanding
+                of what math is and what we really do in math olympiads, and grant you some beginner-level knowledge.
+            </p>
+
+            <p class="note">
+                <strong>While reading the book, solve only a subset of the problem set, rather than worrying about not being able to solve all the chapter-end questions.</strong>
+                In Math Olympiads, you solve a lot of problems, but even experts miss easy ones; you are a beginner, so don't worry.
+            </p>
+
+            <p>
+                Now, after you get a good understanding of this book, you shall move on to the next books. In math
+                olympiads, there are 4 main topics: Algebra, Number Theory, Geometry, and Combinatorics.
+            </p>
+
+            <h2>Geometry</h2>
+            <div class="book-callout">
+                <ul>
+                    <li><strong>Euclidean Geometry in Math Olympiads</strong> by Evan Chen</li>
+                </ul>
+            </div>
+            <p>
+                First, read this. This is a great book for getting started in geometry. It starts with the absolute
+                basics like angle chasing and slowly moves on to more advanced concepts like projective geometry. It's a
+                math olympiad classic. Read it to get started with geometry.
+            </p>
+
+            <h2>Combinatorics</h2>
+            <div class="book-callout">
+                <ul>
+                    <li><strong>An Exploration to Olympiad Combinatorics</strong> by Rushil Mathur</li>
+                </ul>
+            </div>
+            <p>
+                To get started with combinatorics, I recommend reading this. This book is great, beginner-friendly,
+                starts from basics like counting, and moves onto more advanced topics like Expected Value. New but great.
+            </p>
+
+            <h2>Number Theory</h2>
+            <div class="book-callout">
+                <ul>
+                    <li><strong>Modern Olympiad Number Theory</strong> by Aditya Khurmi</li>
+                </ul>
+            </div>
+            <p>
+                Get started with this—the best book for number theory. Starts from the very basics of Number Theory and
+                then moves onto much more advanced topics like Quadratic Reciprocity. Very beginner-friendly,
+                problem-oriented, and intuitive.
+            </p>
+
+            <h2>Algebra</h2>
+            <div class="book-callout">
+                <ul>
+                    <li><strong>Al-Jabr Higher Algebraic Yield</strong></li>
+                </ul>
+            </div>
+            <p>
+                A new book, but the best there is. Get started with algebra, and move on to get much better. It's the
+                best algebra book there is. It unifies a lot of weird stuff in it, definitely the first to be a book for
+                general olympiad Algebra.
+            </p>
+
+            <h2>Is This All?</h2>
+            <p>
+                Now, the question is... Is this all? No. In math olympiads, you will be doing a lot of resources. They
+                will gradually be revealed to you as you interact with math communities and math problems. There is a lot,
+                but going through them will not be hard, stressful, or annoying—<strong>IT WILL BE REALLY FUN BROOOOO</strong>.
+            </p>
+            <p>
+                Aside from doing math, browsing through and looking for resources is another part of math and you will
+                enjoy it. So, for now, BYE!!! I pray you become a better problem solver and I expect your prayers in
+                return.
+            </p>
+
+            <a href="index.html" class="back-link">&larr; Back to Home</a>
+        </article>
+    </main>
+
+</body>
+</html>
