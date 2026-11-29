@@ -84,17 +84,38 @@
             font-size: 1.05rem;
         }
 
-        .status-box {
+        .handout {
             background: var(--bg-color);
             padding: 1.25rem 1.5rem;
             border-radius: 8px;
             border-left: 3px solid var(--accent);
-            color: var(--text-main);
             margin-bottom: 1.75rem;
         }
 
-        .status-box p {
-            margin: 0;
+        .handout h2 {
+            margin: 0 0 0.75rem 0;
+            font-size: 1.2rem;
+        }
+
+        .download-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 0.55rem 0.85rem;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .download-link:hover {
+            background: var(--accent);
+            color: var(--card-bg);
         }
 
         .back-link {
@@ -129,8 +150,12 @@
         </header>
 
         <section>
-            <div class="status-box">
-                <p>I haven't really written any handouts yet, but I am making a few. Will add them later.</p>
+            <div class="handout">
+                <h2>Complex Bashing Problemset</h2>
+                <div class="download-links">
+                    <a href="handouts/complex_bash_pset/complex_bash_pset.tex" class="download-link" download>Download .tex template</a>
+                    <a href="handouts/complex_bash_pset/complex_bash_pset.pdf" class="download-link" download>Download PDF</a>
+                </div>
             </div>
             <a href="index.html" class="back-link">&larr; Back to Home</a>
         </section>
