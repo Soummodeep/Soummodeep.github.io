@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes | Soummodeep Das</title>
+    <!-- Browser tab icon (favicon) -->
+    <link rel="icon" type="image/png" href="Infinity.png">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #5a6268;
+            --accent: #2563eb;
+            --border: #e9ecef;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --card-bg: #1e1e1e;
+                --text-main: #e4e6eb;
+                --text-muted: #a0a6ad;
+                --accent: #60a5fa;
+                --border: #2d2d2d;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            position: relative;
+            max-width: 680px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .corner-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .intro {
+            margin-top: 0;
+            margin-bottom: 1.75rem;
+        }
+
+        .quotes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        blockquote.quote-card {
+            margin: 0;
+            background: var(--bg-color);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .quote-text {
+            margin: 0 0 0.45rem 0;
+            font-size: 1rem;
+        }
+
+        .dialogue {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.45rem 0;
+        }
+
+        .dialogue li {
+            margin-bottom: 0.25rem;
+        }
+
+        .dialogue li:last-child {
+            margin-bottom: 0;
+        }
+
+        .quote-author {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .corner-logo {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <div class="header-text">
+                <h1>Quotes</h1>
+                <p class="subtitle">Soummodeep Das</p>
+            </div>
+            <img src="Infinity.png" alt="Infinity Logo" class="corner-logo">
+        </header>
+
+        <section>
+            <p class="intro">
+                These are some random quotes I decided to add for fun. If you have more suggestions, please 
+                <a href="mailto:dsoumya452@gmail.com">email me</a>.
+            </p>
+
+            <div class="quotes-list">
+                <blockquote class="quote-card">
+                    <p class="quote-text">"Knowledge is power but you are powerless if you have knowledge but you do not acknowledge it."</p>
+                    <cite class="quote-author">— Royce Da 5'9</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"Moving Points: Moving Your Points from 7 to 0"</p>
+                    <cite class="quote-author">— Krishna P.</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"7 minutes. 7 minutes is all I can spare to play with you"</p>
+                    <cite class="quote-author">— Albert Wesker</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"The Hardest Choices Require the Strongest Wills"</p>
+                    <cite class="quote-author">— Thanos</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"There is nothing we can do"</p>
+                    <cite class="quote-author">— (I don't know; I forgot who said that)</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"What is a high tier human to a low tier God?"</p>
+                    <cite class="quote-author">— The Debt God</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"Geo is just 3-variable inequalities but easier."</p>
+                    <cite class="quote-author">— Alexandar Wang from MOP</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p class="quote-text">"Algebra Mains are better than the Geo mains by the AM-GM inequality"</p>
+                    <cite class="quote-author">— Ali from MOP</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <ul class="dialogue">
+                        <li><strong>Royce:</strong> "Are you two in line?"</li>
+                        <li><strong>Razzi:</strong> "Any two people form a line."</li>
+                    </ul>
+                    <cite class="quote-author">— MOP</cite>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <ul class="dialogue">
+                        <li><strong>Vincent:</strong> "Will the field trip groups be abelian?"</li>
+                        <li><strong>Evan:</strong> "Yes, they have at most five people. Also, you're commuting."</li>
+                    </ul>
+                    <cite class="quote-author">— MOP</cite>
+                </blockquote>
+            </div>
+
+            <a href="index.html" class="back-link">&larr; Back to Home</a>
+        </section>
+    </main>
+
+</body>
+</html>
