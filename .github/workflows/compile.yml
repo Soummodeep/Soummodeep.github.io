@@ -1,34 +1,29 @@
-name: Build Handout PDF
+name: Compile LaTeX to PDF
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    paths:
+      - '**.tex' # Triggers whenever a .tex file is updated
 
 jobs:
   build_latex:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile handout
+      - name: Compile LaTeX document
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: handouts/complex_bash_pset/complex_bash_pset.tex
+          root_file: path/to/your/source.tex # Change to your .tex file path
 
-      - name: Upload compiled PDF
-        uses: actions/upload-artifact@v4
-        with:
-          name: complex-bash-pset
-          path: handouts/complex_bash_pset/complex_bash_pset.pdf
+      - name: Move and rename PDF
+        run: |
+          mkdir -p output_folder
+          mv path/to/your/source.pdf output_folder/custom_name.pdf
 
-      - name: Publish compiled PDF
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Commit and push PDF
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Build handout PDF from LaTeX source"
-          file_pattern: handouts/complex_bash_pset/complex_bash_pset.pdf
+          commit_message: "Update compiled PDF"
+          file_pattern: output_folder/custom_name.pdf
