@@ -1,37 +1,44 @@
-name: Compile Handouts
+name: Compile Handouts LaTeX
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - 'handouts/**/*.tex'
-      - 'handouts/.gitignore'
-      - '.github/workflows/compile.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'handouts/**/*.tex'
-      - 'handouts/.gitignore'
-      - '.github/workflows/compile.yml'
+
+permissions:
+  contents: write
 
 jobs:
-  build_latex:
+  build-latex:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile handouts
-        uses: xu-cheng/latex-action@v4
-        with:
-          root_file: handouts/**/*.tex
-          work_in_root_file_dir: true
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended latexmk
 
-      - name: Publish compiled PDFs
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Build handout PDFs from LaTeX sources"
-          file_pattern: handouts
+      - name: Compile all .tex files in handouts
+        run: |
+          find handouts -name "*.tex" | while read -r texfile; do
+            dir=$(dirname "$texfile")
+            file=$(basename "$texfile")
+            echo "Compiling $texfile..."
+            (cd "$dir" && latexmk -pdf -interaction=nonstopmode "$file")
+            # Clean up auxiliary build files (.aux, .log, .fls, .fdb_latexmk)
+            (cd "$dir" && latexmk -c "$file")
+          done
+
+      - name: Commit and push compiled PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add handouts/**/*.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-compile handout PDFs"
+            git push
+          fi
