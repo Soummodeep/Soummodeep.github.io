@@ -1,49 +1,52 @@
-name: Compile Handouts LaTeX
+name: Compile Handouts
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'handouts/**/*.tex'
-
-permissions:
-  contents: write
+      - 'handouts/.gitignore'
+      - '.github/workflows/compile.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'handouts/**/*.tex'
+      - 'handouts/.gitignore'
+      - '.github/workflows/compile.yml'
 
 concurrency:
   group: compile-handouts-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build-latex:
+  build_latex:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Install TeX Live
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended latexmk
+      - name: Compile handouts
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: handouts/**/*.tex
+          work_in_root_file_dir: true
 
-      - name: Compile all .tex files in handouts
-        run: |
-          find handouts -name "*.tex" | while read -r texfile; do
-            dir=$(dirname "$texfile")
-            file=$(basename "$texfile")
-            echo "Compiling $texfile..."
-            (cd "$dir" && latexmk -pdf -interaction=nonstopmode "$file")
-            # Clean up auxiliary build files (.aux, .log, .fls, .fdb_latexmk)
-            (cd "$dir" && latexmk -c "$file")
-          done
-
-      - name: Commit and push compiled PDFs
+      - name: Pull latest changes before pushing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add handouts/**/*.pdf
-          if ! git diff --cached --quiet; then
-            git commit -m "Auto-compile handout PDFs"
-            git pull --rebase origin main
-            git push
-          fi
+          git stash --include-untracked
+          git pull --rebase origin main
+          git stash pop
+
+      - name: Publish compiled PDFs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build handout PDFs from LaTeX sources"
+          file_pattern: handouts
