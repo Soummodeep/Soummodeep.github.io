@@ -3,13 +3,13 @@ set -e
 
 echo "Checking for updated LaTeX handouts..."
 
-find handouts -type f -name "*.tex" | while read -r texfile; do
+find . -type f -name "*.tex" | while read -r texfile; do
     dir=$(dirname "$texfile")
     base=$(basename "$texfile" .tex)
     pdffile="$dir/$base.pdf"
 
     # Only compile if the PDF doesn't exist or the .tex file was modified more recently
-    if [ ! -f "$pdffile" ] || [ "$texfile" -nt "$pdffile" ]; then
+    if [ ! -s "$pdffile" ] || [ "$texfile" -nt "$pdffile" ]; then
         echo "Compiling $texfile..."
         (
             cd "$dir"
