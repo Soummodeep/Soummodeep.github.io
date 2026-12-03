@@ -3,18 +3,80 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{xcolor}
 \newtheorem{problem}{Problem}
-
 \title{Bary Bashing Problemset}
 \author{Soumyadeep Das}
 \date{November 2026}
-
 \begin{document}
-
 \maketitle
-
 These are some problems that can be solved using barycentric coordinates, in order of increasing difficulty.
 I have not given you the sources for each problem, since giving the sources will influence you to be lazy and not solve the problem. So, actually try to solve the problems. If you want to know the source, just contact me at \texttt{soummodeep0@gmail.com} or any of my other socials. (I am unemployed as hell)
-
 \section{Problems}
+
+\begin{problem}
+Let $ABC$ be a triangle and let $\omega$ be its incircle. Denote by $D_1$ and $E_1$ the points where $\omega$ is tangent to sides $BC$ and $AC$, respectively. Denote by $D_2$ and $E_2$ the points on sides $BC$ and $AC$, respectively, such that $CD_2=BD_1$ and $CE_2=AE_1$, and denote by $P$ the point of intersection of segments $AD_2$ and $BE_2$. Circle $\omega$ intersects segment $AD_2$ at two points, the closer of which to the vertex $A$ is denoted by $Q$. Prove that $AQ=D_2P$.
+\end{problem}
+
+\begin{problem}
+Let $O_a$ be the center of the square inscribed in acute triangle $ABC$ with two vertices of the square on side $BC$. Thus one of the two remaining vertices of the square is on side $AB$ and the other is on $AC$. Points $O_b$ and $O_c$ are defined in a similar way for inscribed squares with two vertices on sides $CA$ and $AB$, respectively. Prove that lines $AO_a$, $BO_b$, $CO_c$ are concurrent.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be an acute triangle with $AB<AC$, and let $D$ and $E$ be points on side $BC$ such that $BD=CE$ and $D$ lies between $B$ and $E$. Suppose there exists a point $P$ inside $ABC$ such that $PD\parallel AE$ and $\angle PAB=\angle EAC$. Prove that $\angle PBA=\angle PCA$.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be an acute, scalene triangle, and let $M$, $N$, and $P$ be the midpoints of $BC$, $CA$, and $AB$, respectively. Let the perpendicular bisectors of $AB$ and $AC$ intersect ray $AM$ in points $D$ and $E$ respectively, and let lines $BD$ and $CE$ intersect in point $F$ inside triangle $ABC$. Prove that points $A$, $N$, $F$, and $P$ all lie on one circle.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be a triangle and let $D$ be a point on the segment $BC$, $D\neq B$ and $D\neq C$. The circle $ABD$ meets the segment $AC$ again at an interior point $E$. The circle $ACD$ meets the segment $AB$ again at an interior point $F$. Let $A'$ be the reflection of $A$ in the line $BC$. The lines $A'C$ and $DE$ meet at $P$, and the lines $A'B$ and $DF$ meet at $Q$. Prove that the lines $AD$, $BP$ and $CQ$ are concurrent (or all parallel).
+\end{problem}
+
+\begin{problem}
+Given triangle $ABC$, the point $J$ is the centre of the excircle opposite the vertex $A$. This excircle is tangent to the side $BC$ at $M$, and to the lines $AB$ and $AC$ at $K$ and $L$, respectively. The lines $LM$ and $BJ$ meet at $F$, and the lines $KM$ and $CJ$ meet at $G$. Let $S$ be the point of intersection of the lines $AF$ and $BC$, and let $T$ be the point of intersection of the lines $AG$ and $BC$. Prove that $M$ is the midpoint of $ST$.
+\end{problem}
+
+\begin{problem}
+Let $R$ and $S$ be different points on a circle $\Omega$ such that $RS$ is not a diameter. Let $\ell$ be the tangent line to $\Omega$ at $R$. Point $T$ is such that $S$ is the midpoint of the line segment $RT$. Point $J$ is chosen on the shorter arc $RS$ of $\Omega$ so that the circumcircle $\Gamma$ of triangle $JST$ intersects $\ell$ at two distinct points. Let $A$ be the common point of $\Gamma$ and $\ell$ that is closer to $R$. Line $AJ$ meets $\Omega$ again at $K$. Prove that the line $KT$ is tangent to $\Gamma$.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be a triangle. Choose a point $P$ in its interior. Let $\omega_1$ be a circle passing through $B$ and $P$ and $\omega_2$ be a circle passing through $C$ and $P$ so that the other point of intersection of the two circles lies on $AP$. Let $\omega_1$ and $\omega_2$ intersect side $BC$ at $X$ and $Y$, respectively. Denote by $Z$ the intersection of $BX$ and $CY$, and $W$ the intersection of $CX$ and $BY$. Show that $AW=AZ$.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be a triangle with circumcircle $\Gamma$, circumcenter $O$, and orthocenter $H$. Assume that $AB\neq AC$ and $\angle A\neq 90^\circ$. Let $M$ and $N$ be the midpoints of $AB$ and $AC$, respectively, and let $E$ and $F$ be the feet of the altitudes from $B$ and $C$ in $\triangle ABC$, respectively. Let $P$ be the intersection point of line $MN$ with the tangent line to $\Gamma$ at $A$. Let $Q$ be the intersection point, other than $A$, of $\Gamma$ with the circumcircle of $\triangle AEF$. Let $R$ be the intersection point of lines $AQ$ and $EF$. Prove that $PR\perp OH$.
+\end{problem}
+
+\begin{problem}
+Let $ABC$ be an acute-angled triangle with $AB\neq AC$. Let $H$ be the orthocenter of triangle $ABC$, and let $M$ be the midpoint of the side $BC$. Let $D$ be a point on the side $AB$ and $E$ a point on the side $AC$ such that $AD=AE$ and the points $D$, $H$, $E$ are collinear. Prove that the line $HM$ is perpendicular to the common chord of the circumcircles of triangle $BHD$ and triangle $CHE$.
+\end{problem}
+
+\begin{problem}
+Acute triangle $ABC$ is inscribed in circle $\omega$. Let $H$ and $O$ denote its orthocenter and circumcenter, respectively. Let $M$ and $N$ be the midpoints of sides $AB$ and $AC$, respectively. Rays $MH$ and $NH$ meet $\omega$ at $P$ and $Q$, respectively. Lines $MN$ and $PQ$ meet at $R$. Prove that $OA\perp RA$.
+\end{problem}
+
+\begin{problem}
+(ISL 2011 G2) Let $A_1A_2A_3A_4$ be a non-cyclic quadrilateral. Let $O_1$ and $r_1$ be the circumcenter and the circumradius of the triangle $A_2A_3A_4$. Define $O_2,O_3,O_4$ and $r_2,r_3,r_4$ in a similar way. Prove that
+\[
+\frac{1}{O_1A_1^2-r_1^2}+\frac{1}{O_2A_2^2-r_2^2}+\frac{1}{O_3A_3^2-r_3^2}+\frac{1}{O_4A_4^2-r_4^2}=0.
+\]
+\end{problem}
+
+\section{\textcolor{red}{\textbf{Final Boss!}}}
+
+\begin{problem}
+
+(USA TST 2016/2) Let $ABC$ be a triangle with incenter $I$ and $A$-excenter $I_A$. Let the incircle touch $BC$, $CA$, $AB$ at $D$, $E$, $F$ respectively, and let the $A$-excircle touch the line $BC$ at $X$. Let $P$ be the second intersection of the circumcircle of $\triangle AEF$ with the circumcircle of $\triangle ABC$ (other than $A$). Prove that the lines $PX$, $DI_A$, and $EI_A$ are concurrent.
+\end{problem}
+
+\begin{problem}
+(ISL 2016 G7) Let $ABC$ be a triangle with circumcircle $\Omega$. Let the tangents to $\Omega$ at $B$ and $C$ meet at $T$. Let the $A$-excircle touch $BC$ at $D$, and the lines $AB$, $AC$ at $E$, $F$ respectively. Let the second intersection of $EF$ with $\Omega$ be $S$. Prove that the lines $AS$, $TD$, and the $A$-symmedian of $\triangle ABC$ are concurrent.
+\end{problem}
+
+\vspace{1em}
+If you want hints for the problems, then you can email me at \texttt{soummodeep0@gmail.com}. Or, any of my socials, really. It's not like I have a job.
+
+
 
 \end{document}
