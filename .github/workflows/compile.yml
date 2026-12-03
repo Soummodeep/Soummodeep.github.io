@@ -5,12 +5,14 @@ on:
     branches: [main]
     paths:
       - 'handouts/**/*.tex'
+      - 'handouts/evan.sty'
       - 'handouts/.gitignore'
       - '.github/workflows/compile.yml'
   pull_request:
     branches: [main]
     paths:
       - 'handouts/**/*.tex'
+      - 'handouts/evan.sty'
       - 'handouts/.gitignore'
       - '.github/workflows/compile.yml'
 
@@ -31,6 +33,8 @@ jobs:
 
       - name: Compile handouts
         uses: xu-cheng/latex-action@v4
+        env:
+          TEXINPUTS: "${{ github.workspace }}/handouts//:"
         with:
           root_file: handouts/**/*.tex
           work_in_root_file_dir: true
