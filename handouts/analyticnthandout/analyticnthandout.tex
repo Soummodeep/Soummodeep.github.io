@@ -1,21 +1,25 @@
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{cleveref}
+% evan already loads xcolor, enumitem and cleveref, so they are not repeated.
 
-\providecommand{\one}{{\operatorname{1}}}
-\renewcommand{\id}{\operatorname{id}}
+% --- Local macros (not provided by evan.sty) ---
+\newcommand{\one}{\mathbf{1}}                      % the constant function 1
+\providecommand{\key}[1]{\textbf{\color{red!70!black}#1}}
+\newenvironment{intuition}
+  {\par\smallskip\noindent\textbf{\color{green!40!black}Intuition.}\ }
+  {\par\smallskip}
 
 \title{Analytic Number Theory in Olympiads}
-\author{Soummodeep Das}
+\author{Soumodeep Das}
 \date{December 2026}
 
 \begin{document}
 
 \maketitle
 
+%==============================================================================
 \section{What is analytic NT really?}
+%==============================================================================
 You have probably tried problems where you use size in different expressions of
 an equation to find out where you can find something.
 
@@ -23,16 +27,16 @@ Well, Analytic NT is basically that, but much more sophisticated.
 You ultimately bound growth rates of \vocab{functions} to solve some problems,
 and use a lot of intricate tricks to do so.
 
-In other words, Elementary number theory proves \emph{exact} statements.
+In other words, elementary number theory proves \emph{exact} statements.
 Analytic number theory proves \emph{approximate} statements.
 
-\textbf{\textcolor{red}{But, how would you explain pain to someone who never
-experienced pain without giving them pain?}}
-Now, this is just an analogy. Analytic NT is not pain, its really fun.
+\textbf{\textcolor{red}{But how would you explain pain to someone who has never
+experienced pain, without giving them pain?}}
+Now, this is just an analogy. Analytic NT is not pain, it's really fun.
 
-So, I will let you experience some powers of Analytic NT.
+So, I will let you experience some of the power of Analytic NT.
 Let's start with a cute problem that gives you a good understanding of what
-Analytic NT is really about. But before that, learn these two definitions.
+Analytic NT is really about. But before that, learn these definitions.
 
 \begin{definition}[Asymptotic Notation]
   Let $f$ and $g$ be functions defined on some unbounded subset of the positive
@@ -59,6 +63,11 @@ Analytic NT is really about. But before that, learn these two definitions.
     For example, $x \log x = o(x^2)$ because
     $\lim_{x \to \infty} \frac{x \log x}{x^2} = \lim_{x \to \infty} \frac{\log x}{x} = 0$.
     Unlike Big-O, little-o is strict in growth: $x^2 = o(x^2)$ is false.
+
+    \item \vocab{Vinogradov notation}: $f \ll g$ is another way to write
+    $f = O(g)$, and $f \asymp g$ means both $f \ll g$ and $g \ll f$.
+    A subscript, as in $O_s(\cdot)$, means the implied constant may depend on
+    $s$.
   \end{itemize}
 \end{definition}
 
@@ -72,8 +81,8 @@ Analytic NT is really about. But before that, learn these two definitions.
   interesting.
 
   First consider $p^2 \mid n^2+1$, where $p$ is prime. We get
-  $n^2 \equiv -1 \pmod p$, so $-1$ is a quadratic residue modulo $p$. By
-  Fermat's little theorem (Euler's criterion), we get
+  $n^2 \equiv -1 \pmod p$; in particular $p \nmid n$. By Fermat's little
+  theorem,
   \[
     (-1)^{\frac{p-1}{2}} \equiv \left(n^2\right)^{\frac{p-1}{2}}
     = n^{p-1} \equiv 1 \pmod p,
@@ -83,21 +92,17 @@ Analytic NT is really about. But before that, learn these two definitions.
   (Also $p=2$ is impossible, since $n^2+1\equiv 1$ or $2 \pmod 4$. So only odd
   primes $p \equiv 1 \pmod 4$ can ever show up.)
 
-  Now consider primes $p \equiv 1 \pmod 4$. Observe that for any $x > 0$, we
-  have
+  Now consider primes $p \equiv 1 \pmod 4$. For any $x > 0$, we have
   \[
     \#\{ n \le x \mid n^2 \equiv -1 \pmod{p^2} \}
     \le \frac{2}{p^2} x + 2,
   \]
   since there are at most two residue classes of $n \pmod{p^2}$ satisfying
-  $n^2 \equiv -1 \pmod{p^2}$, and any interval of length $x$ contains at most
-  $\frac{x}{p^2} + 1$ full blocks of length $p^2$.
+  $n^2 \equiv -1 \pmod{p^2}$, and each residue class mod $p^2$ contains at most
+  $\frac{x}{p^2} + 1$ integers in $[1, x]$.
 
   Now call $n \le x$ \emph{bad} if $p^2 \mid n^2+1$ for \emph{some} prime $p$.
-  Be careful here, this is the one place where it is easy to cheat yourself:
-  we cannot just look at primes up to a fixed cutoff $B$, because $n^2+1$ is
-  squarefree only if \emph{every} prime square fails to divide it. Luckily, the
-  primes that matter are not unbounded: if $p^2 \mid n^2+1$ then
+  If $p^2 \mid n^2+1$ then
   $p^2 \le n^2+1 < (n+1)^2$, so $p \le n \le x$. So we only need the primes
   $p \equiv 1 \pmod 4$ with $p \le x$. Summing the bound above over them
   (a union bound), the number of bad $n \le x$ is at most
@@ -117,34 +122,36 @@ Analytic NT is really about. But before that, learn these two definitions.
   the second part is at most $x/2$.
 
   Thus the number of bad $n \le x$ is at most $0.65x$, and at least $0.35x$ of
-  the integers $n \le x$ have $n^2+1$ squarefree. Since $0.35x \to \infty$,
-  there are infinitely many positive integers $n$ for which $n^2+1$ is
-  squarefree.
-
-  (If you want to flex: once we prove Chebyshev's bound later, the number of
-  primes up to $x$ is only $O(x/\log x) = o(x)$, and the same argument gives that
-  more than $85\%$ of the $n \le x$ are good. But we do not even need it, and
-  that is the whole point: a crude count is enough.)
+  the integers $n \le x$ have $n^2+1$ squarefree. Since $0.35x \to \infty$ as
+  $x \to \infty$, there are infinitely many positive integers $n$ for which
+  $n^2+1$ is squarefree.
 \end{soln}
 
 Now, this problem was 2015 China TST 3 P3. We just solved a problem of that
 level using such trivial playing around. That, right there, is how powerful
 Analytic NT can be in Olympiads. It is also obvious that this is quite fun, lol.
 
-Since I have convinced you to stick around with this handout up to now,
-I am going to throw some more notations and definitions on you.
-Don't try to overdo or memorize them, just go through them peacefully.
-
+%==============================================================================
 \section{Arithmetic functions}
 \label{sec:arith}
+%==============================================================================
 
 \begin{definition}[Arithmetic and Multiplicative Functions]
   An \vocab{arithmetic function} is a function $f \colon \NN \to \CC$.
   It is \vocab{multiplicative} if $f(1) = 1$ and $f(mn) = f(m)f(n)$ whenever
   $\gcd(m,n) = 1$, and \vocab{completely multiplicative} if $f(mn) = f(m)f(n)$
-  for \emph{all} $m, n \in \NN$ (with $f(1) = 1$).
+  for \emph{all} $m, n \in \NN$ (with $f(1) = 1$). It is \vocab{additive} if
+  $f(mn)=f(m)+f(n)$ whenever $\gcd(m,n)=1$.
 \end{definition}
 
+You already know a lot of arithmetic functions. For example, $f(n)=n$, written
+$\id$ and called the identity function, is completely multiplicative. Euler's
+totient function $\varphi$ is multiplicative but \emph{not} completely
+multiplicative.
+
+Now, I will give you a list of a few important functions that you will need
+later on for analytic number theory. Take each of them slowly, since you will
+indeed need them later.
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lp{7.2cm}l@{}}
@@ -159,8 +166,8 @@ Don't try to overdo or memorize them, just go through them peacefully.
   $\tau(n)$ (also $d(n)$) & number of divisors of $n$ & mult. \\
   $\sigma(n)$ & sum of divisors of $n$ & mult. \\
   $\lambda(n)$ (Liouville) & $(-1)^{\Omega(n)}$ & completely mult. \\
-  $\omega(n)$, $\Omega(n)$ & number of prime factors without / with multiplicity &
-  additive \\
+  $\omega(n)$, $\Omega(n)$ & number of prime factors without / with
+  multiplicity & additive \\
   $\Lambda(n)$ (von Mangoldt) & $\log p$ if $n = p^k$ with $k \ge 1$; $0$
   otherwise & neither \\
   \hline
@@ -182,14 +189,21 @@ $\Lambda$ neither).
   to do it, then re-read the handout.
 \end{proof}
 
-I get it, this was a lot of things, thrown at you at once, kind of intended it
+I get it, this was a lot of things thrown at you at once. I kind of intended it
 to be so, but most of them are something you've worked with before. For the new
-functions, don't worry too much, you can always come back if you forgot, so no
-need to memorize really.
+functions, don't worry too much, you can always come back if you forget.
 
-But, I am going to throw something really interesting next.
+\begin{exercise}
+  Prove that each function in the table above is multiplicative or completely
+  multiplicative (depending on its type), and evaluate these functions at a few
+  different values.
+\end{exercise}
 
-\section{Dirichlet Convolution}
+I am going to throw something really interesting at you next.
+
+%==============================================================================
+\section{Dirichlet convolution}
+%==============================================================================
 
 \begin{definition}[Dirichlet Product]
   The \vocab{Dirichlet product} of arithmetic functions $f, g$ is
@@ -211,25 +225,32 @@ For arithmetic functions $f,g,h$:
 \end{proposition}
 
 \begin{proof}
-  These are rather trivial, left as an exercise to the reader.
+  The first three are rather trivial, left as an exercise to the reader.
   Alright, maybe I can just show you the proof for the fourth item.
-  So, if $d$ divides $mn$, then $d = d_1 d_2$ where $d_1 \mid m$ and
-  $d_2 \mid n$, and then you have $\gcd(d_1, d_2) = 1$ as they divide $m, n$
-  respectively and $\gcd(m, n) = 1$.
-
-  Now, finally,
-  \[
+  Clearly $(f*g)(1)=f(1)g(1)=1$. Now let $\gcd(m,n)=1$. If $d$ divides $mn$,
+  then $d = d_1 d_2$ for a unique pair with $d_1 \mid m$ and $d_2 \mid n$, and
+  $\gcd(d_1, d_2) = 1$ as they divide $m, n$ respectively. Likewise
+  $\gcd\!\left(\frac m{d_1},\frac n{d_2}\right)=1$. Using multiplicativity of
+  $f$ and $g$ on these coprime pairs,
+  \begin{align*}
     (f*g)(mn)
-    = \sum_{d_1 \mid m} \sum_{d_2 \mid n}
+    &= \sum_{d_1 \mid m} \sum_{d_2 \mid n}
       f(d_1 d_2)\, g\!\left(\tfrac{m}{d_1} \cdot \tfrac{n}{d_2}\right)
-    = \Bigl(\sum_{d_1 \mid m} f(d_1) g\!\left(\tfrac{m}{d_1}\right)\Bigr)
-      \Bigl(\sum_{d_2 \mid n} f(d_2) g\!\left(\tfrac{n}{d_2}\right)\Bigr).\qedhere
-  \]
+    = \sum_{d_1 \mid m} \sum_{d_2 \mid n}
+      f(d_1)f(d_2)\, g\!\left(\tfrac{m}{d_1}\right) g\!\left(\tfrac{n}{d_2}\right)\\
+    &= \Bigl(\sum_{d_1 \mid m} f(d_1) g\!\left(\tfrac{m}{d_1}\right)\Bigr)
+      \Bigl(\sum_{d_2 \mid n} f(d_2) g\!\left(\tfrac{n}{d_2}\right)\Bigr)
+    = (f*g)(m)\,(f*g)(n).\qedhere
+  \end{align*}
 \end{proof}
 
-Now, experts will recognize the fact that the multiplicative functions form a group under the operation of dirichlet product with $\delta$ as the identity. But, beginners who don't know what I mean, please forget I ever said anything at all.
+Now, experts will recognize that the multiplicative functions form a group under
+the Dirichlet product with $\delta$ as the identity. But beginners who don't know
+what I mean, please forget I ever said anything at all.
 
-The dirichlet product helps you deal with \vocab{A Lot Of Sums and Identities}. For example, we have a lot of relations between functions, that we can write out very simply using $*$.
+The Dirichlet product helps you deal with \vocab{a lot of sums and identities}.
+For example, we have a lot of relations between functions that we can write out
+very simply using $*$.
 
 \begin{proposition}[Some properties of functions with Dirichlet product]
 \label{prop:identities}
@@ -241,15 +262,17 @@ The dirichlet product helps you deal with \vocab{A Lot Of Sums and Identities}. 
 \end{walk}
 \end{proposition}
 
-The first one is particularly useful even though it is not hard to prove.
+The first one is particularly useful even though it is not hard to prove: for
+$n>1$ with $k$ distinct prime factors, $\sum_{d\mid n}\mu(d)=\sum_{j=0}^{k}\binom kj(-1)^j=0$.
 The last one is also pretty useful, so I will prove it. The rest are just
-writing up the sums with $*$.
+writing up the sums with $*$. But try to prove each of these properties before
+seeing what I did.
 
-\begin{proof}
+\begin{proof}[Proof of $\varphi * \one = \id$]
   For $n = 1$, $(\varphi * \one)(1) = \varphi(1)\one(1) = 1 = \id(1)$. Now take
-  $n = \prod_{i=1}^{k} p_i^{e_i} > 1$ in prime factorization. Since $\varphi$ and
-  $\one$ are multiplicative, so is $\varphi * \one$, and every divisor $d \mid n$
-  has the form $d = \prod_{i=1}^{k} p_i^{f_i}$ with $0 \le f_i \le e_i$. Thus,
+  $n = \prod_{i=1}^{k} p_i^{e_i} > 1$ in prime factorization. Every divisor
+  $d \mid n$ has the form $d = \prod_{i=1}^{k} p_i^{f_i}$ with
+  $0 \le f_i \le e_i$, and $\varphi$ is multiplicative. Thus,
   \[
     (\varphi * \one)(n)
     = \sum_{d \mid n} \varphi(d)
@@ -278,19 +301,20 @@ Now, using these new tools, we can actually solve a lot of problems.
 Define $F(n)=\sum_{d \mid n} f(d)$.
 Show that $f(n)=\sum_{d \mid n} F(d)\mu\!\left(\frac{n}{d}\right)$.
 \end{example}
-This is quite easy if you know Dirichlet product. So, come here and try to solve it.
+This is quite easy if you know the Dirichlet product. So, come here and try to
+solve it.
 
 \begin{proof}
-Obviously, rewrite the statement as $F = f * \one$ and we have to show
-$f = F * \mu$.
-To do that, first we know
+Obviously, rewrite the statement as $F = f * \one$; we have to show
+$f = F * \mu$. To do that, note
 \[
   F * \mu = (f * \one) * \mu = f * (\one * \mu) = f * \delta = f.
 \]
 Bang.
 \end{proof}
 
-There are a lot of relationships with Dirichlet convolutions that you can show quite easily, and this helps you evaluate a lot of sums.
+There are a lot of relationships with Dirichlet convolutions that you can show
+quite easily, and this helps you evaluate a lot of sums.
 
 For example, you can show this:
 
@@ -308,7 +332,7 @@ Try it before seeing the solution.
 Define the right-hand side as $f(n)$. We will show that
 $f * \one = \delta$, and therefore by M\"obius inversion, $f = \mu$.
 
-By definition of Dirichlet convolution, we have
+By definition of Dirichlet convolution (and reindexing $d \mapsto n/d$), we have
 \[
   (f * \one)(n)
   = \sum_{d \mid n} \sum_{\substack{1 \le k \le d \\ \gcd(k,d)=1}}
@@ -336,18 +360,32 @@ Applying M\"obius inversion gives $f = \delta * \mu = \mu$, completing the
 proof.
 \end{proof}
 
-Now, it seems quite powerful, doesn't it?
+Now, it seems quite powerful, doesn't it? That one was a bit heavy, so here is a
+gentler one next.
 
-Well, now I will show you an even more powerful tool for
-evaluating sums.
+\begin{example}
+Prove that
+\[
+    \sum_{d \mid n} \tau(d)\varphi\left(\frac{n}{d}\right) = \sigma(n).
+\]
+\end{example}
 
-This is called the \vocab{Convolution Method}.
+\begin{proof}
+The left-hand side is the Dirichlet convolution $(\tau * \varphi)(n)$. Now,
+\[
+    \tau * \varphi = (\one * \one) * \varphi = \one * (\one * \varphi) = \one * \id = \sigma. \qedhere
+\]
+\end{proof}
+Bang. We have done it. That, my friends, is how powerful our Dirichlet product is.
+
+Well, now I will show you an even more powerful tool for evaluating sums,
+because why not? This is called the \vocab{Convolution Method}.
 
 \begin{lemma}[Convolution Method]
 \label{lem:conv-method}
 \[
   \sum_{n \le x} (f * g)(n)
-  = \sum_{d \le x} f(d) \sum_{m \le \frac{x}{d}} g(m)
+  = \sum_{d \le x} f(d) \sum_{m \le \frac{x}{d}} g(m).
 \]
 \end{lemma}
 
@@ -357,149 +395,172 @@ This is called the \vocab{Convolution Method}.
   = \sum_{n \le x} \sum_{md=n} f(d)g(m)
   = \sum_{md \le x} f(d)g(m)
   = \sum_{d \le x} f(d) \sum_{m \le \frac{x}{d}} g(m).
+  \qedhere
 \]
 \end{proof}
 
 Now, this simple trick is really powerful if you know how to use it.
-
 So, I will show you how to use it, just a little bit.
 
-\begin{example}[Squarefree integers on average]
+\begin{example}
 \label{ex:squarefree}
-Prove that the number of squarefree integers in $\{1, \dots, x\}$ is
-$cx + O(\sqrt{x})$ for some constant $c$, and find $c$.
+Prove that the number of squarefree integers in $\{1,\dots,\floor{x}\}$ is
+$cx+O(\sqrt x)$, and find $c$.
 \end{example}
-
 \begin{proof}
-We need a function that detects whether an integer is squarefree.
-Fortunately, the M\"obius function returns $0$ if the number is not
-squarefree, and $1$ or $-1$ when it is squarefree.
-So, it suffices to estimate
+$\mu^2(n)$ is $1$ if $n$ is squarefree and $0$ otherwise, so we need
+$F(x)=\sum_{n\le x}\mu^2(n)$.
+
+Put $g=\mu^2*\mu$, so $\mu^2=g*\one$. Then $g$ is multiplicative and
+$g(p^e)=\sum_{u+v=e}\mu^2(p^u)\mu(p^v)$. If $e\ge3$, each term has $u\ge2$ or
+$v\ge2$ and vanishes. Also $g(p)=-1+1=0$ and $g(p^2)=\mu^2(p)\mu(p)=-1$. Hence
 \[
-  F(x) = \sum_{n \le x} \mu^2(n).
+  g(n)=\begin{cases}\mu(\sqrt n)&n\text{ is a square},\\0&\text{otherwise}.\end{cases}
 \]
-We can do this using the Convolution Method.
-Define $g = \mu^2 * \mu$ so that $\mu^2 = g * \one$.
-By the multiplicative property of the Dirichlet product, $g$ is
-multiplicative. Consider $(\mu^2 * \mu)(p^e)$ for some prime $p$ and
-exponent $e \ge 1$.
-If $e \ge 3$, we get $g(p^e) = \sum_{u+v=e} \mu^2(p^u) \mu(p^v)$, and in
-every term either $u \ge 2$ or $v \ge 2$, so every summand vanishes.
-If $e = 1$, $g(p) = \mu^2(1)\mu(p) + \mu^2(p)\mu(1) = -1 + 1 = 0$.
-Finally, if $e = 2$, $g(p^2) = \mu^2(p)\mu(p) = -1$, so we can see that
+By the Convolution Method,
 \[
-  g(n) = \begin{cases}
-    \mu(\sqrt{n}) & \text{if } n \text{ is a square,} \\
-    0 & \text{otherwise.}
-  \end{cases}
+  F(x)=\sum_{d\le x}g(d)\floor{\frac xd}=\sum_{m\le\sqrt x}\mu(m)\floor{\frac x{m^2}}.
 \]
-Now, define $c = \sum_{n \ge 1} \frac{\mu(n)}{n^2}$.
-Applying the Convolution Method to $\mu^2 = g * \one$ gives
+Dropping the floors costs at most $\sum_{m\le\sqrt x}1=O(\sqrt x)$. Extending to
+all $m\ge1$ costs at most $x\sum_{m>\sqrt x}m^{-2}=O(\sqrt x)$
+(\Cref{prop:basic}(b)). Therefore
 \[
-  F(x) = \sum_{d \le x} g(d) \floor*{\frac{x}{d}}
-  = \sum_{m^2 \le x} g(m^2) \floor*{\frac{x}{m^2}}
-  = \sum_{m \le \sqrt{x}} \mu(m) \floor*{\frac{x}{m^2}}.
+  F(x)=x\sum_{m\ge1}\frac{\mu(m)}{m^2}+O(\sqrt x),\qquad
+  c=\sum_{m\ge1}\frac{\mu(m)}{m^2}=\frac6{\pi^2}\approx0.6079
 \]
-Dropping the floors introduces an error of
-$O\left(\sum_{m \le \sqrt{x}} |\mu(m)|\right) = O(\sqrt{x})$, and extending
-the sum from $m \le \sqrt{x}$ to $m \ge 1$ introduces an error of
-\[
-  x \sum_{m > \sqrt{x}} \frac{\mu(m)}{m^2}
-  = O\left(x \sum_{m > \sqrt{x}} \frac{1}{m^2}\right)
-  = O\left(x \cdot \frac{1}{\sqrt{x}}\right)
-  = O(\sqrt{x}).
-\]
-Thus,
-\[
-  F(x) = x \sum_{n \ge 1} \frac{\mu(n)}{n^2} + O(\sqrt{x}),
-\]
-so we have found $c = \sum_{n \ge 1} \frac{\mu(n)}{n^2}$ (which equals
-$6/\pi^2$), completing the proof.
+(the value is found later in the handout, in \Cref{cor:mu-zeta2}).
 \end{proof}
+Sanity check: there are $608$ squarefree numbers up to $1000$. Not bad at all.
 
-So, look, we have estimated a monstrous partial sum like that so easily.
-That's the power of the convolution method.
-
-Now, you saw how the constant $c$ is $\sum_{n \ge 1} \frac{\mu(n)}{n^2}$ and maybe, we want to find that.
-
-For that, we introduce another tool, the \vocab{L-functions}.
-But, first, let me show you another example of the use cases of the convolution method.
+\begin{example}[Cubefree integers]
+\label{ex:cubefree}
+Show that the number of $n\le x$ divisible by no cube $p^3$ is
+$x\sum_{m}\mu(m)/m^3+O(x^{1/3})$.
+\end{example}
+\begin{proof}
+Same machine. The indicator $c_3$ is multiplicative, and $g=c_3*\mu$ has
+$g(p^e)=c_3(p^e)-c_3(p^{e-1})$, which is $-1$ for $e=3$ and $0$ for every other
+$e\ge1$. So $g(m^3)=\mu(m)$ and $g=0$ off cubes. Hence the count is
+$\sum_{m\le x^{1/3}}\mu(m)\floor{x/m^3}$. Dropping floors costs $O(x^{1/3})$;
+completing the sum costs $x\cdot O(x^{-2/3})=O(x^{1/3})$.
+\end{proof}
+So the constant is $1/\zeta(3)\approx0.832$. Can you guess the answer for
+$k$-th power free integers?
 
 \begin{example}[$\sigma$ on average]
-\label{ex:sigma}
-$\displaystyle\sum_{n\le x}\sigma(n)=\frac{\pi^2}{12}x^2+O(x\log x)$.
+\label{ex:sigma-avg}
+$\displaystyle\sum_{n\le x}\sigma(n)=\frac{\pi^2}{12}x^2+O(x\log x).$
 \end{example}
 \begin{proof}
-$\sigma=\one*\id$, so by the convolution method
+$\sigma=\one*\id$, so by the Convolution Method, using
+$\sum_{d\le u}d=\frac{u^2}2+O(u)$ for $u\ge1$,
 \[
-  \sum_{n\le x}\sigma(n)=\sum_{m\le x}\ \sum_{d\le x/m}d=\sum_{m\le x}\left(\frac{x^2}{2m^2}+O\!\left(\frac xm\right)\right)
+  \sum_{n\le x}\sigma(n)=\sum_{m\le x}\sum_{d\le x/m}d
+  =\sum_{m\le x}\Big(\frac{x^2}{2m^2}+O\Big(\frac xm\Big)\Big).
 \]
-using $\sum_{d\le u}d=\frac{u^2}2+O(u)$ for $u\ge1$. Now $\sum_{m\le x}m^{-2}=\frac{\pi^2}6-O(1/x)$ gives $\frac{\pi^2}{12}x^2+O(x)$, and $\sum_{m\le x}x/m=O(x\log x)$.
+Now $\sum_{m\le x}m^{-2}=\frac{\pi^2}6+O(1/x)$ gives $\frac{\pi^2}{12}x^2+O(x)$,
+and $\sum_{m\le x}x/m=O(x\log x)$.
 \end{proof}
+So an integer near $x$ has divisor sum about $\frac{\pi^2}{6}x$ \emph{on average},
+although individually $\sigma(n)$ jumps wildly.
 
-\section{The L-functions}
-\label{sec:dirichlet}
-
-The convolution $*$ becomes ordinary multiplication on generating functions of the form $\sum f(n)n^{-s}$. We only need real $s$ and absolute convergence, so no complex analysis is involved.
+%==============================================================================
+\section{Dirichlet series and mean values}
+%==============================================================================
+You saw that the constant above was $\sum\mu(m)/m^2$. How do we find such
+things? With \key{L-functions}.
 
 \begin{definition}
-If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write $\zeta(s)=L_{\one}(s)$ for $s>1$.
+If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write
+$\zeta(s)=L_{\one}(s)$ for $s>1$. Here $s$ is real; no complex analysis needed.
 \end{definition}
 
+\begin{intuition}
+These are \emph{generating functions for multiplication}. In combinatorics you
+encode a sequence as $\sum a_nX^n$ because $X^aX^b=X^{a+b}$. Here we encode $f$
+as $\sum f(n)n^{-s}$ because $a^{-s}b^{-s}=(ab)^{-s}$. So multiplying series
+performs Dirichlet convolution automatically.
+\end{intuition}
+
 \begin{proposition}[Products]
-\label{prop:dirichlet-product}
-If $L_f(s)$ and $L_g(s)$ converge absolutely, so does $L_{f*g}(s)$, and $L_{f*g}(s)=L_f(s)L_g(s)$.
+\label{prop:prod}
+If $L_f(s)$, $L_g(s)$ converge absolutely, so does $L_{f*g}(s)$, and
+$L_{f*g}(s)=L_f(s)L_g(s)$.
 \end{proposition}
 \begin{proof}
-$L_f(s)L_g(s)=\sum_{a,b}f(a)g(b)(ab)^{-s}$ converges absolutely, so we may group the terms by $n=ab$; the group for $n$ is $(f*g)(n)n^{-s}$.
+$L_f(s)L_g(s)=\sum_{a,b}f(a)g(b)(ab)^{-s}$ converges absolutely, so we may group
+the terms by $n=ab$. The group for $n$ is $(f*g)(n)n^{-s}$.
 \end{proof}
 
 \begin{proposition}[Euler products]
 \label{prop:euler}
 If $f$ is multiplicative and $\sum|f(n)|n^{-s}<\infty$, then
-\[
-  L_f(s)=\prod_p\left(\sum_{k\ge0}f(p^k)p^{-ks}\right).
-\]
+\[L_f(s)=\prod_p\Big(\sum_{k\ge0}f(p^k)p^{-ks}\Big).\]
+In particular $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ for $s>1$.
 \end{proposition}
 \begin{proof}
-Fix $N$. Multiplying out finitely many absolutely convergent series and using unique factorization and multiplicativity,
-$\prod_{p\le N}\sum_kf(p^k)p^{-ks}=\sum_{n\in S_N}f(n)n^{-s}$, where $S_N$ is the set of $n$ all of whose prime factors are $\le N$. Every $n\le N$ lies in $S_N$, so the difference from $L_f(s)$ is at most $\sum_{n>N}|f(n)|n^{-s}\to0$.
+Multiplying finitely many absolutely convergent series and using unique
+factorisation, $\prod_{p\le N}\sum_kf(p^k)p^{-ks}=\sum_{n\in S_N}f(n)n^{-s}$,
+where $S_N$ is the set of $n$ with all prime factors $\le N$. Every $n\le N$ is
+in $S_N$, so the difference from $L_f(s)$ is at most
+$\sum_{n>N}|f(n)|n^{-s}\to0$.
 \end{proof}
 
-So, how do we use L-functions?
+\begin{intuition}
+The Euler product \emph{is} unique factorisation, written as an equation.
+Expanding $(1+2^{-s}+4^{-s}+\cdots)(1+3^{-s}+9^{-s}+\cdots)\cdots$ picks exactly
+one power of each prime, so every $n$ appears exactly once.
+\end{intuition}
 
-Well, here's something, fun.
-
-\begin{corollary}
+\begin{corollary}[The constant we wanted]
 \label{cor:mu-zeta2}
-\[
-  \sum_{n \ge 1} \frac{\mu(n)}{n^2} = \frac{6}{\pi^2}.
-\]
+$\displaystyle\sum_{n\ge1}\frac{\mu(n)}{n^2}=\frac6{\pi^2}.$
 \end{corollary}
-
 \begin{proof}
-Note that the left-hand side is $L_\mu(2)$, and
-since $\zeta(2) = L_\one(2) = \frac{\pi^2}{6}$, the right-hand side is
-$\frac{1}{\zeta(2)}$.
+$L_\mu(2)\,\zeta(2)=L_{\mu*\one}(2)=L_\delta(2)=1$, and $\zeta(2)=\pi^2/6$
+(Euler's Basel problem, which we quote). Bang.
+\end{proof}
 
-Because both $L_\mu(s)$ and $L_\one(s)$ converge absolutely at $s = 2$, the
-Dirichlet series of a convolution equals the product of the individual
-Dirichlet series:
+\begin{example}[Reading identities off the series]
+\label{ex:series-identities}
+For $s>2$ (so everything converges absolutely), show
 \[
-  L_\mu(2) L_\one(2) = L_{\mu * \one}(2) = L_\delta(2) = 1.
+  L_{\one}=\zeta(s),\quad L_\mu=\frac1{\zeta(s)},\quad L_\tau=\zeta(s)^2,\quad
+  L_{\id}=\zeta(s-1),\quad L_\varphi=\frac{\zeta(s-1)}{\zeta(s)},\quad
+  L_{\mu^2}=\frac{\zeta(s)}{\zeta(2s)}.
 \]
-Dividing both sides by $L_\one(2) = \zeta(2) = \frac{\pi^2}{6}$ yields
+\end{example}
+\begin{proof}
+The first and fourth are definitions. $\mu*\one=\delta$, $\tau=\one*\one$ and
+$\varphi=\mu*\id$ give the next ones via \Cref{prop:prod}. For the last, Euler
+products give
 \[
-  \sum_{n \ge 1} \frac{\mu(n)}{n^2} = L_\mu(2) = \frac{1}{\zeta(2)}
-  = \frac{6}{\pi^2}. \qedhere
+  L_{\mu^2}(s)=\prod_p(1+p^{-s})=\prod_p\frac{1-p^{-2s}}{1-p^{-s}}
+  =\frac{\zeta(s)}{\zeta(2s)}.\qedhere
 \]
 \end{proof}
 
-Bang.
+\textbf{Guessing with series.} Since
+$\zeta(s)/\zeta(2s)=\zeta(s)\cdot\sum_m\mu(m)m^{-2s}$, we see that
+$\mu^2=\one*g$ where $g(m^2)=\mu(m)$. That is precisely the $g$ of
+\Cref{ex:squarefree}, obtained with no case work.
 
-\section{Estimation Go Brrr!}
+\begin{example}[Euclid via $\zeta$]
+Prove there are infinitely many primes using $\zeta$.
+\end{example}
+\begin{proof}
+If there were finitely many, $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ would stay
+bounded as $s\to1^+$. But for every $N$, $\zeta(s)\ge\sum_{n\le N}n^{-s}\to\sum_{n\le N}\frac1n$,
+which is arbitrarily large.
+\end{proof}
 
-So, in analytic NT, you find approximate, solutions so I am going to help you with finding a lot of estimates. Take this section with a grain of salt. No words. Just estimation.
+%==============================================================================
+\section{Estimation go brrr!}
+%==============================================================================
+
+So, in analytic NT you find approximate solutions, so I am going to help you
+with finding a lot of estimates. Take this section with a grain of salt.
+No words. Just estimation.
 
 \subsection{Comparing sums with integrals}
 
@@ -511,7 +572,8 @@ Let $a<b$ be integers and $f\colon[a,b]\to\RR$ monotone. Then
 \]
 \end{lemma}
 \begin{proof}
-Suppose $f$ is decreasing (otherwise replace $f$ by $-f$). For each $n$, $f(n)\le\int_{n-1}^nf\le f(n-1)$. Summing over $n=a+1,\dots,b$:
+Suppose $f$ is decreasing (otherwise replace $f$ by $-f$). For each $n$,
+$f(n)\le\int_{n-1}^nf\le f(n-1)$. Summing over $n=a+1,\dots,b$:
 $\sum_{n=a+1}^bf(n)\le\int_a^bf\le\sum_{n=a}^{b-1}f(n)=\sum_{n=a+1}^bf(n)+f(a)-f(b)$.
 \end{proof}
 
@@ -519,30 +581,48 @@ $\sum_{n=a+1}^bf(n)\le\int_a^bf\le\sum_{n=a}^{b-1}f(n)=\sum_{n=a+1}^bf(n)+f(a)-f
 \label{prop:basic}
 For $x\ge2$:
 \begin{walk}
-  \ii $\displaystyle\sum_{n\le x}1=x+O(1)$ and $\displaystyle\sum_{n\le x}\frac1n=\log x+O(1)$.
-  \ii $\displaystyle\sum_{n>x}\frac1{n^2}\le\frac2x$. (More generally $\sum_{n>x}n^{-s}=O_s(x^{1-s})$ for $s>1$.)
+  \ii $\displaystyle\sum_{n\le x}1=x+O(1)$ and
+      $\displaystyle\sum_{n\le x}\frac1n=\log x+O(1)$.
+  \ii $\displaystyle\sum_{n>x}\frac1{n^2}\le\frac2x$.
+      (More generally $\sum_{n>x}n^{-s}=O_s(x^{1-s})$ for $s>1$.)
   \ii $\displaystyle\sum_{n\le x}n=\frac{x^2}2+O(x)$.
   \ii $\displaystyle\log\floor{x}!=\sum_{n\le x}\log n=x\log x-x+O(\log x)$.
   \ii $\displaystyle\sum_{n\le x}\frac{\log n}n=\frac12\log^2x+O(1)$.
 \end{walk}
 \end{proposition}
 \begin{proof}
-(a) The first is $\floor{x}=x-\{x\}$. For the second, apply \Cref{lem:monotone} to $1/t$ on $[1,N]$, $N=\floor{x}$: the sum $\sum_{n=2}^N1/n$ lies within $1$ of $\log N$, and $\log N=\log x+O(1)$ because $x/2<N\le x$.
+(a) The first is $\floor{x}=x-\{x\}$. For the second, apply \Cref{lem:monotone}
+to $1/t$ on $[1,N]$, $N=\floor{x}$: the sum $\sum_{n=2}^N1/n$ lies within $1$ of
+$\log N$, and $\log N=\log x+O(1)$ because $x/2<N\le x$.
 
-(b) Let $N=\floor{x}\ge x/2$. Since $1/n^2\le1/(n(n-1))$, the tail is at most $\sum_{n\ge N+1}\bigl(\frac1{n-1}-\frac1n\bigr)=\frac1N\le\frac2x$.
+(b) Let $N=\floor{x}\ge x/2$. Since $1/n^2\le1/(n(n-1))$, the tail is at most
+$\sum_{n\ge N+1}\bigl(\frac1{n-1}-\frac1n\bigr)=\frac1N\le\frac2x$.
 
-(c) $\sum_{n\le x}n=\frac{N(N+1)}2$ with $N=x-\{x\}$, and $\frac{N(N+1)}2=\frac{x^2}2+O(x)$.
+(c) $\sum_{n\le x}n=\frac{N(N+1)}2$ with $N=x-\{x\}$, and
+$\frac{N(N+1)}2=\frac{x^2}2+O(x)$.
 
-(d) Put $N=\floor{x}$. Apply \Cref{lem:monotone} to the increasing function $\log t$ on $[1,N]$: $\bigl|\sum_{n=2}^N\log n-\int_1^N\log t\,dt\bigr|\le\log N$ and $\int_1^N\log t\,dt=N\log N-N+1$. So $\log N!=N\log N-N+O(\log N)$. Finally $F(t)=t\log t-t$ has $F'(t)=\log t\le\log x$ on $[N,x]$ and $x-N<1$, so $F(x)-F(N)=O(\log x)$.
+(d) Put $N=\floor{x}$. Apply \Cref{lem:monotone} to the increasing function
+$\log t$ on $[1,N]$:
+$\bigl|\sum_{n=2}^N\log n-\int_1^N\log t\,dt\bigr|\le\log N$ and
+$\int_1^N\log t\,dt=N\log N-N+1$. So $\log N!=N\log N-N+O(\log N)$. Finally
+$F(t)=t\log t-t$ has $F'(t)=\log t\le\log x$ on $[N,x]$ and $x-N<1$, so
+$F(x)-F(N)=O(\log x)$.
 
-(e) Let $N=\floor{x}\ge2$. The function $t\mapsto\frac{\log t}t$ is positive, bounded by $1/e$, and decreasing on $[3,\infty)$. The terms $n=1,2,3$ and the integral over $[1,3]$ are $O(1)$, and \Cref{lem:monotone} on $[3,N]$ (for $N\ge4$; smaller $N$ is trivial) gives $\sum_{n=2}^N\frac{\log n}n=\int_1^N\frac{\log t}t\,dt+O(1)=\frac12\log^2N+O(1)$. Finally $0\le\log x-\log N<\frac1N$ (as $x<N+1$), so $0\le\log^2x-\log^2N\le\frac{2\log x}N\le\frac{4\log x}x=O(1)$.
+(e) Let $N=\floor{x}\ge2$. The function $t\mapsto\frac{\log t}t$ is positive,
+bounded by $1/e$, and decreasing on $[3,\infty)$. The terms $n=1,2,3$ and the
+integral over $[1,3]$ are $O(1)$, and \Cref{lem:monotone} on $[3,N]$ (for
+$N\ge4$; smaller $N$ is trivial) gives
+$\sum_{n=2}^N\frac{\log n}n=\int_1^N\frac{\log t}t\,dt+O(1)=\frac12\log^2N+O(1)$.
+Finally $0\le\log x-\log N<\frac1N$ (as $x<N+1$), so
+$0\le\log^2x-\log^2N\le\frac{2\log x}N\le\frac{4\log x}x=O(1)$.
 \end{proof}
 
 \subsection{Abel summation and the constant $\gamma$}
 
 \begin{theorem}[Abel (partial) summation]
 \label{thm:abel}
-Let $a$ be an arithmetic function, $A(t)=\sum_{n\le t}a(n)$, and let $f$ be continuously differentiable on $[y,x]$, where $0\le y<x$. Then
+Let $a$ be an arithmetic function, $A(t)=\sum_{n\le t}a(n)$, and let $f$ be
+continuously differentiable on $[y,x]$, where $0\le y<x$. Then
 \[
   \sum_{y<n\le x}a(n)f(n)=A(x)f(x)-A(y)f(y)-\int_y^xA(t)f'(t)\,dt.
 \]
@@ -552,7 +632,9 @@ Write $f(n)=f(x)-\int_n^xf'(t)\,dt$. Then
 \[
   \sum_{y<n\le x}a(n)f(n)=f(x)\bigl(A(x)-A(y)\bigr)-\int_y^xf'(t)\sum_{y<n\le t}a(n)\,dt,
 \]
-where we swapped a finite sum with an integral. Since $\sum_{y<n\le t}a(n)=A(t)-A(y)$, the integral is $\int_y^xf'A\,dt-A(y)\bigl(f(x)-f(y)\bigr)$. Expanding gives the claim.
+where we swapped a finite sum with an integral. Since
+$\sum_{y<n\le t}a(n)=A(t)-A(y)$, the integral is
+$\int_y^xf'A\,dt-A(y)\bigl(f(x)-f(y)\bigr)$. Expanding gives the claim.
 \end{proof}
 
 \begin{corollary}[The harmonic sum and $\gamma$]
@@ -564,51 +646,68 @@ There is a constant $\gamma$ with
 namely $\gamma=1-\int_1^\infty\frac{\{t\}}{t^2}\,dt=0.5772\ldots$.
 \end{corollary}
 \begin{proof}
-Apply \Cref{thm:abel} with $a\equiv1$, $A(t)=\floor{t}$, $f(t)=1/t$, $y=\frac12$ (so $A(y)=0$):
+Apply \Cref{thm:abel} with $a\equiv1$, $A(t)=\floor{t}$, $f(t)=1/t$,
+$y=\frac12$ (so $A(y)=0$):
 \[
-  \sum_{n\le x}\frac1n=\frac{\floor{x}}x+\int_{1}^x\frac{\floor{t}}{t^2}\,dt=1-\frac{\{x\}}x+\int_1^x\frac{t-\{t\}}{t^2}\,dt=1-\frac{\{x\}}x+\log x-\int_1^x\frac{\{t\}}{t^2}\,dt.
+  \sum_{n\le x}\frac1n=\frac{\floor{x}}x+\int_{1}^x\frac{\floor{t}}{t^2}\,dt
+  =1-\frac{\{x\}}x+\int_1^x\frac{t-\{t\}}{t^2}\,dt
+  =1-\frac{\{x\}}x+\log x-\int_1^x\frac{\{t\}}{t^2}\,dt.
 \]
-Write $\int_1^x=\int_1^\infty-\int_x^\infty$ and note $0\le\int_x^\infty\{t\}t^{-2}\,dt\le1/x$.
+Write $\int_1^x=\int_1^\infty-\int_x^\infty$ and note
+$0\le\int_x^\infty\{t\}t^{-2}\,dt\le1/x$; also $0\le\{x\}/x<1/x$.
 \end{proof}
 
-So, how was learning all these estimations? It was fun, I know what you are going to say. Definitely not hard.
+So, how was learning all these estimations? It was fun, I know what you are
+going to say. Definitely not hard.
 
-Finally, there are some theorems I am going to give you.
-
+%==============================================================================
 \section{Theorems}
-You should know these theorems but the proofs are quite hard to type in or for you to understand as a beginner now, so if you want to learn them, do \emph{Intro To Analytic Number Theory by AJ Hildebrand.}
-Now, the two most standard results about the distribution of primes. They are the prime number theorem and Mertens' theorems.
+%==============================================================================
+Finally, there are some theorems I am going to give you. You should know these
+theorems, but the proofs are quite hard to type in (or for a beginner to
+understand right now). If you want to learn them, see the reference in
+\Cref{sec:further}.
 
-The prime number theorem is something you've heard of:
+The two most standard results about the distribution of primes are the prime
+number theorem and Mertens' theorems. The prime number theorem is something
+you've heard of:
 
 \begin{theorem}[Prime number theorem for arithmetic progressions]
-  If $\gcd(a,d) = 1$ then the number of primes at most $x$ which are $a \pmod d$ is
+  If $\gcd(a,d) = 1$ then the number of primes at most $x$ which are
+  $a \pmod d$ is
   \[
     \frac{1}{\varphi(d)} \frac{x}{\log x} \cdot (1 + o(1)).
   \]
 \end{theorem}
 
-In particular, by taking $d = 1$, we get the number of primes at most $x$ is roughly $\frac{x}{\log x}$.
+In particular, by taking $d = 1$, we get that the number of primes at most $x$
+is roughly $\frac{x}{\log x}$.
 
-On the other hand, when faced with things like $\sum_p 1/p$, Mertens' theorems should be used instead. These are less well-known by olympiad contestants, but you will need them for some of the problems later on if you are trying out some Analytic Number Theory problems.
+On the other hand, when faced with things like $\sum_p 1/p$, Mertens' theorems
+should be used instead. These are less well-known by olympiad contestants, but
+you will need them for some of the problems later on if you try out some
+Analytic Number Theory problems.
 
 \begin{theorem}[Mertens' theorems]
-  For some constant $M$ (the Meissel-Mertens constant),
+  For some constant $M$ (the Meissel--Mertens constant),
   \begin{align*}
-    \sum_{p \le x} \frac{\log p}{p} &= \log x + O(1) \\
-    \sum_{p \le x} \frac{1}{p} &= \log \log x + M + O\left(\frac{1}{\log x}\right) \\
+    \sum_{p \le x} \frac{\log p}{p} &= \log x + O(1), \\
+    \sum_{p \le x} \frac{1}{p} &= \log \log x + M + O\left(\frac{1}{\log x}\right), \\
     \prod_{p \le x} \left(1 - \frac{1}{p}\right) &= \frac{e^{-\gamma}}{\log x} \left(1 + O\left(\frac{1}{\log x}\right)\right).
   \end{align*}
 \end{theorem}
-\begin{proof}
-  Hildebrand Theorem 3.4 (long).
-\end{proof}
+Proofs of both theorems are in Hildebrand's notes (long).
 
-\section{Further Reading}
-Read \emph{Intro To Analytic Number Theory by AJ Hildebrand}.
+%==============================================================================
+\section{Further reading}
+\label{sec:further}
+%==============================================================================
+Read \emph{Introduction to Analytic Number Theory} by A.\,J.\ Hildebrand.
 
+%==============================================================================
 \section{Exercises}
 \label{sec:exercises}
+%==============================================================================
 
 Hints and answers are in \Cref{sec:hints}. Throughout, $x\ge2$.
 
@@ -628,13 +727,16 @@ Prove that $\displaystyle\sum_{n\le x}2^{\omega(n)}=\frac6{\pi^2}\,x\log x+O(x)$
 \end{exercise}
 
 \begin{exercise}[$k$ random integers]
-\label{ex:ex-k}
-Let $k\ge2$ and let $P_k(N)$ be the probability that $k$ independent uniform random elements of $\{1,\dots,N\}$ have $\gcd$ equal to $1$. Prove that $P_k(N)\to1/\zeta(k)$.
+\label{x:ex-k}
+Let $k\ge2$ and let $P_k(N)$ be the probability that $k$ independent uniform
+random elements of $\{1,\dots,N\}$ have $\gcd$ equal to $1$. Prove that
+$P_k(N)\to1/\zeta(k)$.
 \end{exercise}
 
-\begin{exercise}[Second moment of $\tau$ in $1/n$]
+\begin{exercise}[Average of $\tau(n)/n$]
 \label{x:tau-n}
-Prove that $\displaystyle\sum_{n\le x}\frac{\tau(n)}n=\frac12\log^2x+2\gamma\log x+O(1)$.
+Prove that
+$\displaystyle\sum_{n\le x}\frac{\tau(n)}n=\frac12\log^2x+2\gamma\log x+O(1)$.
 \end{exercise}
 
 \begin{exercise}[The $n$-th prime]
@@ -644,7 +746,9 @@ Let $p_n$ be the $n$-th prime. Prove that $p_n\asymp n\log n$.
 
 \begin{exercise}[China TST 2005]
 \label{x:fractions}
-Prove that for any $n$ pairwise distinct fractions in the interval $(0,1)$, the sum of their denominators is at least $\frac13n^{3/2}$. (In fact the constant $\frac13$ can be improved to $\frac{2\sqrt2}3$.)
+Prove that for any $n$ pairwise distinct fractions in the interval $(0,1)$, the
+sum of their denominators is at least $\frac13n^{3/2}$. (In fact the constant
+$\frac13$ can be improved to $\frac{2\sqrt2}3$.)
 \end{exercise}
 
 \begin{exercise}[Sum of $1/\varphi(n)$]
@@ -660,23 +764,67 @@ Prove that
 Prove that $\#\{n\le x:\omega(n)\le\frac12\log\log x\}=O\!\left(\frac x{\log\log x}\right)$.
 \end{exercise}
 
+%==============================================================================
 \section{Hints and answers}
 \label{sec:hints}
+%==============================================================================
 
 \begin{description}[style=nextline,leftmargin=1.5em]
-  \ii[\Cref{x:sigma-n}] Write $\frac{\sigma(n)}n=\sum_{d\mid n}\frac1d=(g*\one)(n)$ with $g(d)=1/d$, so by \Cref{lem:conv-method} the sum is $\sum_{d\le x}\frac1d\floor{x/d}=x\sum_{d\le x}d^{-2}+O\!\left(\sum_{d\le x}\frac1d\right)$. Use \Cref{prop:basic}(b) for the tail.
-  \ii[\Cref{x:phi-n}] Same idea with $\varphi(n)/n=\sum_{d\mid n}\mu(d)/d$ and $\sum_{n\ge 1} \mu(n)/n^2 = 1/\zeta(2)$ (\Cref{cor:mu-zeta2}).
-  \ii[\Cref{x:2omega}] $2^{\omega}=\mu^2*\one$ (\Cref{prop:identities}). Get $\sum_{n\le x}2^{\omega(n)}=\sum_{d\le x}\mu(d)^2\floor{x/d}=x\sum_{d\le x}\frac{\mu(d)^2}d+O(x)$, since $\sum_{d\le x}\mu(d)^2=O(x)$. Now use Abel summation (\Cref{thm:abel}) with $A(t)=Q(t)=\frac6{\pi^2}t+O(\sqrt t)$ (\Cref{ex:squarefree}) and $f(t)=1/t$ to get $\sum_{d\le x}\frac{\mu(d)^2}d=\frac6{\pi^2}\log x+O(1)$.
-  \ii[\Cref{ex:ex-k}] $\sum_{d\le N}\mu(d)\floor{N/d}^k/N^k=\sum_{d\le N}\mu(d)d^{-k}+O\!\left(\frac1N\sum_{d\le N}d^{1-k}\right)\to\sum_{d\ge 1}\mu(d)d^{-k}=1/\zeta(k)$ (with $\mu*\one=\delta$).
-  \ii[\Cref{x:tau-n}] $\sum_{n\le x}\frac{\tau(n)}n=\sum_{ab\le x}\frac1{ab}=\sum_{a\le x}\frac1a\bigl(\log\tfrac xa+\gamma+O(\tfrac ax)\bigr)$ by \Cref{cor:harmonic}; then use \Cref{prop:basic}(e) for $\sum\frac{\log a}a$.
-  \ii[\Cref{x:pn}] Chebyshev: $\pi(x)\asymp x/\log x$. Put $x=p_n$ so that $n=\pi(p_n)\asymp p_n/\log p_n$, hence $p_n\asymp n\log p_n$. The lower Chebyshev bound gives $p_n\le Cn\log p_n$, so $p_n\ll n^2$ and $\log p_n\le2\log n+O(1)$; also $p_n\ge n$ gives $\log p_n\ge\log n$. Hence $\log p_n\asymp\log n$.
-  \ii[\Cref{x:fractions}] WLOG all fractions are in lowest terms (reducing only lowers denominators). Let the denominators be $b_1\le\dots\le b_n$. The first $i$ fractions are distinct reduced fractions with denominator $\le b_i$, and there are at most $\sum_{b=2}^{B}\varphi(b)\le\frac{B(B-1)}2$ of those, so $b_i>\sqrt{2i}$. Then $\sum b_i>\sqrt2\sum_{i\le n}\sqrt i\ge\frac{2\sqrt2}3n^{3/2}$. (With the asymptotic $\sum_{b\le B}\varphi(b)\sim\frac{3}{\pi^2}B^2$ the optimal constant is $\frac{2\pi}{3\sqrt3}\approx1.209$.)
-  \ii[\Cref{x:inv-phi}] Use $\frac n{\varphi(n)}=\sum_{d\mid n}\frac{\mu(d)^2}{\varphi(d)}$ (check on prime powers), so $\frac1{\varphi(n)}=\sum_{dm=n}\frac{\mu(d)^2}{d\varphi(d)}\cdot\frac1m$ and
+  \item[{\Cref{x:sigma-n}}] Write $\frac{\sigma(n)}n=\sum_{d\mid n}\frac1d=(g*\one)(n)$
+  with $g(d)=1/d$, so by \Cref{lem:conv-method} the sum is
+  $\sum_{d\le x}\frac1d\floor{x/d}=x\sum_{d\le x}d^{-2}+O\!\left(\sum_{d\le x}\frac1d\right)$.
+  Use \Cref{prop:basic}(b) for the tail.
+
+  \item[{\Cref{x:phi-n}}] Same idea with $\varphi(n)/n=\sum_{d\mid n}\mu(d)/d$ and
+  $\sum_{n\ge 1} \mu(n)/n^2 = 1/\zeta(2)$ (\Cref{cor:mu-zeta2}).
+
+  \item[{\Cref{x:2omega}}] $2^{\omega(n)}$ counts the squarefree divisors of $n$,
+  so $2^{\omega}=\mu^2*\one$. Get
+  $\sum_{n\le x}2^{\omega(n)}=\sum_{d\le x}\mu(d)^2\floor{x/d}=x\sum_{d\le x}\frac{\mu(d)^2}d+O(x)$,
+  since $\sum_{d\le x}\mu(d)^2=O(x)$. Now use Abel summation (\Cref{thm:abel})
+  with $A(t)=\sum_{d\le t}\mu(d)^2=\frac6{\pi^2}t+O(\sqrt t)$
+  (\Cref{ex:squarefree}) and $f(t)=1/t$ to get
+  $\sum_{d\le x}\frac{\mu(d)^2}d=\frac6{\pi^2}\log x+O(1)$.
+
+  \item[{\Cref{x:ex-k}}] The number of $k$-tuples with $\gcd 1$ is
+  $\sum_{d\le N}\mu(d)\floor{N/d}^k$ (inclusion--exclusion, or $\mu*\one=\delta$
+  applied to $\gcd$). Dividing by $N^k$ gives
+  $\sum_{d\le N}\mu(d)d^{-k}+O\!\left(\frac1N\sum_{d\le N}d^{1-k}\right)$. The error
+  term tends to $0$, and the sum tends to
+  $\sum_{d\ge 1}\mu(d)d^{-k}=1/\zeta(k)$.
+
+  \item[{\Cref{x:tau-n}}] $\sum_{n\le x}\frac{\tau(n)}n=\sum_{ab\le x}\frac1{ab}=\sum_{a\le x}\frac1a\bigl(\log\tfrac xa+\gamma+O(\tfrac ax)\bigr)$
+  by \Cref{cor:harmonic}; then use \Cref{prop:basic}(e) for $\sum\frac{\log a}a$.
+
+  \item[{\Cref{x:pn}}] Chebyshev: $\pi(x)\asymp x/\log x$. Put $x=p_n$ so that
+  $n=\pi(p_n)\asymp p_n/\log p_n$, hence $p_n\asymp n\log p_n$. The lower
+  Chebyshev bound gives $p_n\le Cn\log p_n$, so $p_n\ll n^2$ and
+  $\log p_n\le2\log n+O(1)$; also $p_n\ge n$ gives $\log p_n\ge\log n$. Hence
+  $\log p_n\asymp\log n$.
+
+  \item[{\Cref{x:fractions}}] WLOG all fractions are in lowest terms (reducing
+  only lowers denominators, and distinct values stay distinct). Let the
+  denominators be $b_1\le\dots\le b_n$. The first $i$ fractions are distinct
+  reduced fractions with denominator $\le b_i$, and there are at most
+  $\sum_{b=2}^{B}\varphi(b)\le\frac{B(B-1)}2$ of those, so $b_i>\sqrt{2i}$.
+  Then $\sum b_i>\sqrt2\sum_{i\le n}\sqrt i\ge\frac{2\sqrt2}3n^{3/2}$.
+  (Using $\sum_{b\le B}\varphi(b)\sim\frac{3}{\pi^2}B^2$ instead, the
+  asymptotically optimal constant is $\frac{2\pi}{3\sqrt3}\approx1.209$.)
+
+  \item[{\Cref{x:inv-phi}}] Use $\frac n{\varphi(n)}=\sum_{d\mid n}\frac{\mu(d)^2}{\varphi(d)}$
+  (check on prime powers), so
+  $\frac1{\varphi(n)}=\sum_{dm=n}\frac{\mu(d)^2}{d\varphi(d)}\cdot\frac1m$ and
   \[
     \sum_{n\le x}\frac1{\varphi(n)}=\sum_{d\le x}\frac{\mu(d)^2}{d\varphi(d)}\sum_{m\le x/d}\frac1m.
   \]
-  Insert $\sum_{m\le u}\frac1m=\log u+O(1)$, use $\varphi(d)\gg\sqrt d$ to control the tails, and evaluate $\sum_d\frac{\mu(d)^2}{d\varphi(d)}=\prod_p\bigl(1+\frac1{p(p-1)}\bigr)=\prod_p\frac{1+p^{-3}}{1-p^{-2}}=\frac{\zeta(2)\zeta(3)}{\zeta(6)}$.
-  \ii[\Cref{x:few}] Apply Chebyshev's inequality (second moment bound for $\omega(n)$), noting that $\omega(n)\le\frac12\ell$ forces $|\omega(n)-\ell|\ge\frac12\ell$, so the count is at most $Cx\ell/(\ell/2)^2=4Cx/\ell$.
+  Insert $\sum_{m\le u}\frac1m=\log u+O(1)$, use $\varphi(d)\gg\sqrt d$ to
+  control the tails, and evaluate
+  $\sum_d\frac{\mu(d)^2}{d\varphi(d)}=\prod_p\bigl(1+\frac1{p(p-1)}\bigr)=\prod_p\frac{1+p^{-3}}{1-p^{-2}}=\frac{\zeta(2)\zeta(3)}{\zeta(6)}$.
+
+  \item[{\Cref{x:few}}] Let $\ell=\log\log x$. The Tur\'an--Kubilius inequality
+  gives $\sum_{n\le x}(\omega(n)-\ell)^2\le Cx\ell$. Since $\omega(n)\le\frac12\ell$
+  forces $|\omega(n)-\ell|\ge\frac12\ell$, Chebyshev's inequality bounds the
+  count by $Cx\ell/(\ell/2)^2=4Cx/\ell$.
 \end{description}
 
 \end{document}
