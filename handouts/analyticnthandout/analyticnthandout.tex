@@ -437,7 +437,7 @@ $\sigma=\one*\id$, so by the convolution method
 using $\sum_{d\le u}d=\frac{u^2}2+O(u)$ for $u\ge1$. Now $\sum_{m\le x}m^{-2}=\frac{\pi^2}6-O(1/x)$ gives $\frac{\pi^2}{12}x^2+O(x)$, and $\sum_{m\le x}x/m=O(x\log x)$.
 \end{proof}
 
-\section{Dirichlet Series and Mean Values}
+\section{The L-functions}
 \label{sec:dirichlet}
 
 The convolution $*$ becomes ordinary multiplication on generating functions of the form $\sum f(n)n^{-s}$. We only need real $s$ and absolute convergence, so no complex analysis is involved.
@@ -478,11 +478,7 @@ Well, here's something, fun.
 \end{corollary}
 
 \begin{proof}
-For any arithmetic function $f$, define its Dirichlet series
-\[
-  L_f(s) = \sum_{n \ge 1} \frac{f(n)}{n^s}
-\]
-for $\operatorname{Re}(s) > 1$. Note that the left-hand side is $L_\mu(2)$, and
+Note that the left-hand side is $L_\mu(2)$, and
 since $\zeta(2) = L_\one(2) = \frac{\pi^2}{6}$, the right-hand side is
 $\frac{1}{\zeta(2)}$.
 
