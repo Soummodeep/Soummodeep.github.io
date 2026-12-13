@@ -10,7 +10,7 @@
   {\par\smallskip}
 
 \title{Analytic Number Theory in Olympiads}
-\author{Soummodeep Das}
+\author{Soumodeep Das}
 \date{December 2026}
 
 \begin{document}
@@ -657,47 +657,110 @@ Write $\int_1^x=\int_1^\infty-\int_x^\infty$ and note
 $0\le\int_x^\infty\{t\}t^{-2}\,dt\le1/x$; also $0\le\{x\}/x<1/x$.
 \end{proof}
 
-So, how was learning all these estimations? It was fun, I know what you are
-going to say. Definitely not hard.
 
-%==============================================================================
-\section{Theorems}
-%==============================================================================
-Finally, there are some theorems I am going to give you. You should know these
-theorems, but the proofs are quite hard to type in (or for a beginner to
-understand right now). If you want to learn them, see the reference in
-\Cref{sec:further}.
+\subsection{The hyperbola method}
+The convolution method sums column by column. When both factors are nice, it is smarter to cut the region in two.
+\begin{lemma}{Dirichlet's hyperbola method}{hyp}
+Let $F(t)=\sum_{n\le t}f(n)$, $G(t)=\sum_{n\le t}g(n)$, and $1\le y\le x$. Then
+\[\sum_{n\le x}(f*g)(n)=\sum_{a\le y}f(a)\,G\Big(\frac xa\Big)+\sum_{b\le x/y}g(b)\,F\Big(\frac xb\Big)-F(y)\,G\Big(\frac xy\Big).\]
+\end{lemma}
+\begin{proof}
+Every point with $ab\le x$ has $a\le y$ or $b\le x/y$ (else $ab>x$). The first sum counts those with $a\le y$, the second those with $b\le x/y$, and the last removes the rectangle counted twice.
+\end{proof}
+\begin{intuition}
+With $y=\sqrt x$, both sums have only $\sqrt x$ terms, so you pay only about $\sqrt x$ rounding errors instead of $x$. Same points, much cheaper bill.
+\end{intuition}
+\begin{example}{Gauss's circle problem}{}
+Show that the number of $(u,v)\in\mathbb Z^2$ with $u^2+v^2\le x$ is $\pi x+O(\sqrt x)$, using convolutions.
+\end{example}
+\begin{proof}
+We quote the classical formula: for $n\ge1$, the number of representations $n=u^2+v^2$ is $4(\chi*\one)(n)$, where $\chi(a)=0,1,0,-1$ according to $a\equiv0,1,2,3\pmod4$. Let $C(t)=\sum_{a\le t}\chi(a)\in\{0,1\}$. Apply Lemma \ref{lm:hyp} with $y=\sqrt x$:
+\[\sum_{n\le x}(\chi*\one)(n)=\sum_{a\le\sqrt x}\chi(a)\floor{\frac xa}+\sum_{b\le\sqrt x}C\Big(\frac xb\Big)-C(\sqrt x)\floor{\sqrt x}.\]
+The last two terms are $O(\sqrt x)$. In the first, removing floors costs $O(\sqrt x)$, leaving $x\sum_{a\le\sqrt x}\chi(a)/a$. This is the Leibniz series $1-\frac13+\frac15-\cdots=\frac\pi4$, truncated with error at most the next term, $O(1/\sqrt x)$. So the sum is $\frac\pi4x+O(\sqrt x)$. Multiply by $4$ and add $1$ for the origin.
+\end{proof}
+A number theory sum just computed the area of a circle. Isn't that beautiful?
 
-The two most standard results about the distribution of primes are the prime
-number theorem and Mertens' theorems. The prime number theorem is something
-you've heard of:
-
-\begin{theorem}[Prime number theorem for arithmetic progressions]
-  If $\gcd(a,d) = 1$ then the number of primes at most $x$ which are
-  $a \pmod d$ is
-  \[
-    \frac{1}{\varphi(d)} \frac{x}{\log x} \cdot (1 + o(1)).
-  \]
+%==========================================================
+\section{Primes: Chebyshev and Mertens}\label{sec:primes}
+Here $\Lambda*\one=\log$ pays off. Define
+\[\psi(x)=\sum_{n\le x}\Lambda(n),\qquad\theta(x)=\sum_{p\le x}\log p,\qquad\pi(x)=\#\{p\le x\}.\]
+\begin{intuition}
+Primes are hard to grab directly. But $\log n$ is very easy to sum, and $\log n=\sum_{d\mid n}\Lambda(d)$ says that $\log n$ is \emph{built out of primes}. So we sum the easy side and read off information about the hard side. By Lemma \ref{lm:conv},
+\[T(x):=\sum_{n\le x}\log n=\sum_{d\le x}\Lambda(d)\floor{\frac xd}.\tag{$\star$}\]
+\end{intuition}
+\begin{theorem}{Chebyshev}{cheb}
+For large $x$: $\psi(x)\asymp x$, and $\pi(x)\asymp\dfrac x{\log x}$.
 \end{theorem}
+\begin{proof}
+\textbf{Step 1.} By $(\star)$,
+\[T(x)-2T\Big(\frac x2\Big)=\sum_{d\le x}\Lambda(d)\Big(\floor{\frac xd}-2\floor{\frac x{2d}}\Big).\]
+The bracket is $0$ or $1$, and it equals $1$ when $x/2<d\le x$. Hence
+\[\psi(x)-\psi(x/2)\le T(x)-2T(x/2)\le\psi(x).\]
+\textbf{Step 2.} By Proposition \ref{pr:basic}(d), $T(x)-2T(x/2)=x\log2+O(\log x)$.
 
-In particular, by taking $d = 1$, we get that the number of primes at most $x$
-is roughly $\frac{x}{\log x}$.
+\textbf{Step 3 (lower bound).} So $\psi(x)\ge x\log 2+O(\log x)$.
 
-On the other hand, when faced with things like $\sum_p 1/p$, Mertens' theorems
-should be used instead. These are less well-known by olympiad contestants, but
-you will need them for some of the problems later on if you try out some
-Analytic Number Theory problems.
+\textbf{Step 4 (upper bound).} So $\psi(x)-\psi(x/2)\le x\log2+O(\log x)$. Apply this to $x,x/2,x/4,\dots$ while the argument is at least $4$, and add; what remains is $\psi$ of a number less than $4$, which is $O(1)$. We get $\psi(x)\le 2x\log2+O(\log^2x)$.
 
-\begin{theorem}[Mertens' theorems]
-  For some constant $M$ (the Meissel--Mertens constant),
-  \begin{align*}
-    \sum_{p \le x} \frac{\log p}{p} &= \log x + O(1), \\
-    \sum_{p \le x} \frac{1}{p} &= \log \log x + M + O\left(\frac{1}{\log x}\right), \\
-    \prod_{p \le x} \left(1 - \frac{1}{p}\right) &= \frac{e^{-\gamma}}{\log x} \left(1 + O\left(\frac{1}{\log x}\right)\right).
-  \end{align*}
+\textbf{Step 5 (to $\theta$).} The difference $\psi-\theta$ counts $p^k\le x$ with $k\ge2$. There are at most $\sqrt x$ such primes, $O(\log x)$ exponents, each of weight $\le\log x$. So $\theta(x)=\psi(x)+O(\sqrt x\log^2x)\asymp x$.
+
+\textbf{Step 6 (to $\pi$).} First, $\theta(x)\le\pi(x)\log x$, so $\pi(x)\gg x/\log x$. Second, $\pi(x)\le\sqrt x+\sum_{\sqrt x<p\le x}\frac{\log p}{\log\sqrt x}\le\sqrt x+\frac{2\theta(x)}{\log x}\ll\frac x{\log x}$.
+\end{proof}
+\begin{theorem}{Mertens' first two theorems}{mert}
+\[\sum_{p\le x}\frac{\log p}p=\log x+O(1),\qquad\sum_{p\le x}\frac1p=\log\log x+M+O\Big(\frac1{\log x}\Big)\]
+for some constant $M$.
 \end{theorem}
-Proofs of both theorems are in Hildebrand's notes (long).
+\begin{proof}
+\textbf{Step 1.} In $(\star)$ write $\floor{x/d}=x/d-\{x/d\}$. The error is at most $\psi(x)=O(x)$, so $T(x)=x\sum_{d\le x}\Lambda(d)/d+O(x)$. Since $T(x)=x\log x+O(x)$, dividing by $x$ gives $\sum_{d\le x}\Lambda(d)/d=\log x+O(1)$.
 
+\textbf{Step 2.} Higher prime powers contribute at most $\sum_p\sum_{k\ge2}\frac{\log p}{p^k}=\sum_p\frac{\log p}{p(p-1)}=O(1)$. This gives the first formula.
+
+\textbf{Step 3.} Let $a(n)=\frac{\log n}n$ if $n$ is prime, else $0$. Then $A(t)=\log t+R(t)$ with $R$ bounded for $t\ge2$. Apply Theorem \ref{th:abel} with $f(t)=1/\log t$, $y=\frac32$ (so $A(y)=0$), and note $A=0$ on $[\frac32,2)$:
+\[\sum_{p\le x}\frac1p=\frac{A(x)}{\log x}+\int_2^x\frac{A(t)}{t\log^2t}dt=1+\frac{R(x)}{\log x}+\int_2^x\frac{dt}{t\log t}+\int_2^x\frac{R(t)}{t\log^2t}dt.\]
+The first integral is $\log\log x-\log\log2$. The second converges as $x\to\infty$, and its tail beyond $x$ is $O(1/\log x)$.
+\end{proof}
+\begin{example}{How many prime factors does a typical number have?}{}
+Show that $\sum_{n\le x}\omega(n)=x\log\log x+O(x)$.
+\end{example}
+\begin{proof}
+Count pairs $(p,n)$ with $p\mid n\le x$, summing over $p$ first:
+\[\sum_{n\le x}\omega(n)=\sum_{p\le x}\floor{\frac xp}=x\sum_{p\le x}\frac1p+O(\pi(x))=x\log\log x+O(x).\qedhere\]
+\end{proof}
+So an integer near $x$ has about $\log\log x$ distinct prime factors on average. Even for $x=10^{100}$, that is only about $5.4$ (plus a bounded correction).
+
+%==========================================================
+\section{Theorems to quote}
+Two results have proofs too long (or too advanced) for this handout. Know the statements. For proofs, see A.\,J.\ Hildebrand, \emph{Introduction to Analytic Number Theory}.
+\begin{theorem}{Prime number theorem for arithmetic progressions}{pnt}
+If $\gcd(a,d)=1$, the number of primes $p\le x$ with $p\equiv a\pmod d$ is
+\[\frac1{\varphi(d)}\cdot\frac x{\log x}\,(1+o(1)).\]
+\end{theorem}
+\begin{theorem}{Mertens' third theorem}{m3}
+\[\prod_{p\le x}\Big(1-\frac1p\Big)=\frac{e^{-\gamma}}{\log x}\Big(1+O\Big(\frac1{\log x}\Big)\Big).\]
+\end{theorem}
+Chebyshev says $\pi(x)$ has the \emph{order} $x/\log x$; PNT says the constant is exactly $1$. In olympiads, Chebyshev is often all you need.
+\begin{example}{Primes in short-ish intervals}{}
+For every fixed $\varepsilon>0$ and all large $x$, there is a prime in $(x,(1+\varepsilon)x]$.
+\end{example}
+\begin{proof}
+By PNT, $\pi((1+\varepsilon)x)\sim\frac{(1+\varepsilon)x}{\log x}$, since $\log((1+\varepsilon)x)\sim\log x$. Hence $\pi((1+\varepsilon)x)-\pi(x)=(\varepsilon+o(1))\frac x{\log x}>0$.
+\end{proof}
+\begin{example}{Primes with a prescribed start}{}
+Show that some prime begins with the digits $2026$.
+\end{example}
+\begin{proof}
+We want a prime in $[2026\cdot10^k,\,2027\cdot10^k)$ for some $k$. The ratio of the endpoints is $1+\frac1{2026}$, so apply the previous example with $\varepsilon=\frac1{4000}$ to $x=2026\cdot10^k$, $k$ large.
+\end{proof}
+\begin{example}{How small can $\varphi(n)/n$ be?}{}
+Show that $\liminf\varphi(n)/n=0$.
+\end{example}
+\begin{proof}
+Let $n=\prod_{p\le y}p$. Then $\varphi(n)/n=\prod_{p\le y}(1-\frac1p)$, which by Mertens is about $e^{-\gamma}/\log y\to0$.
+\end{proof}
+Idea to steal: \textbf{to make something extreme, take the product of all small primes.}
+
+So, you have completed what is needed in analytic nt in olympiads. So, back to how I said earlier, it was hard, but it was also quite fun. 
+That's all for now. For now. 
 %==============================================================================
 \section{Further reading}
 \label{sec:further}
