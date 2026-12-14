@@ -2,18 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://soummodeep.github.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://soummodeep.github.io/handouts.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/Math-Olympiad-Guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://soummodeep.github.io/quotes.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://soummodeep.github.io/contact.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://soummodeep.github.io/handouts/analyticnthandout/analyticnthandout.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts/bary_bash_pset/bary_bash_pset.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts/complex_bash_pset/complex_bash_pset.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/OTIS%20Problem%20C.1%20Walkthrough%20%E2%80%94%20Python%20%26%20C%2B%2B.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset><?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://soummodeep.github.io/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/Math-Olympiad-Guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/quotes.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts/analyticnthandout/analyticnthandout.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts/bary_bash_pset/bary_bash_pset.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/handouts/complex_bash_pset/complex_bash_pset.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soummodeep.github.io/OTIS%20Problem%20C.1%20Walkthrough%20%E2%80%94%20Python%20%26%20C%2B%2B.pdf</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
