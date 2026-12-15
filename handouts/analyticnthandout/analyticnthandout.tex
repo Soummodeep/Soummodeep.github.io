@@ -96,11 +96,10 @@ O(f)O(g)=O(fg)
 \end{problem}
 
 \begin{soln}
-  It does seem rather interesting, doesn't it? Well, the solution is even more
-  interesting.
+  It does seem rather interesting, doesn't it? Well, the solution is even more interesting.
 
   First consider $p^2 \mid n^2+1$, where $p$ is prime. We get
-  $n^2 \equiv -1 \pmod p$; in particular $p \nmid n$. By Fermat's little
+  $n^2 \equiv -1 \pmod p$;Now, By Fermat's little
   theorem,
   \[
     (-1)^{\frac{p-1}{2}} \equiv \left(n^2\right)^{\frac{p-1}{2}}
@@ -150,6 +149,29 @@ Now, this problem was 2015 China TST 3 P3. We just solved a problem of that
 level using such trivial playing around. That, right there, is how powerful
 Analytic NT can be in Olympiads. It is also obvious that this is quite fun, lol.
 
+Now, there is another problem, that is far more interesting, though it is a little "by the book" type of problem. 
+
+\begin{problem}
+	Prove that for every integer $N \ge 2$ is a sum of two squarefree positive integers.
+\end{problem}
+
+\begin{intuition}
+	More than half of all the integers are square-free(We will prove this later).
+	Construction leads us nowhere so we may pair up $n$ with $N-n$ and count the number of pairs that are \emph{bad}, meaning that either one of them is non-squarefree, to show that there is an $n$ that is good, meaning both are square-free so we are done. 
+\end{intuition}
+
+\begin{proof}
+	The number of non-squarefree integers $n \le N$ is at most
+	\[
+		\sum_{p} \floor{\frac{N}{p^2}} \le N \sum_{p} {p^{-2}} \le N( \sum_{m odd} {m^{-2}} -1 + 1/4 = N( \frac{\pi^2}{8} - \frac{3}{4}) \le 0.484N
+	\]
+	We bounded the sum of reciprocal prime squares by odd numbers except two here. 
+
+	Now, notice, among $n \in {1,2 \cdots N-1}$ there are at most $0.484N$ numbers with $n$ non-squarefree and $0.484N$ numbers with $N-n$ non-squarefree.
+	So, amount of numbers with either $n$ or $N-n$ squarefree is $0.484N \cdot 2 = 0.986N$ and therefore at least $N - 0.986N = 0.032N$ of the numbers have both $n$ and $N-n$ squarefree. If $N \ge 32$ then atleast $1$ number satisfies this. So, we are done. 
+\end{proof}
+
+I think you finally understand why I glaze Analytic NT so much. But, there is way more stuff you can do with it. Let's show you. 
 %==============================================================================
 \section{Arithmetic functions}
 \label{sec:arith}
