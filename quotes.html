@@ -129,6 +129,34 @@
             font-style: italic;
         }
 
+        /* Random-quote controls */
+        .quote-controls {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-controls button {
+            font: inherit;
+            font-size: 0.9rem;
+            color: var(--accent);
+            background: transparent;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 0.35rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .quote-controls button:hover:not(:disabled) {
+            background: var(--accent);
+            color: var(--card-bg);
+        }
+
+        .quote-controls button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
         a {
             color: var(--accent);
             text-decoration: none;
@@ -172,12 +200,12 @@
             <div class="quotes-list">
 
                 <blockquote class="quote-card">
-                    <p class="quote-card"> "Only at our lowest moments are we open to our greatest change." </p>
+                    <p class="quote-text"> "Only at our lowest moments are we open to our greatest change." </p>
                     <cite class="quote-author"> - Avatar Aang from Avatar:The Last Air Bender</cite>
                 </blockquote>
 
                 <blockquote class="quote-card">
-                    <p class="quote-card"> "Knowledge is Power" </p>
+                    <p class="quote-text"> "Knowledge is Power" </p>
                     <cite class="quote-author"> -Francis Bacon</cite>
                 </blockquote>
                 
@@ -305,6 +333,53 @@
             <a href="index.html" class="back-link">&larr; Back to Home</a>
         </section>
     </main>
+
+    <script>
+        // Show one random quote at a time, with buttons to reroll or show everything.
+        document.addEventListener('DOMContentLoaded', function () {
+            var list = document.querySelector('.quotes-list');
+            var quotes = Array.from(list.querySelectorAll('blockquote.quote-card'));
+            if (quotes.length < 2) return;
+
+            var current = -1;
+            var showAll = false;
+
+            var controls = document.createElement('div');
+            controls.className = 'quote-controls';
+            var next = document.createElement('button');
+            var toggle = document.createElement('button');
+            next.type = 'button';
+            toggle.type = 'button';
+            next.textContent = 'Another quote';
+            controls.append(next, toggle);
+            list.before(controls);
+
+            function render() {
+                quotes.forEach(function (q, i) {
+                    q.style.display = (showAll || i === current) ? '' : 'none';
+                });
+                toggle.textContent = showAll ? 'Show one at a time' : 'Show all';
+                next.disabled = showAll;
+            }
+
+            function pick() {
+                var i;
+                do {
+                    i = Math.floor(Math.random() * quotes.length);
+                } while (i === current);
+                current = i;
+                render();
+            }
+
+            next.addEventListener('click', pick);
+            toggle.addEventListener('click', function () {
+                showAll = !showAll;
+                render();
+            });
+
+            pick();
+        });
+    </script>
 
 </body>
 </html>
