@@ -1,3 +1,4 @@
+
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan}
 % evan already loads xcolor, enumitem and cleveref, so they are not repeated.
@@ -58,14 +59,36 @@ Analytic NT is really about. But before that, learn these definitions.
     $|f(x)| \leq \varepsilon g(x)$ for all $x \geq x_0$.)
     For example, $x \log x = o(x^2)$ because
     $\lim_{x \to \infty} \frac{x \log x}{x^2} = \lim_{x \to \infty} \frac{\log x}{x} = 0$.
-    Unlike Big-O, little-o is strict in growth: $x^2 = o(x^2)$ is false.
+    Unlike our Big-O, little-o is strict in growth: $x^2 = o(x^2)$ is false.
 
     \item \vocab{Vinogradov notation}: $f \ll g$ is another way to write
     $f = O(g)$, and $f \asymp g$ means both $f \ll g$ and $g \ll f$.
     A subscript, as in $O_s(\cdot)$, means the implied constant may depend on
     $s$.
+    
+    
+
   \end{itemize}
 \end{definition}
+\subsection{Reading Asymptotic Notation As Inequalities}
+Basically, O acts kind of like $"\le"$ and o acts kind of like $"<"$
+$\asymp$ acts like "Same Size Upto Constants" . So, don't be overwhelmed with these new notations. These are new, but very easy after you begin to understand them. For example, most beginners write $1+2 \cdots n = \frac{n(n+1)}{2}$ instead of $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$ since they are unfamiliar with the sum notation, but once they get familiar with these notations,they use it all the time both to save space and to understand the pattern of what the sum is representing. The Asymptotic notation is almost exactly that. 
+
+
+
+\subsection{Arithmetic of O-Notation}
+
+Each of these follow straight from the definition of $O$:
+
+\[
+	O(f)+O(g)=O(f+g)
+\]
+
+\[
+O(f)O(g)=O(fg)
+\]
+
+\subsection{A Few Introductory Problems}
 
 \begin{problem}
   Prove that there exist infinitely many integers $n$ such that $n^2+1$ is
