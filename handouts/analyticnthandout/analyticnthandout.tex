@@ -1,4 +1,3 @@
-
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan}
 % evan [sexy] already loads xcolor, tcolorbox, enumitem, and cleveref.
@@ -10,11 +9,11 @@
 % --- Custom Intuition Environment ---
 \newtcolorbox{Intuition}[1][]{
   breakable,
-  colback=green!5!white,       
-  colframe=green!45!black,    
+  colback=green!5!white,
+  colframe=green!45!black,
   fonttitle=\bfseries,
   title=Intuition,
-  #1                        
+  #1
 }
 
 \title{Analytic Number Theory in Olympiads}
@@ -73,27 +72,26 @@ Analytic NT is really about. But before that, learn these definitions.
     $f = O(g)$, and $f \asymp g$ means both $f \ll g$ and $g \ll f$.
     A subscript, as in $O_s(\cdot)$, means the implied constant may depend on
     $s$.
-    
-    
-
   \end{itemize}
 \end{definition}
+
 \subsection{Reading Asymptotic Notation As Inequalities}
-Basically, O acts kind of like $"\le"$ and o acts kind of like $"<"$
-$\asymp$ acts like "Same Size Upto Constants" . So, don't be overwhelmed with these new notations. These are new, but very easy after you begin to understand them. For example, most beginners write $1+2 \cdots n = \frac{n(n+1)}{2}$ instead of $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$ since they are unfamiliar with the sum notation, but once they get familiar with these notations,they use it all the time both to save space and to understand the pattern of what the sum is representing. The Asymptotic notation is almost exactly that. 
-
-
+Basically, $O$ acts kind of like ``$\le$'' and $o$ acts kind of like ``$<$''.
+$\asymp$ acts like ``same size up to constants''. So, don't be overwhelmed with
+these new notations. These are new, but very easy after you begin to understand
+them. For example, most beginners write $1 + 2 + \dots + n = \frac{n(n+1)}{2}$
+instead of $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$ since they are unfamiliar with
+the sum notation, but once they get familiar with these notations, they use it
+all the time both to save space and to understand the pattern of what the sum is
+representing. Asymptotic notation is almost exactly that.
 
 \subsection{Arithmetic of O-Notation}
-
-Each of these follow straight from the definition of $O$:
-
+Each of these follows straight from the definition of $O$:
 \[
-	O(f)+O(g)=O(f+g)
+  O(f) + O(g) = O(f + g),
 \]
-
 \[
-O(f)O(g)=O(fg)
+  O(f)O(g) = O(fg).
 \]
 
 \subsection{A Few Introductory Problems}
@@ -107,8 +105,7 @@ O(f)O(g)=O(fg)
   It does seem rather interesting, doesn't it? Well, the solution is even more interesting.
 
   First consider $p^2 \mid n^2+1$, where $p$ is prime. We get
-  $n^2 \equiv -1 \pmod p$;Now, By Fermat's little
-  theorem,
+  $n^2 \equiv -1 \pmod p$. Now, by Fermat's little theorem,
   \[
     (-1)^{\frac{p-1}{2}} \equiv \left(n^2\right)^{\frac{p-1}{2}}
     = n^{p-1} \equiv 1 \pmod p,
@@ -153,33 +150,46 @@ O(f)O(g)=O(fg)
   $n^2+1$ is squarefree.
 \end{soln}
 
-Now, this problem was 2015 China TST 3 P3. We just solved a problem of that
-level using such trivial playing around. That, right there, is how powerful
+Now, this problem was 2015 China TST 3, Problem 3. We just solved a problem of
+that level using such trivial playing around. That, right there, is how powerful
 Analytic NT can be in Olympiads. It is also obvious that this is quite fun, lol.
 
-Now, there is another problem, that is far more interesting, though it is a little "by the book" type of problem. 
+Now, there is another problem that is far more interesting, though it is a little
+``by the book'' type of problem.
 
 \begin{problem}
-	Prove that for every integer $N \ge 2$ is a sum of two squarefree positive integers.
+  Prove that every integer $N \ge 2$ is a sum of two squarefree positive integers.
 \end{problem}
 
-\begin{intuition}
-	More than half of all the integers are square-free(We will prove this later).
-	Construction leads us nowhere so we may pair up $n$ with $N-n$ and count the number of pairs that are \emph{bad}, meaning that either one of them is non-squarefree, to show that there is an $n$ that is good, meaning both are square-free so we are done. 
-\end{intuition}
+\begin{Intuition}
+  More than half of all the integers are squarefree (we will prove this later).
+  Construction leads us nowhere so we may pair up $n$ with $N-n$ and count the
+  number of pairs that are \emph{bad}, meaning that either one of them is
+  non-squarefree, to show that there is an $n$ that is good, meaning both are
+  squarefree so we are done.
+\end{Intuition}
 
 \begin{proof}
-	The number of non-squarefree integers $n \le N$ is at most
-	\[
-		\sum_{p} \floor{\frac{N}{p^2}} \le N \sum_{p} {p^{-2}} \le N( \sum_{m odd} {m^{-2}} -1 + 1/4 = N( \frac{\pi^2}{8} - \frac{3}{4}) \le 0.484N
-	\]
-	We bounded the sum of reciprocal prime squares by odd numbers except two here. 
+  The number of non-squarefree integers $n \le N$ is at most
+  \[
+    \sum_{p} \floor{\frac{N}{p^2}}
+    \le N \sum_{p} p^{-2}
+    \le N\left(\sum_{m \text{ odd}} m^{-2} - 1 + \frac{1}{4}\right)
+    = N\left(\frac{\pi^2}{8} - \frac{3}{4}\right)
+    \le 0.484N.
+  \]
+  We bounded the sum of reciprocal prime squares by odd numbers except $2$ here.
 
-	Now, notice, among $n \in {1,2 \cdots N-1}$ there are at most $0.484N$ numbers with $n$ non-squarefree and $0.484N$ numbers with $N-n$ non-squarefree.
-	So, amount of numbers with either $n$ or $N-n$ squarefree is $0.484N \cdot 2 = 0.986N$ and therefore at least $N - 0.986N = 0.032N$ of the numbers have both $n$ and $N-n$ squarefree. If $N \ge 32$ then atleast $1$ number satisfies this. So, we are done. 
+  Now, notice that among $n \in \{1, 2, \dots, N-1\}$ there are at most $0.484N$
+  numbers with $n$ non-squarefree and at most $0.484N$ numbers with $N-n$
+  non-squarefree. So the number of indices $n$ with either $n$ or $N-n$
+  non-squarefree is at most $2 \cdot 0.484N = 0.968N$, and therefore at least
+  $N - 0.968N = 0.032N$ of the indices have both $n$ and $N-n$ squarefree. If
+  $N \ge 32$, then $0.032N \ge 1$, so at least one such $n$ exists.
 \end{proof}
 
-I think you finally understand why I glaze Analytic NT so much. But, there is way more stuff you can do with it. Let's show you. 
+I think you finally understand why I glaze Analytic NT so much. But, there is way
+more stuff you can do with it. Let's show you.
 %==============================================================================
 \section{Arithmetic functions}
 \label{sec:arith}
@@ -252,6 +262,7 @@ I am going to throw something really interesting at you next.
 
 %==============================================================================
 \section{Dirichlet convolution}
+\label{sec:dirichlet-conv}
 %==============================================================================
 
 \begin{definition}[Dirichlet Product]
@@ -466,13 +477,13 @@ $v\ge2$ and vanishes. Also $g(p)=-1+1=0$ and $g(p^2)=\mu^2(p)\mu(p)=-1$. Hence
 \[
   g(n)=\begin{cases}\mu(\sqrt n)&n\text{ is a square},\\0&\text{otherwise}.\end{cases}
 \]
-By the Convolution Method,
+By the Convolution Method (\Cref{lem:conv-method}),
 \[
   F(x)=\sum_{d\le x}g(d)\floor{\frac xd}=\sum_{m\le\sqrt x}\mu(m)\floor{\frac x{m^2}}.
 \]
 Dropping the floors costs at most $\sum_{m\le\sqrt x}1=O(\sqrt x)$. Extending to
 all $m\ge1$ costs at most $x\sum_{m>\sqrt x}m^{-2}=O(\sqrt x)$
-(\Cref{prop:basic}(b)). Therefore
+(\Cref{prop:basic}). Therefore
 \[
   F(x)=x\sum_{m\ge1}\frac{\mu(m)}{m^2}+O(\sqrt x),\qquad
   c=\sum_{m\ge1}\frac{\mu(m)}{m^2}=\frac6{\pi^2}\approx0.6079
@@ -515,6 +526,7 @@ although individually $\sigma(n)$ jumps wildly.
 
 %==============================================================================
 \section{Dirichlet series and mean values}
+\label{sec:dirichlet-series}
 %==============================================================================
 You saw that the constant above was $\sum\mu(m)/m^2$. How do we find such
 things? With \key{L-functions}.
@@ -524,12 +536,12 @@ If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write
 $\zeta(s)=L_{\one}(s)$ for $s>1$. Here $s$ is real; no complex analysis needed.
 \end{definition}
 
-\begin{intuition}
+\begin{Intuition}
 These are \emph{generating functions for multiplication}. In combinatorics you
 encode a sequence as $\sum a_nX^n$ because $X^aX^b=X^{a+b}$. Here we encode $f$
 as $\sum f(n)n^{-s}$ because $a^{-s}b^{-s}=(ab)^{-s}$. So multiplying series
 performs Dirichlet convolution automatically.
-\end{intuition}
+\end{Intuition}
 
 \begin{proposition}[Products]
 \label{prop:prod}
@@ -555,11 +567,11 @@ in $S_N$, so the difference from $L_f(s)$ is at most
 $\sum_{n>N}|f(n)|n^{-s}\to0$.
 \end{proof}
 
-\begin{intuition}
+\begin{Intuition}
 The Euler product \emph{is} unique factorisation, written as an equation.
 Expanding $(1+2^{-s}+4^{-s}+\cdots)(1+3^{-s}+9^{-s}+\cdots)\cdots$ picks exactly
 one power of each prime, so every $n$ appears exactly once.
-\end{intuition}
+\end{Intuition}
 
 \begin{corollary}[The constant we wanted]
 \label{cor:mu-zeta2}
@@ -605,6 +617,7 @@ which is arbitrarily large.
 
 %==============================================================================
 \section{Estimation go brrr!}
+\label{sec:estimation}
 %==============================================================================
 
 So, in analytic NT you find approximate solutions, so I am going to help you
@@ -706,46 +719,74 @@ Write $\int_1^x=\int_1^\infty-\int_x^\infty$ and note
 $0\le\int_x^\infty\{t\}t^{-2}\,dt\le1/x$; also $0\le\{x\}/x<1/x$.
 \end{proof}
 
-
 \subsection{The hyperbola method}
 The convolution method sums column by column. When both factors are nice, it is smarter to cut the region in two.
-\begin{lemma}{Dirichlet's hyperbola method}{hyp}
+
+\begin{lemma}[Dirichlet's hyperbola method]
+\label{lem:hyp}
 Let $F(t)=\sum_{n\le t}f(n)$, $G(t)=\sum_{n\le t}g(n)$, and $1\le y\le x$. Then
-\[\sum_{n\le x}(f*g)(n)=\sum_{a\le y}f(a)\,G\Big(\frac xa\Big)+\sum_{b\le x/y}g(b)\,F\Big(\frac xb\Big)-F(y)\,G\Big(\frac xy\Big).\]
+\[
+  \sum_{n\le x}(f*g)(n)
+  =\sum_{a\le y}f(a)\,G\Big(\frac xa\Big)
+  +\sum_{b\le x/y}g(b)\,F\Big(\frac xb\Big)
+  -F(y)\,G\Big(\frac xy\Big).
+\]
 \end{lemma}
 \begin{proof}
 Every point with $ab\le x$ has $a\le y$ or $b\le x/y$ (else $ab>x$). The first sum counts those with $a\le y$, the second those with $b\le x/y$, and the last removes the rectangle counted twice.
 \end{proof}
-\begin{intuition}
+
+\begin{Intuition}
 With $y=\sqrt x$, both sums have only $\sqrt x$ terms, so you pay only about $\sqrt x$ rounding errors instead of $x$. Same points, much cheaper bill.
-\end{intuition}
-\begin{example}{Gauss's circle problem}{}
-Show that the number of $(u,v)\in\mathbb Z^2$ with $u^2+v^2\le x$ is $\pi x+O(\sqrt x)$, using convolutions.
+\end{Intuition}
+
+\begin{example}[Gauss's circle problem]
+\label{ex:gauss-circle}
+Show that the number of $(u,v)\in\ZZ^2$ with $u^2+v^2\le x$ is $\pi x+O(\sqrt x)$, using convolutions.
 \end{example}
 \begin{proof}
-We quote the classical formula: for $n\ge1$, the number of representations $n=u^2+v^2$ is $4(\chi*\one)(n)$, where $\chi(a)=0,1,0,-1$ according to $a\equiv0,1,2,3\pmod4$. Let $C(t)=\sum_{a\le t}\chi(a)\in\{0,1\}$. Apply Lemma \ref{lm:hyp} with $y=\sqrt x$:
-\[\sum_{n\le x}(\chi*\one)(n)=\sum_{a\le\sqrt x}\chi(a)\floor{\frac xa}+\sum_{b\le\sqrt x}C\Big(\frac xb\Big)-C(\sqrt x)\floor{\sqrt x}.\]
+We quote the classical formula: for $n\ge1$, the number of representations $n=u^2+v^2$ is $4(\chi*\one)(n)$, where $\chi(a)=0,1,0,-1$ according to $a\equiv0,1,2,3\pmod4$. Let $C(t)=\sum_{a\le t}\chi(a)\in\{0,1\}$. Apply \Cref{lem:hyp} with $y=\sqrt x$:
+\[
+  \sum_{n\le x}(\chi*\one)(n)
+  =\sum_{a\le\sqrt x}\chi(a)\floor{\frac xa}
+  +\sum_{b\le\sqrt x}C\Big(\frac xb\Big)
+  -C(\sqrt x)\floor{\sqrt x}.
+\]
 The last two terms are $O(\sqrt x)$. In the first, removing floors costs $O(\sqrt x)$, leaving $x\sum_{a\le\sqrt x}\chi(a)/a$. This is the Leibniz series $1-\frac13+\frac15-\cdots=\frac\pi4$, truncated with error at most the next term, $O(1/\sqrt x)$. So the sum is $\frac\pi4x+O(\sqrt x)$. Multiply by $4$ and add $1$ for the origin.
 \end{proof}
 A number theory sum just computed the area of a circle. Isn't that beautiful?
 
-%==========================================================
-\section{Primes: Chebyshev and Mertens}\label{sec:primes}
+%==============================================================================
+\section{Primes: Chebyshev and Mertens}
+\label{sec:primes}
+%==============================================================================
 Here $\Lambda*\one=\log$ pays off. Define
-\[\psi(x)=\sum_{n\le x}\Lambda(n),\qquad\theta(x)=\sum_{p\le x}\log p,\qquad\pi(x)=\#\{p\le x\}.\]
-\begin{intuition}
-Primes are hard to grab directly. But $\log n$ is very easy to sum, and $\log n=\sum_{d\mid n}\Lambda(d)$ says that $\log n$ is \emph{built out of primes}. So we sum the easy side and read off information about the hard side. By Lemma \ref{lm:conv},
-\[T(x):=\sum_{n\le x}\log n=\sum_{d\le x}\Lambda(d)\floor{\frac xd}.\tag{$\star$}\]
-\end{intuition}
-\begin{theorem}{Chebyshev}{cheb}
+\[
+  \psi(x)=\sum_{n\le x}\Lambda(n),\qquad
+  \theta(x)=\sum_{p\le x}\log p,\qquad
+  \pi(x)=\#\{p\le x\}.
+\]
+\begin{Intuition}
+Primes are hard to grab directly. But $\log n$ is very easy to sum, and $\log n=\sum_{d\mid n}\Lambda(d)$ says that $\log n$ is \emph{built out of primes}. So we sum the easy side and read off information about the hard side. By \Cref{lem:conv-method},
+\[
+  T(x):=\sum_{n\le x}\log n=\sum_{d\le x}\Lambda(d)\floor{\frac xd}.\tag{$\star$}
+\]
+\end{Intuition}
+
+\begin{theorem}[Chebyshev]
+\label{thm:cheb}
 For large $x$: $\psi(x)\asymp x$, and $\pi(x)\asymp\dfrac x{\log x}$.
 \end{theorem}
 \begin{proof}
 \textbf{Step 1.} By $(\star)$,
-\[T(x)-2T\Big(\frac x2\Big)=\sum_{d\le x}\Lambda(d)\Big(\floor{\frac xd}-2\floor{\frac x{2d}}\Big).\]
+\[
+  T(x)-2T\Big(\frac x2\Big)=\sum_{d\le x}\Lambda(d)\Big(\floor{\frac xd}-2\floor{\frac x{2d}}\Big).
+\]
 The bracket is $0$ or $1$, and it equals $1$ when $x/2<d\le x$. Hence
-\[\psi(x)-\psi(x/2)\le T(x)-2T(x/2)\le\psi(x).\]
-\textbf{Step 2.} By Proposition \ref{pr:basic}(d), $T(x)-2T(x/2)=x\log2+O(\log x)$.
+\[
+  \psi(x)-\psi(x/2)\le T(x)-2T(x/2)\le\psi(x).
+\]
+\textbf{Step 2.} By \Cref{prop:basic}, $T(x)-2T(x/2)=x\log2+O(\log x)$.
 
 \textbf{Step 3 (lower bound).} So $\psi(x)\ge x\log 2+O(\log x)$.
 
@@ -755,8 +796,13 @@ The bracket is $0$ or $1$, and it equals $1$ when $x/2<d\le x$. Hence
 
 \textbf{Step 6 (to $\pi$).} First, $\theta(x)\le\pi(x)\log x$, so $\pi(x)\gg x/\log x$. Second, $\pi(x)\le\sqrt x+\sum_{\sqrt x<p\le x}\frac{\log p}{\log\sqrt x}\le\sqrt x+\frac{2\theta(x)}{\log x}\ll\frac x{\log x}$.
 \end{proof}
-\begin{theorem}{Mertens' first two theorems}{mert}
-\[\sum_{p\le x}\frac{\log p}p=\log x+O(1),\qquad\sum_{p\le x}\frac1p=\log\log x+M+O\Big(\frac1{\log x}\Big)\]
+
+\begin{theorem}[Mertens' first two theorems]
+\label{thm:mert}
+\[
+  \sum_{p\le x}\frac{\log p}p=\log x+O(1),\qquad
+  \sum_{p\le x}\frac1p=\log\log x+M+O\Big(\frac1{\log x}\Big)
+\]
 for some constant $M$.
 \end{theorem}
 \begin{proof}
@@ -764,43 +810,67 @@ for some constant $M$.
 
 \textbf{Step 2.} Higher prime powers contribute at most $\sum_p\sum_{k\ge2}\frac{\log p}{p^k}=\sum_p\frac{\log p}{p(p-1)}=O(1)$. This gives the first formula.
 
-\textbf{Step 3.} Let $a(n)=\frac{\log n}n$ if $n$ is prime, else $0$. Then $A(t)=\log t+R(t)$ with $R$ bounded for $t\ge2$. Apply Theorem \ref{th:abel} with $f(t)=1/\log t$, $y=\frac32$ (so $A(y)=0$), and note $A=0$ on $[\frac32,2)$:
-\[\sum_{p\le x}\frac1p=\frac{A(x)}{\log x}+\int_2^x\frac{A(t)}{t\log^2t}dt=1+\frac{R(x)}{\log x}+\int_2^x\frac{dt}{t\log t}+\int_2^x\frac{R(t)}{t\log^2t}dt.\]
+\textbf{Step 3.} Let $a(n)=\frac{\log n}n$ if $n$ is prime, else $0$. Then $A(t)=\sum_{n\le t}a(n)=\log t+R(t)$ with $R$ bounded for $t\ge2$. Apply \Cref{thm:abel} with $f(t)=1/\log t$, $y=\frac32$ (so $A(y)=0$), and note $A=0$ on $[\frac32,2)$:
+\[
+  \sum_{p\le x}\frac1p=\frac{A(x)}{\log x}+\int_2^x\frac{A(t)}{t\log^2t}\,dt
+  =1+\frac{R(x)}{\log x}+\int_2^x\frac{dt}{t\log t}+\int_2^x\frac{R(t)}{t\log^2t}\,dt.
+\]
 The first integral is $\log\log x-\log\log2$. The second converges as $x\to\infty$, and its tail beyond $x$ is $O(1/\log x)$.
 \end{proof}
-\begin{example}{How many prime factors does a typical number have?}{}
+
+\begin{example}[How many prime factors does a typical number have?]
+\label{ex:omega-avg}
 Show that $\sum_{n\le x}\omega(n)=x\log\log x+O(x)$.
 \end{example}
 \begin{proof}
 Count pairs $(p,n)$ with $p\mid n\le x$, summing over $p$ first:
-\[\sum_{n\le x}\omega(n)=\sum_{p\le x}\floor{\frac xp}=x\sum_{p\le x}\frac1p+O(\pi(x))=x\log\log x+O(x).\qedhere\]
+\[
+  \sum_{n\le x}\omega(n)=\sum_{p\le x}\floor{\frac xp}=x\sum_{p\le x}\frac1p+O(\pi(x))=x\log\log x+O(x).\qedhere
+\]
 \end{proof}
 So an integer near $x$ has about $\log\log x$ distinct prime factors on average. Even for $x=10^{100}$, that is only about $5.4$ (plus a bounded correction).
 
-%==========================================================
+%==============================================================================
 \section{Theorems to quote}
+\label{sec:quote}
+%==============================================================================
 Two results have proofs too long (or too advanced) for this handout. Know the statements. For proofs, see A.\,J.\ Hildebrand, \emph{Introduction to Analytic Number Theory}.
-\begin{theorem}{Prime number theorem for arithmetic progressions}{pnt}
+
+\begin{theorem}[Prime number theorem for arithmetic progressions]
+\label{thm:pnt}
 If $\gcd(a,d)=1$, the number of primes $p\le x$ with $p\equiv a\pmod d$ is
-\[\frac1{\varphi(d)}\cdot\frac x{\log x}\,(1+o(1)).\]
+\[
+  \frac1{\varphi(d)}\cdot\frac x{\log x}\,(1+o(1)).
+\]
 \end{theorem}
-\begin{theorem}{Mertens' third theorem}{m3}
-\[\prod_{p\le x}\Big(1-\frac1p\Big)=\frac{e^{-\gamma}}{\log x}\Big(1+O\Big(\frac1{\log x}\Big)\Big).\]
+
+\begin{theorem}[Mertens' third theorem]
+\label{thm:m3}
+\[
+  \prod_{p\le x}\Big(1-\frac1p\Big)=\frac{e^{-\gamma}}{\log x}\Big(1+O\Big(\frac1{\log x}\Big)\Big).
+\]
 \end{theorem}
+
 Chebyshev says $\pi(x)$ has the \emph{order} $x/\log x$; PNT says the constant is exactly $1$. In olympiads, Chebyshev is often all you need.
-\begin{example}{Primes in short-ish intervals}{}
+
+\begin{example}[Primes in short-ish intervals]
+\label{ex:short-interval}
 For every fixed $\varepsilon>0$ and all large $x$, there is a prime in $(x,(1+\varepsilon)x]$.
 \end{example}
 \begin{proof}
 By PNT, $\pi((1+\varepsilon)x)\sim\frac{(1+\varepsilon)x}{\log x}$, since $\log((1+\varepsilon)x)\sim\log x$. Hence $\pi((1+\varepsilon)x)-\pi(x)=(\varepsilon+o(1))\frac x{\log x}>0$.
 \end{proof}
-\begin{example}{Primes with a prescribed start}{}
+
+\begin{example}[Primes with a prescribed start]
+\label{ex:leading-digits}
 Show that some prime begins with the digits $2026$.
 \end{example}
 \begin{proof}
 We want a prime in $[2026\cdot10^k,\,2027\cdot10^k)$ for some $k$. The ratio of the endpoints is $1+\frac1{2026}$, so apply the previous example with $\varepsilon=\frac1{4000}$ to $x=2026\cdot10^k$, $k$ large.
 \end{proof}
-\begin{example}{How small can $\varphi(n)/n$ be?}{}
+
+\begin{example}[How small can $\varphi(n)/n$ be?]
+\label{ex:phi-liminf}
 Show that $\liminf\varphi(n)/n=0$.
 \end{example}
 \begin{proof}
@@ -809,7 +879,7 @@ Let $n=\prod_{p\le y}p$. Then $\varphi(n)/n=\prod_{p\le y}(1-\frac1p)$, which by
 Idea to steal: \textbf{to make something extreme, take the product of all small primes.}
 
 So, you have completed what is needed in analytic nt in olympiads. So, back to how I said earlier, it was hard, but it was also quite fun. 
-That's all for now. For now. 
+That's all for now. For now.
 %==============================================================================
 \section{Further reading}
 \label{sec:further}
