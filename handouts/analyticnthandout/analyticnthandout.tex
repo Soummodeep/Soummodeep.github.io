@@ -1,14 +1,21 @@
 
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan}
-% evan already loads xcolor, enumitem and cleveref, so they are not repeated.
+% evan [sexy] already loads xcolor, tcolorbox, enumitem, and cleveref.
 
 % --- Local macros (not provided by evan.sty) ---
-\newcommand{\one}{\mathbf{1}}                      % the constant function 1
+\newcommand{\one}{\mathbf{1}}
 \providecommand{\key}[1]{\textbf{\color{red!70!black}#1}}
-\newenvironment{intuition}
-  {\par\smallskip\noindent\textbf{\color{green!40!black}Intuition.}\ }
-  {\par\smallskip}
+
+% --- Custom Intuition Environment ---
+\newtcolorbox{Intuition}[1][]{
+  breakable,
+  colback=green!5!white,       
+  colframe=green!45!black,    
+  fonttitle=\bfseries,
+  title=Intuition,
+  #1                        
+}
 
 \title{Analytic Number Theory in Olympiads}
 \author{Soummodeep Das}
@@ -18,6 +25,7 @@
 
 \maketitle
 
+\tableofcontents
 %==============================================================================
 \section{What is analytic NT really?}
 %==============================================================================
