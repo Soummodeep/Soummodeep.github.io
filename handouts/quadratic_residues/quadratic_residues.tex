@@ -1,0 +1,349 @@
+\documentclass[11pt]{scrartcl}
+\usepackage[sexy,noasy]{evan}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\begin{document}
+\title{Quadratic Residues}
+\subtitle{Legendre symbol manipulation}
+\author{Soummodeep Das}
+\date{December 2026}
+\maketitle
+
+\begin{abstract}
+Quadratic residues are the start of a large tree of results that grows out of
+one question: when can we solve a quadratic equation modulo $p$?
+The focus here is \emph{Legendre symbol manipulation}: turning statements about
+squares into algebra, and then doing the algebra.
+\end{abstract}
+
+\tableofcontents
+
+\section{Residues and non-residues}
+Throughout, $p$ is an \textbf{odd} prime unless stated otherwise,
+$w = \frac{p-1}{2}$, and $\FF_p$ is the field of integers modulo $p$.
+
+\begin{definition}
+Let $p$ be a prime and $a \not\equiv 0 \pmod p$. We call $a$ a
+\vocab{quadratic residue} (QR) mod $p$ if $x^2 \equiv a$ has a solution, and a
+\vocab{quadratic non-residue} (NQR) otherwise.
+\end{definition}
+Basically, we are asking when $\sqrt a$ exists modulo $p$.
+
+\begin{lemma}\label{lem:two}
+If $a$ is a QR, then $x^2 \equiv a \pmod p$ has exactly two solutions.
+\end{lemma}
+\begin{proof}
+Pick a solution $y$. Then $x^2 \equiv y^2$ means $p \mid (x-y)(x+y)$, so
+$x \equiv \pm y$. These two are distinct, since $2y \not\equiv 0$.
+\end{proof}
+
+\begin{proposition}
+There are exactly $w$ quadratic residues and $w$ non-residues, and the residues are
+$1^2, 2^2, \dots, w^2$.
+\end{proposition}
+\begin{proof}
+The residues are the values of $1^2,\dots,(p-1)^2$. Since $x^2 \equiv (p-x)^2$,
+the first $w$ of these give everything. They are pairwise distinct, because
+$x^2\equiv y^2$ with $1\le x,y\le w$ forces $x \equiv y$
+(the other option $p \mid x+y$ is impossible as $0<x+y<p$).
+\end{proof}
+
+\section{The Legendre symbol}
+\begin{definition}
+For an integer $a$, the \vocab{Legendre symbol} is
+\[ \leg ap = \begin{cases} 1 & a \text{ is a QR,}\\ 0 & p \mid a,\\ -1 & a \text{ is an NQR.}\end{cases} \]
+\end{definition}
+The single most useful consequence of \Cref{lem:two} is the following.
+\begin{proposition}[Counting square roots]\label{prop:count}
+For every $a \in \FF_p$, the number of $x\in\FF_p$ with $x^2 = a$ equals
+$1 + \leg ap$.
+\end{proposition}
+\begin{proof}
+It is $2$, $1$, $0$ according as $a$ is a QR, zero, or an NQR.
+\end{proof}
+
+\subsection{Multiplicativity}
+If $x$ and $y$ are QRs then clearly so is $xy$. (Nothing similar holds for $x\pm y$.)
+\begin{lemma}
+For nonzero residues: $\text{QR}\times\text{QR} = \text{QR}$,
+$\text{QR}\times\text{NQR}=\text{NQR}$, and $\text{NQR}\times\text{NQR}=\text{QR}$.
+\end{lemma}
+\begin{proof}
+The first is clear: $u^2v^2 = (uv)^2$. For the second, if $u^2 \cdot n = v^2$
+then $n = (v u^{-1})^2$, a contradiction.
+
+For the third, there is a fun combinatorial argument. Let $X$ and $Y$ be the sets
+of QRs and NQRs, so $\FF_p^\times = X \sqcup Y$ and $\lvert X\rvert=\lvert Y\rvert$.
+Fix $n \in Y$. Multiplication by $n$ permutes $\FF_p^\times$, and by the second
+part $nX \subseteq Y$, so $nX = Y$. Hence $nY$ must be the remaining set $X$.
+\end{proof}
+
+\begin{theorem}[Complete multiplicativity]
+For all integers $a$, $b$,
+\[ \leg ap \leg bp = \leg{ab}p. \]
+\end{theorem}
+\begin{proof}
+If $p\mid ab$ both sides vanish; otherwise this is the previous lemma.
+\end{proof}
+
+\section{Euler's criterion}
+To compute with the symbol we need an algebraic formula for it.
+First, a fact about polynomials.
+\begin{theorem}[Lagrange]
+A nonzero polynomial over $\FF_p$ of degree $d$ has at most $d$ roots.
+\end{theorem}
+\begin{proof}
+Induct on $d$, the case $d=0$ being clear. If $f(r)=0$, the factor theorem gives
+$f(X) = (X-r)g(X)$ with $\deg g = d-1$. As $\FF_p$ has no zero divisors, every
+root of $f$ other than $r$ is a root of $g$, of which there are at most $d-1$.
+\end{proof}
+
+\begin{theorem}[Euler's criterion]
+For every integer $a$,
+\[ \leg ap \equiv a^{w} \pmod p. \]
+\end{theorem}
+\begin{proof}
+The case $p \mid a$ is clear. If $a \equiv x^2$ is a QR, then
+$a^w \equiv x^{p-1} \equiv 1$ by Fermat. So the $w$ residues are roots of
+$X^w - 1$, and by Lagrange there are no others. Every NQR $a$ therefore has
+$a^w \ne 1$. But $(a^w-1)(a^w+1) = a^{p-1}-1 = 0$, so $a^w = -1$.
+\end{proof}
+
+\begin{remark}
+This gives a second proof of multiplicativity: $(ab)^w = a^wb^w$, and two
+elements of $\{-1,0,1\}$ that agree mod $p>2$ are equal.
+\end{remark}
+
+\begin{corollary}[First supplement]\label{cor:minusone}
+$\leg{-1}p = (-1)^{w}$. So $-1$ is a QR if $p \equiv 1 \pmod 4$ and an NQR if
+$p\equiv 3 \pmod 4$.
+\end{corollary}
+This is closely tied to Fermat's Christmas theorem on sums of two squares.
+
+\subsection{The primitive root viewpoint}
+\begin{theorem}[Primitive roots]
+There exists $g \in \FF_p^\times$ of multiplicative order $p-1$.
+\end{theorem}
+\begin{proof}
+Let $d \mid p-1$ and write $X^{p-1}-1 = (X^d-1)Q(X)$. The left side has $p-1$
+roots and $Q$ has at most $p-1-d$, so $X^d-1$ has exactly $d$ roots. Now let
+$q^e$ be a prime power exactly dividing $p-1$. There are $q^e$ solutions to
+$x^{q^e}=1$ and only $q^{e-1}$ to $x^{q^{e-1}}=1$, so some element has order
+$q^e$. The product of such elements over all primes $q \mid p-1$ has order $p-1$,
+since the orders are pairwise coprime.
+\end{proof}
+
+\begin{lemma}
+Let $g$ be a primitive root and $a = g^k$. Then $a$ is a QR if and only if $k$ is even.
+\end{lemma}
+\begin{proof}
+The elements $g^{2j}$ for $0\le j<w$ are $w$ distinct squares, so they are all
+of the QRs.
+\end{proof}
+
+\section{Character sums}
+\begin{lemma}[Power sums]\label{lem:power}
+For every integer $x \ge 0$,
+\[ 1^x + 2^x + \dots + (p-1)^x \equiv
+\begin{cases} -1 & p-1 \mid x,\\ 0 & \text{otherwise}\end{cases} \pmod p. \]
+\end{lemma}
+\begin{proof}
+If $p-1\mid x$, every term is $1$ and the sum is $p-1$. Otherwise let $g$ be a
+primitive root, so $g^x \ne 1$. Multiplication by $g$ permutes $\FF_p^\times$,
+so $S = \sum t^x = \sum (gt)^x = g^x S$, forcing $S=0$.
+\end{proof}
+When $x>0$ we may add the term $t = 0$ for free. When $x = 0$ (with $0^0=1$),
+the sum over all of $\FF_p$ is $p \equiv 0$.
+
+\begin{lemma}[Linear sum]\label{lem:linear}
+If $p \nmid a$, then $\displaystyle\sum_{n=1}^{p} \leg{an+b}p = 0$.
+\end{lemma}
+\begin{proof}
+As $n$ runs over all residues, so does $an+b$. There are equally many $+1$'s and
+$-1$'s, and one $0$.
+\end{proof}
+\begin{proof}[Second proof, by pure algebra]
+Multiplying by $\leg{a^{-1}}p$, we may assume $a=1$; call the sum $S$. Then
+\[ S \equiv \sum_{n=1}^p (n+b)^w
+ = \sum_{k=0}^{w} \binom wk b^k \sum_{n=1}^p n^{w-k} \equiv 0 \pmod p \]
+by \Cref{lem:power}, as every exponent is less than $p-1$. Since one term of $S$
+is zero, $\lvert S\rvert \le p-1$, hence $S=0$.
+\end{proof}
+
+\begin{theorem}[The basic quadratic sum]\label{thm:quad}
+If $p \nmid a$, then $\displaystyle\sum_{n=1}^{p} \leg{n^2+a}p = -1$.
+\end{theorem}
+The pairing trick no longer works, but algebra does.
+\begin{proof}
+Call the sum $S$. By Euler,
+\[ S \equiv \sum_{n=1}^p (n^2+a)^w
+ = \sum_{k=0}^w \binom wk a^k \sum_{n=1}^p n^{p-1-2k} \equiv -1 \pmod p, \]
+since only $k=0$ survives. As $\lvert S \rvert \le p$, either $S=-1$ or $S=p-1$.
+Suppose $S = p-1$. Then $p-1$ terms equal $1$ and one term equals $0$. But the
+zeros of $n^2+a$ come in pairs $\pm r$ with $r \ne 0$ (as $a\ne0$), so there
+cannot be exactly one. Hence $S=-1$.
+\end{proof}
+
+\begin{corollary}\label{cor:ab}
+If $a \not\equiv b$, then $\displaystyle\sum_{n=1}^p \leg{(n+a)(n+b)}p = -1$.
+\end{corollary}
+\begin{proof}
+Put $m = n + \frac{a+b}2$ and $d = \frac{a-b}2 \ne 0$. The product is $m^2-d^2$.
+\end{proof}
+
+\begin{theorem}[General quadratic]
+Let $p \nmid a$ and $\Delta = b^2-4ac$. Then
+\[ \sum_{n=1}^p \leg{an^2+bn+c}p =
+\begin{cases} -\leg ap & p\nmid\Delta,\\ (p-1)\leg ap & p\mid\Delta.\end{cases} \]
+\end{theorem}
+\begin{proof}
+Completing the square, $4a(an^2+bn+c) = (2an+b)^2 - \Delta$. Since
+$\leg{4a}p=\leg ap$ and $m=2an+b$ runs over all residues, the sum equals
+$\leg ap \sum_m \leg{m^2-\Delta}p$. Apply \Cref{thm:quad}, or note that for
+$p \mid\Delta$ there are $p-1$ terms equal to $1$.
+\end{proof}
+
+\section{Worked examples}
+\begin{example}[Consecutive squares]
+Find $N = \lvert\{x^2 : x\in\FF_p\} \cap \{y^2+1 : y \in\FF_p\}\rvert$.
+\end{example}
+\begin{soln}
+We count $z$ such that both $z=a+1$ and $z-1=a$ are squares (zero included).
+The key is to build an indicator: put
+\[ f(a) = \left(1+\leg ap\right)\left(1+\leg{a+1}p\right). \]
+If $a, a+1$ are both QRs, then $f(a)=4$; if either is an NQR, $f(a)=0$.
+The exceptions are the two values where a symbol vanishes:
+\begin{itemize}
+\ii $a=0$: $f(0) = 2$, but it should count $4$. Add a correction of $2$.
+\ii $a=-1$: $f(-1) = 1+\leg{-1}p$. It should count $4$ when $-1$ is a QR
+(where $f=2$) and $0$ otherwise (where $f=0$). Add $1+\leg{-1}p$.
+\end{itemize}
+Therefore, using \Cref{lem:linear} and \Cref{cor:ab},
+\begin{align*}
+4N &= \sum_{a\in\FF_p} f(a) + 2 + \left(1+\leg{-1}p\right) \\
+&= \sum_a \left[ \leg{a(a+1)}p + \leg ap + \leg{a+1}p + 1\right] + 3 + \leg{-1}p\\
+&= -1 + 0 + 0 + p + 3 + \leg{-1}p.
+\end{align*}
+Hence \[ N = \frac14\left(p+2+(-1)^{w}\right). \]
+\end{soln}
+
+\begin{example}[Points on the unit circle]
+Find the number of solutions to $x^2+y^2 = 1$ over $\FF_p$.
+\end{example}
+For $p=7$ the table of $x^2+y^2 \bmod 7$ is as follows; there are $8$ entries equal to $1$.
+\begin{center}
+\begin{tabular}{c|ccccccc}
+ & $0^2$ & $1^2$ & $2^2$ & $3^2$ & $4^2$ & $5^2$ & $6^2$ \\ \hline
+$0^2$ & 0&1&4&2&2&4&1\\
+$1^2$ & 1&2&5&3&3&5&2\\
+$2^2$ & 4&5&1&6&6&1&5\\
+$3^2$ & 2&3&6&4&4&6&3\\
+$4^2$ & 2&3&6&4&4&6&3\\
+$5^2$ & 4&5&1&6&6&1&5\\
+$6^2$ & 1&2&5&3&3&5&2
+\end{tabular}
+\end{center}
+\begin{soln}
+Count one row at a time: fix $y=c$. By \Cref{prop:count} there are
+$1+\leg{1-c^2}p$ choices of $x$. Summing over all rows and using \Cref{thm:quad},
+\[ \sum_{c\in\FF_p}\left(1+\leg{1-c^2}p\right)
+= p + \leg{-1}p \sum_{c} \leg{c^2-1}p = p - (-1)^{w}. \]
+\end{soln}
+
+\section{Iran TST 2020/6}
+\begin{problem}[Iran TST 2020/6]
+Let $p$ be an odd prime and $n = \frac{p-1}2$. Find all
+$(x_1,\dots,x_n)\in\FF_p^n$ such that
+\[ \sum x_i = \sum x_i^2 = \dots = \sum x_i^n. \]
+\end{problem}
+\begin{soln}
+\textbf{Answer.} For $p=3$, every $x_1 \in \FF_3$ (the condition is vacuous).
+For $p>3$, exactly the tuples with all $x_i \in\{0,1\}$. These clearly work, so
+assume $p>3$ (thus $n \ge 2$) and prove necessity.
+
+Let $s \in \{0,\dots,p-1\}$ represent the common value, and let $e_k$ be the
+elementary symmetric polynomials of the $x_i$.
+
+\textbf{Step 1: Newton.} For $1\le k\le n$, Newton's identities give
+$k e_k = s\,(e_{k-1}-e_{k-2}+\dots\pm e_0)$. Adding this to the same identity for
+$k-1$ yields $ke_k + (k-1)e_{k-1} = s e_{k-1}$, so $ke_k = (s-k+1)e_{k-1}$
+(also true for $k=1$). Hence $e_k = \binom sk$.
+
+\textbf{Step 2: the case $s \le n$.} Here
+$P(t) \defeq \prod (1+x_it) = \sum_{k\le n} \binom sk t^k = (1+t)^s$.
+By unique factorization, $s$ of the $x_i$ equal $1$ and the rest are $0$.
+
+\textbf{Step 3: the case $s>n$.} Put $r = p-s$, so $1\le r\le n$. Since
+$e_k = \binom{-r}k$ in $\FF_p$, we get $P(t) \equiv (1+t)^{-r} \pmod{t^{n+1}}$.
+Thus
+\[ P(t)(1+t)^r = 1 + t^{n+1}R(t), \qquad \deg R \le r-1, \tag{$\star$} \]
+as the left side has degree at most $n+r$. Differentiating,
+\[ (1+t)^{r-1}\left[P'(t)(1+t) + rP(t)\right] = t^n\left[(n+1)R(t) + tR'(t)\right]. \]
+Hence $(1+t)^{r-1}$ divides $(n+1)R+tR'$, which has degree at most $r-1$, so
+\[ (n+1)R + tR' = c(1+t)^{r-1} \quad\text{and}\quad P'(1+t) + rP = ct^n \]
+for a constant $c$.
+
+\begin{claim}
+$\deg R = r-1$ and $\deg P = n$; in particular all $x_i \neq 0$.
+\end{claim}
+\begin{proof}
+The coefficient of $t^j$ in $(n+1)R+tR'$ is $(n+1+j)R_j$, and
+$0<n+1+j\le n+r\le p-1$. If $c=0$ this forces $R=0$, so $P(1+t)^r=1$, which is
+impossible as $r\ge1$. So $c \ne 0$, hence $R_{r-1}\ne0$. Comparing degrees in
+$(\star)$ gives $\deg P = n$.
+\end{proof}
+
+\begin{claim}
+The $x_i$ are pairwise distinct.
+\end{claim}
+\begin{proof}
+A repeated root $t_0$ of $P$ satisfies $P(t_0)=P'(t_0)=0$, so $ct_0^n=0$ and
+$t_0=0$. But $P(0)=1$.
+\end{proof}
+
+\textbf{Step 4: quadratic residues finish.} Let $F(x) = \prod(x-x_i)$.
+Substituting $t=-1/x$ in $(\star)$ and multiplying by $x^{n+r}$ gives
+\[ F(x)(x-1)^r = x^{n+r} - G(x), \qquad G(x) = (-1)^n x^{r-1}R(-1/x), \]
+where $\deg G \le r-1$. Each root $y = x_i$ is nonzero, so by Euler
+$y^n = \leg yp = \pm1$. Therefore QR roots satisfy $y^r - G(y) = 0$, and NQR
+roots satisfy $y^r + G(y)=0$. Both polynomials have degree exactly $r$, so if
+there are $\alpha$ QRs and $\beta$ NQRs among the $x_i$, then
+$\alpha,\beta\le r$ and $\alpha+\beta = n$.
+
+On the other hand, $\alpha-\beta \equiv \sum x_i^n = s \equiv -r \pmod p$.
+Both $\alpha-\beta$ and $-r$ lie in $[-n,n]$, an interval of length less than $p$,
+so $\beta = \alpha + r$. Since $\beta \le r$, we get $\alpha=0$ and $\beta=r=n$.
+So the $x_i$ are all $n$ non-residues. But then
+$\sum x_i = \sum_{t\in\FF_p^\times} t - \sum_{j=1}^{n} j^2 = 0$
+(as $\sum_{j=1}^n j^2 = \frac12\sum_{t} t^2 = 0$ for $p>3$), whereas
+$\sum x_i = s = p-n \not\equiv 0$. Contradiction.
+\end{soln}
+
+\section{Coda: a theorem of Dirichlet}
+\begin{theorem}[Dirichlet]
+If $p\equiv3\pmod4$, there are more quadratic residues in
+$\{1,\dots,w\}$ than in $\{w+1,\dots,p-1\}$.
+\end{theorem}
+Since there are equally many residues and non-residues overall, this is the same as
+\[ \sum_{a=1}^{w} \leg ap > 0. \]
+Despite how simple it looks, no elementary proof is known ; the standard proof goes through Dirichlet's class number formula,
+so we do not prove it here.
+
+\section{Practice problems}
+\begin{exercise}
+For $p \equiv 1 \pmod 4$, show that $\sum_{a=1}^{w} \leg ap = 0$.
+\end{exercise}
+\begin{exercise}
+Show that the sum of the quadratic residues mod $p>3$, as elements of $\FF_p$, is zero.
+\end{exercise}
+\begin{exercise}
+For $p \nmid a$, count the solutions to $x^2 - y^2 = a$ over $\FF_p$.
+\end{exercise}
+\begin{exercise}
+Count the $a$ for which $a$ and $a+1$ are both non-residues.
+\end{exercise}
+\begin{exercise}
+For $p\nmid c$, count the solutions to $x^2+y^2 = c$ over $\FF_p$.
+\end{exercise}
+
+\end{document}
