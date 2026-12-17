@@ -20,7 +20,7 @@ squares into algebra, and then doing the algebra.
 
 \section{Residues and non-residues}
 Throughout, $p$ is an \textbf{odd} prime unless stated otherwise,
-$w = \frac{p-1}{2}$, and $\FF_p$ is the field of integers modulo $p$.
+and $\FF_p$ is the field of integers modulo $p$.
 
 \begin{definition}
 Let $p$ be a prime and $a \not\equiv 0 \pmod p$. We call $a$ a
@@ -38,13 +38,13 @@ $x \equiv \pm y$. These two are distinct, since $2y \not\equiv 0$.
 \end{proof}
 
 \begin{proposition}
-There are exactly $w$ quadratic residues and $w$ non-residues, and the residues are
-$1^2, 2^2, \dots, w^2$.
+There are exactly $\frac{p-1}{2}$ quadratic residues and $\frac{p-1}{2}$ non-residues, and the residues are
+$1^2, 2^2, \dots, \left(\frac{p-1}{2}\right)^2$.
 \end{proposition}
 \begin{proof}
 The residues are the values of $1^2,\dots,(p-1)^2$. Since $x^2 \equiv (p-x)^2$,
-the first $w$ of these give everything. They are pairwise distinct, because
-$x^2\equiv y^2$ with $1\le x,y\le w$ forces $x \equiv y$
+the first $\frac{p-1}{2}$ of these give everything. They are pairwise distinct, because
+$x^2\equiv y^2$ with $1\le x,y\le \frac{p-1}{2}$ forces $x \equiv y$
 (the other option $p \mid x+y$ is impossible as $0<x+y<p$).
 \end{proof}
 
@@ -100,22 +100,22 @@ root of $f$ other than $r$ is a root of $g$, of which there are at most $d-1$.
 
 \begin{theorem}[Euler's criterion]
 For every integer $a$,
-\[ \leg ap \equiv a^{w} \pmod p. \]
+\[ \leg ap \equiv a^{(p-1)/2} \pmod p. \]
 \end{theorem}
 \begin{proof}
 The case $p \mid a$ is clear. If $a \equiv x^2$ is a QR, then
-$a^w \equiv x^{p-1} \equiv 1$ by Fermat. So the $w$ residues are roots of
-$X^w - 1$, and by Lagrange there are no others. Every NQR $a$ therefore has
-$a^w \ne 1$. But $(a^w-1)(a^w+1) = a^{p-1}-1 = 0$, so $a^w = -1$.
+$a^{(p-1)/2} \equiv x^{p-1} \equiv 1$ by Fermat. So the $\frac{p-1}{2}$ residues are roots of
+$X^{(p-1)/2} - 1$, and by Lagrange there are no others. Every NQR $a$ therefore has
+$a^{(p-1)/2} \ne 1$. But $(a^{(p-1)/2}-1)(a^{(p-1)/2}+1) = a^{p-1}-1 = 0$, so $a^{(p-1)/2} = -1$.
 \end{proof}
 
 \begin{remark}
-This gives a second proof of multiplicativity: $(ab)^w = a^wb^w$, and two
+This gives a second proof of multiplicativity: $(ab)^{(p-1)/2} = a^{(p-1)/2}b^{(p-1)/2}$, and two
 elements of $\{-1,0,1\}$ that agree mod $p>2$ are equal.
 \end{remark}
 
 \begin{corollary}[First supplement]\label{cor:minusone}
-$\leg{-1}p = (-1)^{w}$. So $-1$ is a QR if $p \equiv 1 \pmod 4$ and an NQR if
+$\leg{-1}p = (-1)^{(p-1)/2}$. So $-1$ is a QR if $p \equiv 1 \pmod 4$ and an NQR if
 $p\equiv 3 \pmod 4$.
 \end{corollary}
 This is closely tied to Fermat's Christmas theorem on sums of two squares.
@@ -137,9 +137,110 @@ since the orders are pairwise coprime.
 Let $g$ be a primitive root and $a = g^k$. Then $a$ is a QR if and only if $k$ is even.
 \end{lemma}
 \begin{proof}
-The elements $g^{2j}$ for $0\le j<w$ are $w$ distinct squares, so they are all
+The elements $g^{2j}$ for $0\le j<\frac{p-1}{2}$ are $\frac{p-1}{2}$ distinct squares, so they are all
 of the QRs.
 \end{proof}
+
+\section{Quadratic reciprocity}
+Multiplicativity reduces the computation of $\leg ap$ to the cases $a=-1$, $a=2$ and
+$a=q$ an odd prime. \Cref{cor:minusone} settles the first; we now settle the other two.
+
+\subsection{Gauss's lemma}
+\begin{lemma}[Gauss]\label{lem:gauss}
+Let $p \nmid a$, and let $\mu$ be the number of $j \in \{1,\dots,\frac{p-1}2\}$ for which the
+remainder of $aj$ upon division by $p$ exceeds $p/2$. Then $\leg ap = (-1)^\mu$.
+\end{lemma}
+\begin{proof}
+For each $1\le j\le \frac{p-1}2$ write $aj \equiv \eps_j r_j \pmod p$ with $\eps_j = \pm1$ and
+$r_j \in \{1,\dots,\frac{p-1}2\}$; then exactly $\mu$ of the $\eps_j$ equal $-1$.
+The $r_j$ are pairwise distinct: if $r_j = r_k$ then $aj \equiv \pm ak$, so
+$j \equiv \pm k$. Here $j \equiv -k$ is impossible as $0<j+k<p$, so $j=k$.
+Hence the $r_j$ are a permutation of $1,\dots,\frac{p-1}2$. Multiplying all the congruences gives
+\[ a^{(p-1)/2} \left(\tfrac{p-1}2\right)! \equiv (-1)^\mu \left(\tfrac{p-1}2\right)! \pmod p. \]
+As $p$ does not divide $\left(\frac{p-1}2\right)!$, we get $a^{(p-1)/2} \equiv (-1)^\mu$,
+and Euler's criterion finishes.
+\end{proof}
+
+\begin{theorem}[Second supplement]\label{thm:two}
+$\leg 2p = (-1)^{(p^2-1)/8}$. So $2$ is a QR if $p\equiv\pm1 \pmod 8$ and an NQR if
+$p \equiv \pm3 \pmod 8$.
+\end{theorem}
+\begin{proof}
+Take $a=2$ in \Cref{lem:gauss}. The numbers $2j$ with $1 \le j\le \frac{p-1}2$ are already less
+than $p$, and $2j > p/2$ exactly when $j > p/4$. So $\mu = \frac{p-1}2 - \lfloor p/4 \rfloor$.
+Writing $p = 8k+r$:
+\begin{center}
+\begin{tabular}{c|cccc}
+$r$ & $1$ & $3$ & $5$ & $7$ \\ \hline
+$\frac{p-1}2$ & $4k$ & $4k+1$ & $4k+2$ & $4k+3$ \\
+$\lfloor p/4\rfloor$ & $2k$ & $2k$ & $2k+1$ & $2k+1$ \\
+$\mu$ & $2k$ & $2k+1$ & $2k+1$ & $2k+2$
+\end{tabular}
+\end{center}
+Thus $\mu$ is even exactly when $r \in \{1,7\}$, which is also exactly when
+$(p^2-1)/8$ is even.
+\end{proof}
+
+\subsection{Eisenstein's lemma}
+\begin{lemma}[Eisenstein]\label{lem:eisenstein}
+Let $a$ be an \emph{odd} integer with $p\nmid a$, and set
+$T(a,p) = \sum_{j=1}^{(p-1)/2} \left\lfloor \frac{aj}p \right\rfloor$. Then $\leg ap = (-1)^{T(a,p)}$.
+\end{lemma}
+\begin{proof}
+Keep the notation of the proof of \Cref{lem:gauss} and let $\rho_j \in \{1,\dots,p-1\}$
+be the remainder in $aj = p\lfloor aj/p\rfloor + \rho_j$. Then $\rho_j = r_j$ if
+$\eps_j = 1$, and $\rho_j = p - r_j$ if $\eps_j=-1$. Put
+$S = \sum_{j=1}^{(p-1)/2} j = \sum_{j=1}^{(p-1)/2} r_j$. Summing over $j$ and reducing modulo $2$
+(where $p-r_j \equiv p + r_j$),
+\[ aS = pT(a,p) + \sum_j \rho_j \equiv pT(a,p) + S + \mu p \pmod 2. \]
+So $(a-1)S \equiv p\,(T(a,p)+\mu) \pmod 2$. The left side is even as $a$ is odd, and $p$
+is odd, so $T(a,p) \equiv \mu \pmod 2$. Apply \Cref{lem:gauss}.
+\end{proof}
+
+\subsection{The law}
+\begin{theorem}[Quadratic reciprocity]\label{thm:qr}
+Let $p$ and $q$ be distinct odd primes. Then
+\[ \leg pq \leg qp = (-1)^{\frac{p-1}2 \cdot \frac{q-1}2}. \]
+\end{theorem}
+\begin{proof}
+Consider the $\frac{p-1}2 \cdot \frac{q-1}2$ lattice points $(x,y)$ with
+$1\le x\le \frac{p-1}2$ and $1\le y\le \frac{q-1}2$. None lies on the line $py = qx$,
+since that would force $p \mid x$.
+
+\emph{Below the line.} For fixed $x$ these are the points with $1\le y < qx/p$ and
+$y \le \frac{q-1}2$. Since $\frac{qx}p \le \frac{q(p-1)}{2p} < \frac q2$, we have
+$\lfloor qx/p\rfloor \le \frac{q-1}2$, so there are exactly $\lfloor qx/p \rfloor$ of them.
+In total there are $T(q,p)$.
+
+\emph{Above the line.} By the same argument with the roles of $(p,x)$ and $(q,y)$
+exchanged, there are $T(p,q)$.
+
+Hence $T(q,p) + T(p,q) = \frac{p-1}2 \cdot \frac{q-1}2$, and \Cref{lem:eisenstein} gives
+\[ \leg qp \leg pq = (-1)^{T(q,p)+T(p,q)} = (-1)^{\frac{p-1}2 \cdot \frac{q-1}2}. \qedhere \]
+\end{proof}
+In words: $\leg pq = \leg qp$, \emph{unless} $p \equiv q \equiv 3 \pmod 4$, in which case
+$\leg pq = -\leg qp$.
+
+\subsection{Using the law}
+\begin{example}[A computation]
+Is $219$ a square modulo the prime $383$?
+\end{example}
+\begin{soln}
+Factor $219 = 3\cdot 73$. Since $3 \equiv 383 \equiv 3 \pmod 4$,
+\[ \leg{3}{383} = -\leg{383}{3} = -\leg{2}{3} = 1. \]
+Since $73 \equiv 1 \pmod 4$, and $383 \equiv 18 = 2\cdot 3^2 \pmod{73}$,
+\[ \leg{73}{383} = \leg{383}{73} = \leg{2}{73}\leg{3}{73}^2 = 1, \]
+as $73 \equiv 1 \pmod 8$. Hence $\leg{219}{383}=1$: yes, it is.
+\end{soln}
+
+\begin{example}[When is $-3$ a square?]
+For a prime $p>3$, show that $\leg{-3}p = 1$ if and only if $p \equiv 1 \pmod 3$.
+\end{example}
+\begin{soln}
+By \Cref{cor:minusone} and \Cref{thm:qr},
+\[ \leg{-3}p = \leg{-1}p \leg 3p = (-1)^{(p-1)/2} \cdot (-1)^{(p-1)/2} \leg p3 = \leg p3, \]
+and $\leg p3 = 1$ exactly when $p \equiv 1 \pmod 3$.
+\end{soln}
 
 \section{Character sums}
 \begin{lemma}[Power sums]\label{lem:power}
@@ -164,8 +265,8 @@ $-1$'s, and one $0$.
 \end{proof}
 \begin{proof}[Second proof, by pure algebra]
 Multiplying by $\leg{a^{-1}}p$, we may assume $a=1$; call the sum $S$. Then
-\[ S \equiv \sum_{n=1}^p (n+b)^w
- = \sum_{k=0}^{w} \binom wk b^k \sum_{n=1}^p n^{w-k} \equiv 0 \pmod p \]
+\[ S \equiv \sum_{n=1}^p (n+b)^{(p-1)/2}
+ = \sum_{k=0}^{(p-1)/2} \binom{(p-1)/2}{k} b^k \sum_{n=1}^p n^{(p-1)/2-k} \equiv 0 \pmod p \]
 by \Cref{lem:power}, as every exponent is less than $p-1$. Since one term of $S$
 is zero, $\lvert S\rvert \le p-1$, hence $S=0$.
 \end{proof}
@@ -176,8 +277,8 @@ If $p \nmid a$, then $\displaystyle\sum_{n=1}^{p} \leg{n^2+a}p = -1$.
 The pairing trick no longer works, but algebra does.
 \begin{proof}
 Call the sum $S$. By Euler,
-\[ S \equiv \sum_{n=1}^p (n^2+a)^w
- = \sum_{k=0}^w \binom wk a^k \sum_{n=1}^p n^{p-1-2k} \equiv -1 \pmod p, \]
+\[ S \equiv \sum_{n=1}^p (n^2+a)^{(p-1)/2}
+ = \sum_{k=0}^{(p-1)/2} \binom{(p-1)/2}{k} a^k \sum_{n=1}^p n^{p-1-2k} \equiv -1 \pmod p, \]
 since only $k=0$ survives. As $\lvert S \rvert \le p$, either $S=-1$ or $S=p-1$.
 Suppose $S = p-1$. Then $p-1$ terms equal $1$ and one term equals $0$. But the
 zeros of $n^2+a$ come in pairs $\pm r$ with $r \ne 0$ (as $a\ne0$), so there
@@ -224,7 +325,7 @@ Therefore, using \Cref{lem:linear} and \Cref{cor:ab},
 &= \sum_a \left[ \leg{a(a+1)}p + \leg ap + \leg{a+1}p + 1\right] + 3 + \leg{-1}p\\
 &= -1 + 0 + 0 + p + 3 + \leg{-1}p.
 \end{align*}
-Hence \[ N = \frac14\left(p+2+(-1)^{w}\right). \]
+Hence \[ N = \frac14\left(p+2+(-1)^{(p-1)/2}\right). \]
 \end{soln}
 
 \begin{example}[Points on the unit circle]
@@ -247,7 +348,7 @@ $6^2$ & 1&2&5&3&3&5&2
 Count one row at a time: fix $y=c$. By \Cref{prop:count} there are
 $1+\leg{1-c^2}p$ choices of $x$. Summing over all rows and using \Cref{thm:quad},
 \[ \sum_{c\in\FF_p}\left(1+\leg{1-c^2}p\right)
-= p + \leg{-1}p \sum_{c} \leg{c^2-1}p = p - (-1)^{w}. \]
+= p + \leg{-1}p \sum_{c} \leg{c^2-1}p = p - (-1)^{(p-1)/2}. \]
 \end{soln}
 
 \section{Iran TST 2020/6}
@@ -301,7 +402,7 @@ A repeated root $t_0$ of $P$ satisfies $P(t_0)=P'(t_0)=0$, so $ct_0^n=0$ and
 $t_0=0$. But $P(0)=1$.
 \end{proof}
 
-\textbf{Step 4: quadratic residues finish.} Let $F(x) = \prod(x-x_i)$.
+\textbf{Step 4: quadratic residues} Let $F(x) = \prod(x-x_i)$.
 Substituting $t=-1/x$ in $(\star)$ and multiplying by $x^{n+r}$ gives
 \[ F(x)(x-1)^r = x^{n+r} - G(x), \qquad G(x) = (-1)^n x^{r-1}R(-1/x), \]
 where $\deg G \le r-1$. Each root $y = x_i$ is nonzero, so by Euler
@@ -322,16 +423,16 @@ $\sum x_i = s = p-n \not\equiv 0$. Contradiction.
 \section{Coda: a theorem of Dirichlet}
 \begin{theorem}[Dirichlet]
 If $p\equiv3\pmod4$, there are more quadratic residues in
-$\{1,\dots,w\}$ than in $\{w+1,\dots,p-1\}$.
+$\{1,\dots,\frac{p-1}{2}\}$ than in $\{\frac{p-1}{2}+1,\dots,p-1\}$.
 \end{theorem}
 Since there are equally many residues and non-residues overall, this is the same as
-\[ \sum_{a=1}^{w} \leg ap > 0. \]
+\[ \sum_{a=1}^{(p-1)/2} \leg ap > 0. \]
 Despite how simple it looks, no elementary proof is known ; the standard proof goes through Dirichlet's class number formula,
 so we do not prove it here.
 
 \section{Practice problems}
 \begin{exercise}
-For $p \equiv 1 \pmod 4$, show that $\sum_{a=1}^{w} \leg ap = 0$.
+For $p \equiv 1 \pmod 4$, show that $\sum_{a=1}^{(p-1)/2} \leg ap = 0$.
 \end{exercise}
 \begin{exercise}
 Show that the sum of the quadratic residues mod $p>3$, as elements of $\FF_p$, is zero.
@@ -344,6 +445,16 @@ Count the $a$ for which $a$ and $a+1$ are both non-residues.
 \end{exercise}
 \begin{exercise}
 For $p\nmid c$, count the solutions to $x^2+y^2 = c$ over $\FF_p$.
+\end{exercise}
+
+\begin{exercise}
+For a prime $p \ne 2,5$, show that $\leg 5p = 1$ if and only if $p \equiv \pm1 \pmod 5$.
+\end{exercise}
+\begin{exercise}
+Determine all primes $p>3$ for which $3$ is a quadratic residue.
+\end{exercise}
+\begin{exercise}
+Show that every prime divisor of $n^2+n+1$, other than $3$, is $1 \pmod 3$.
 \end{exercise}
 
 \end{document}
