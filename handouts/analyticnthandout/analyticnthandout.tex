@@ -184,8 +184,9 @@ Now, there is another problem that is far more interesting, though it is a littl
   numbers with $n$ non-squarefree and at most $0.484N$ numbers with $N-n$
   non-squarefree. So the number of indices $n$ with either $n$ or $N-n$
   non-squarefree is at most $2 \cdot 0.484N = 0.968N$, and therefore at least
-  $N - 0.968N = 0.032N$ of the indices have both $n$ and $N-n$ squarefree. If
-  $N \ge 32$, then $0.032N \ge 1$, so at least one such $n$ exists. 
+  $N - 1 - 0.968N = 0.032N - 1$ of the indices have both $n$ and $N-n$
+  squarefree. If $N \ge 32$, then $0.032N - 1 > 0$, so at least one such $n$
+  exists.
   Now, it suffices to show that all $N \le 31$ are a sum of two squarefree integers,
   which is quite easy to show. So, I will leave it as an exercise to the reader.
 \end{proof}
@@ -542,12 +543,12 @@ If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write
 $\zeta(s)=L_{\one}(s)$ for $s>1$. Here $s$ is real; no complex analysis needed.
 \end{definition}
 
-\begin{intuition}
+\begin{Intuition}
 These are \emph{generating functions for multiplication}. In combinatorics you
 encode a sequence as $\sum a_nX^n$ because $X^aX^b=X^{a+b}$. Here we encode $f$
 as $\sum f(n)n^{-s}$ because $a^{-s}b^{-s}=(ab)^{-s}$. So multiplying series
 performs Dirichlet convolution automatically.
-\end{intuition}
+\end{Intuition}
 
 \begin{proposition}[Products]
 \label{prop:prod}
@@ -573,11 +574,11 @@ in $S_N$, so the difference from $L_f(s)$ is at most
 $\sum_{n>N}|f(n)|n^{-s}\to0$.
 \end{proof}
 
-\begin{intuition}
+\begin{Intuition}
 The Euler product \emph{is} unique factorisation, written as an equation.
 Expanding $(1+2^{-s}+4^{-s}+\cdots)(1+3^{-s}+9^{-s}+\cdots)\cdots$ picks exactly
 one power of each prime, so every $n$ appears exactly once.
-\end{intuition}
+\end{Intuition}
 
 \begin{corollary}[The constant we wanted]
 \label{cor:mu-zeta2}
@@ -616,45 +617,24 @@ Well, we can find it even faster with \vocab{L-functions}
 \end{example}
 
 \begin{proof}
-By convolution, we know
-  \[
-    \sum_{n \ge 1} g(n) n^{-s}
-    =L_{g}(s)
-    = L_{\mu^2}(s)L_{\mu}(s)
-    = \frac{\zeta(s)}{\zeta(2s)} \dot \frac{1}{\zeta(s)}
-    = \frac{1}{\zeta(2s)}
-    = \sum_{n \ge 1} \mu(n) {n}^{-2s}
-    = \sum_{n \ge 1}_{n is a square} \mu(\sqrt(n)) n^{-s}
-  \]
- Now, we get that
-  \[
-    g(n)=\begin{cases}\mu(\sqrt n)&n\text{ is a square},\\0&\text{otherwise}.\end{cases}
-  \]
-  By matching the coefficients of $n^{-s}$
+By convolution,
+\begin{align*}
+  \sum_{n\ge1}g(n)n^{-s}
+  = L_g(s)
+  &= L_{\mu^2}(s)L_{\mu}(s)
+   = \frac{\zeta(s)}{\zeta(2s)}\cdot\frac{1}{\zeta(s)}
+   = \frac{1}{\zeta(2s)}\\
+  &= \sum_{m\ge1}\mu(m)m^{-2s}
+   = \sum_{\substack{n\ge1\\ n=m^2}}\mu(m)n^{-s}.
+\end{align*}
+Matching the coefficients of $n^{-s}$, we get
+\[
+  g(n)=\begin{cases}\mu(\sqrt n)&n\text{ is a square},\\0&\text{otherwise}.\end{cases}
+\]
 \end{proof}
 
-See? Using this method was so much faster, more fun, and better
-You have probably already noticed the similarities of L-functions
-and generating functions by now.
-In generating functions, we calculate polynomials and seek the coefficients
-of $x^n$ by using products, sums, etc. of polynomials.
-In L-functions, we calculate products and sums of infinite series
-for a variable $s$ and calculate the coefficients of $n^{-s}$
-In both cases, we find the functions by using this calculation.
-
-There are a lot of things you can do with L-functions, and I am unable 
-to fit this in my text editor.So I recommend 
-looking through Hildebrand's analytic number theory notes if you are interested.
-These are quite advanced, and I recommend at least learning complex analysis
-before going through the notes. 
-\\
-But, if you are lazy like me, then just read this handout.
-
-
-\end{proof}
-
-
-Since $\mu(p^j)=0$ for $j\ge 2$, only $j=0,1$ contribute:
+\begin{remark}
+We can check this on prime powers. Since $\mu(p^j)=0$ for $j\ge 2$, only $j=0,1$ contribute:
 \[
 g(p^k)=\sum_{j=0}^{k}\mu^2(p^j)\,\mu(p^{k-j}).
 \]
@@ -674,7 +654,24 @@ g(n)=\begin{cases}
 \end{cases}
 \]
 that is, $g(n)=\mu(m)$ when $n=m^2$ with $m$ squarefree.
-\end{example}
+\end{remark}
+
+See? Using this method was so much faster, more fun, and better
+You have probably already noticed the similarities of L-functions
+and generating functions by now.
+In generating functions, we calculate polynomials and seek the coefficients
+of $x^n$ by using products, sums, etc. of polynomials.
+In L-functions, we calculate products and sums of infinite series
+for a variable $s$ and calculate the coefficients of $n^{-s}$
+In both cases, we find the functions by using this calculation.
+
+There are a lot of things you can do with L-functions, and I am unable 
+to fit this in my text editor.So I recommend 
+looking through Hildebrand's analytic number theory notes if you are interested.
+These are quite advanced, and I recommend at least learning complex analysis
+before going through the notes. 
+
+But, if you are lazy like me, then just read this handout.
 
 \begin{example}[Euclid via $\zeta$]
 Prove there are infinitely many primes using $\zeta$.
@@ -684,8 +681,6 @@ If there were finitely many, $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ would stay
 bounded as $s\to1^+$. But for every $N$, $\zeta(s)\ge\sum_{n\le N}n^{-s}\to\sum_{n\le N}\frac1n$,
 which is arbitrarily large.
 \end{proof}
-
-
 
 %==============================================================================
 \section{Estimation go brrr!}
