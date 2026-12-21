@@ -533,6 +533,7 @@ although individually $\sigma(n)$ jumps wildly.
 \section{Dirichlet series and mean values}
 \label{sec:dirichlet-series}
 %==============================================================================
+
 You saw that the constant above was $\sum\mu(m)/m^2$. How do we find such
 things? With \key{L-functions}.
 
@@ -541,12 +542,12 @@ If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write
 $\zeta(s)=L_{\one}(s)$ for $s>1$. Here $s$ is real; no complex analysis needed.
 \end{definition}
 
-\begin{Intuition}
+\begin{intuition}
 These are \emph{generating functions for multiplication}. In combinatorics you
 encode a sequence as $\sum a_nX^n$ because $X^aX^b=X^{a+b}$. Here we encode $f$
 as $\sum f(n)n^{-s}$ because $a^{-s}b^{-s}=(ab)^{-s}$. So multiplying series
 performs Dirichlet convolution automatically.
-\end{Intuition}
+\end{intuition}
 
 \begin{proposition}[Products]
 \label{prop:prod}
@@ -572,11 +573,11 @@ in $S_N$, so the difference from $L_f(s)$ is at most
 $\sum_{n>N}|f(n)|n^{-s}\to0$.
 \end{proof}
 
-\begin{Intuition}
+\begin{intuition}
 The Euler product \emph{is} unique factorisation, written as an equation.
 Expanding $(1+2^{-s}+4^{-s}+\cdots)(1+3^{-s}+9^{-s}+\cdots)\cdots$ picks exactly
 one power of each prime, so every $n$ appears exactly once.
-\end{Intuition}
+\end{intuition}
 
 \begin{corollary}[The constant we wanted]
 \label{cor:mu-zeta2}
@@ -606,10 +607,74 @@ products give
 \]
 \end{proof}
 
-\textbf{Guessing with series.} Since
-$\zeta(s)/\zeta(2s)=\zeta(s)\cdot\sum_m\mu(m)m^{-2s}$, we see that
-$\mu^2=\one*g$ where $g(m^2)=\mu(m)$. That is precisely the $g$ of
-\Cref{ex:squarefree}, obtained with no case work.
+Now, remember how in \Cref{ex:squarefree}, we found the 
+value of $g = \mu^2 * \mu$ to solve the problem, using convolution method.
+Well, we can find it even faster with \vocab{L-functions}
+
+\begin{example}
+  Find the function $g(n) = \mu^2 * \mu$ using L-functions.
+\end{example}
+
+\begin{proof}
+By convolution, we know
+  \[
+    \sum_{n \ge 1} g(n) n^{-s}
+    =L_{g}(s)
+    = L_{\mu^2}(s)L_{\mu}(s)
+    = \frac{\zeta(s)}{\zeta(2s)} \dot \frac{1}{\zeta(s)}
+    = \frac{1}{\zeta(2s)}
+    = \sum_{n \ge 1} \mu(n) {n}^{-2s}
+    = \sum_{n \ge 1}_{n is a square} \mu(\sqrt(n)) n^{-s}
+  \]
+ Now, we get that
+  \[
+    g(n)=\begin{cases}\mu(\sqrt n)&n\text{ is a square},\\0&\text{otherwise}.\end{cases}
+  \]
+  By matching the coefficients of $n^{-s}$
+\end{proof}
+
+See? Using this method was so much faster, more fun, and better
+You have probably already noticed the similarities of L-functions
+and generating functions by now.
+In generating functions, we calculate polynomials and seek the coefficients
+of $x^n$ by using products, sums, etc. of polynomials.
+In L-functions, we calculate products and sums of infinite series
+for a variable $s$ and calculate the coefficients of $n^{-s}$
+In both cases, we find the functions by using this calculation.
+
+There are a lot of things you can do with L-functions, and I am unable 
+to fit this in my text editor.So I recommend 
+looking through Hildebrand's analytic number theory notes if you are interested.
+These are quite advanced, and I recommend at least learning complex analysis
+before going through the notes. 
+\\
+But, if you are lazy like me, then just read this handout.
+
+
+\end{proof}
+
+
+Since $\mu(p^j)=0$ for $j\ge 2$, only $j=0,1$ contribute:
+\[
+g(p^k)=\sum_{j=0}^{k}\mu^2(p^j)\,\mu(p^{k-j}).
+\]
+Here $\mu^2(p^j)=1$ for $j=0,1$ and $0$ for $j\ge 2$, and $\mu(p^{k-j})\neq 0$ only if $k-j\in\{0,1\}$.
+
+\begin{itemize}
+\item $k=1$: $g(p)=\mu^2(1)\mu(p)+\mu^2(p)\mu(1)=-1+1=0$.
+\item $k=2$: $g(p^2)=\mu^2(1)\mu(p^2)+\mu^2(p)\mu(p)+\mu^2(p^2)\mu(1)=0-1+0=-1$.
+\item $k\ge 3$: every term has $j\ge 2$ or $k-j\ge 2$, so $g(p^k)=0$.
+\end{itemize}
+
+Therefore
+\[
+g(n)=\begin{cases}
+(-1)^{\omega(n)} & \text{if } n=m^2 \text{ with } m \text{ squarefree},\\
+0 & \text{otherwise,}
+\end{cases}
+\]
+that is, $g(n)=\mu(m)$ when $n=m^2$ with $m$ squarefree.
+\end{example}
 
 \begin{example}[Euclid via $\zeta$]
 Prove there are infinitely many primes using $\zeta$.
@@ -619,6 +684,8 @@ If there were finitely many, $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ would stay
 bounded as $s\to1^+$. But for every $N$, $\zeta(s)\ge\sum_{n\le N}n^{-s}\to\sum_{n\le N}\frac1n$,
 which is arbitrarily large.
 \end{proof}
+
+
 
 %==============================================================================
 \section{Estimation go brrr!}
