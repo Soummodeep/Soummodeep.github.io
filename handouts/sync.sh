@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-echo "Checking for updated LaTeX handouts..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-find . -type f -name "*.tex" | while read -r texfile; do
-    dir=$(dirname "$texfile")
-    base=$(basename "$texfile" .tex)
+export TEXINPUTS="$SCRIPT_DIR//:$REPO_ROOT:"
+
+echo "Checking for updated LaTeX handouts (soummo.sty)..."
+
+while IFS= read -r -d '' texfile; do
+    dir="$(dirname "$texfile")"
+    base="$(basename "$texfile" .tex)"
     pdffile="$dir/$base.pdf"
 
-    # Only compile if the PDF doesn't exist or the .tex file was modified more recently
-    if [ ! -s "$pdffile" ] || [ "$texfile" -nt "$pdffile" ]; then
+    # Only compile if the PDF is missing/empty, .tex is newer, or soummo.sty / Infinity.png changed
+    if [ ! -s "$pdffile" ] \
+        || [ "$texfile" -nt "$pdffile" ] \
+        || [ "$SCRIPT_DIR/soummo.sty" -nt "$pdffile" ] \
+        || [ "$SCRIPT_DIR/Infinity.png" -nt "$pdffile" ]; then
         echo "Compiling $texfile..."
         (
             cd "$dir"
@@ -17,9 +25,10 @@ find . -type f -name "*.tex" | while read -r texfile; do
             latexmk -c "$base.tex"
         )
     fi
-done
+done < <(find "$SCRIPT_DIR" -type f -name "*.tex" -print0)
 
 # Existing git sync commands follow below
+cd "$REPO_ROOT"
 git add .
 git commit -m "${1:-Update handouts and site}"
 git push
