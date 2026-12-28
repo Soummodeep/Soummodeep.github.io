@@ -1,12 +1,17 @@
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{soummo}
-% evan [sexy] already loads xcolor, tcolorbox, enumitem, and cleveref.
 
-% --- Local macros (not provided by evan.sty) ---
 \newcommand{\one}{\mathbf{1}}
 \providecommand{\key}[1]{\textbf{\color{red!70!black}#1}}
 
-
+\newtcolorbox{intuition}[1][]{
+  breakable,
+  colback=green!5!white,
+  colframe=green!45!black,
+  fonttitle=\bfseries,
+  title=intuition,
+  #1
+}
 
 \title{Analytic Number Theory in Olympiads}
 \author{Soummodeep Das}
@@ -153,13 +158,13 @@ Now, there is another problem that is far more interesting, though it is a littl
   Prove that every integer $N \ge 2$ is a sum of two squarefree positive integers.
 \end{problem}
 
-\begin{Intuition}
+\begin{intuition}
   More than half of all the integers are squarefree (we will prove this later).
   Construction leads us nowhere so we may pair up $n$ with $N-n$ and count the
   number of pairs that are \emph{bad}, meaning that either one of them is
   non-squarefree, to show that there is an $n$ that is good, meaning both are
   squarefree so we are done.
-\end{Intuition}
+\end{intuition}
 
 \begin{proof}
   The number of non-squarefree integers $n \le N$ is at most
@@ -535,12 +540,12 @@ If $\sum|f(n)|n^{-s}<\infty$, put $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. We write
 $\zeta(s)=L_{\one}(s)$ for $s>1$. Here $s$ is real; no complex analysis needed.
 \end{definition}
 
-\begin{Intuition}
+\begin{intuition}
 These are \emph{generating functions for multiplication}. In combinatorics you
 encode a sequence as $\sum a_nX^n$ because $X^aX^b=X^{a+b}$. Here we encode $f$
 as $\sum f(n)n^{-s}$ because $a^{-s}b^{-s}=(ab)^{-s}$. So multiplying series
 performs Dirichlet convolution automatically.
-\end{Intuition}
+\end{intuition}
 
 \begin{proposition}[Products]
 \label{prop:prod}
@@ -566,11 +571,11 @@ in $S_N$, so the difference from $L_f(s)$ is at most
 $\sum_{n>N}|f(n)|n^{-s}\to0$.
 \end{proof}
 
-\begin{Intuition}
+\begin{intuition}
 The Euler product \emph{is} unique factorisation, written as an equation.
 Expanding $(1+2^{-s}+4^{-s}+\cdots)(1+3^{-s}+9^{-s}+\cdots)\cdots$ picks exactly
 one power of each prime, so every $n$ appears exactly once.
-\end{Intuition}
+\end{intuition}
 
 \begin{corollary}[The constant we wanted]
 \label{cor:mu-zeta2}
@@ -795,9 +800,9 @@ Let $F(t)=\sum_{n\le t}f(n)$, $G(t)=\sum_{n\le t}g(n)$, and $1\le y\le x$. Then
 Every point with $ab\le x$ has $a\le y$ or $b\le x/y$ (else $ab>x$). The first sum counts those with $a\le y$, the second those with $b\le x/y$, and the last removes the rectangle counted twice.
 \end{proof}
 
-\begin{Intuition}
+\begin{intuition}
 With $y=\sqrt x$, both sums have only $\sqrt x$ terms, so you pay only about $\sqrt x$ rounding errors instead of $x$.
-\end{Intuition}
+\end{intuition}
 
 \begin{example}[Gauss's circle problem]
 \label{ex:gauss-circle}
@@ -825,12 +830,12 @@ Here $\Lambda*\one=\log$ pays off. Define
   \theta(x)=\sum_{p\le x}\log p,\qquad
   \pi(x)=\#\{p\le x\}.
 \]
-\begin{Intuition}
+\begin{intuition}
 Primes are hard to grab directly. But $\log n$ is very easy to sum, and $\log n=\sum_{d\mid n}\Lambda(d)$ says that $\log n$ is \emph{built out of primes}. So we sum the easy side and read off information about the hard side. By \Cref{lem:conv-method},
 \[
   T(x):=\sum_{n\le x}\log n=\sum_{d\le x}\Lambda(d)\floor{\frac xd}.\tag{$\star$}
 \]
-\end{Intuition}
+\end{intuition}
 
 \begin{theorem}[Chebyshev]
 \label{thm:cheb}
