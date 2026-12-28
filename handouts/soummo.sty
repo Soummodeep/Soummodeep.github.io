@@ -701,3 +701,19 @@
     \newcommand{\makehints}{\Closesolutionfile{hints}\input{hints.out}} % chktex 27
   \fi
 \fi
+
+%%fakesection %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                               INTUITION BOX                                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifevanpkg
+  \usepackage{tcolorbox}
+  \tcbuselibrary{breakable}
+  \newtcolorbox{Intuition}[1][]{
+    breakable,
+    colback=green!5!white,
+    colframe=green!45!black,
+    fonttitle=\bfseries,
+    title=Intuition,
+    #1
+  }
+\fi
