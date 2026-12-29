@@ -1,8 +1,8 @@
+
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy,noasy]{soummo}
 \usepackage{etoolbox}
 \usepackage{booktabs}
-
 \def\allhints{}
 \newcommand{\prob}[3]{%
   \begin{problem}[#1]
@@ -15,11 +15,9 @@
 \newcommand{\h}{$\star\star\star$}
 \newcommand{\coef}[1]{[x^{#1}]\,}
 \newcommand{\practice}{\subsection*{Practice problems}}
-
 \title{Generating Functions for Olympiads}
 \author{Soummodeep Das}
 \date{December 2026}
-
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,7 +28,6 @@
 \end{abstract}
 \tableofcontents
 \newpage
-
 %=====================================================
 \section{The basic idea}
 \begin{definition}
@@ -38,16 +35,13 @@
 	\[A(x)=\sum_{n\ge0}a_nx^n.\]
 	We write $\coef{n}A(x)=a_n$ for the coefficient of $x^n$.
 \end{definition}
-
 \begin{intuition}
 	$x^n$ is a \emph{label}, not a number. Adding series merges two lists of possibilities; multiplying them makes independent choices and adds up their sizes.
 	Most solutions follow one formula: \textbf{encode} the problem as a series, \textbf{manipulate} it into a nicer closed form, then \textbf{extract} the coefficient
 \end{intuition}
-
 \subsection{Formal power series}
 Formal power series are added termwise and multiplied by the \vocab{Cauchy product}
 \[\Bigl(\sum a_nx^n\Bigr)\Bigl(\sum b_nx^n\Bigr)=\sum_{n\ge0}\Bigl(\sum_{k=0}^n a_kb_{n-k}\Bigr)x^n.\]
-
 \begin{proposition}[When can we divide, compose, differentiate?]
 	Let $A(x)=\sum a_nx^n$.
 	\begin{enumerate}[(i)]
@@ -60,11 +54,9 @@ Formal power series are added termwise and multiplied by the \vocab{Cauchy produ
 \begin{proof}[Proof of (i)]
 	We need $AB=1$, that is $a_0b_0=1$ and $\sum_{k=0}^na_kb_{n-k}=0$ for $n\ge1$. If $a_0\ne0$, these determine $b_0,b_1,b_2,\dots$ one at a time. If $a_0=0$ the first equation is impossible.
 \end{proof}
-
 \begin{remark}
 	When you \emph{substitute a number} (such as $x=\tfrac12$) or talk about growth, you do need convergence. For polynomials there is nothing to check.
 \end{remark}
-
 \subsection{The dictionary of series}
 Don't know much to say here. I didn't really know what to put right after these, so I will just throw a bunch of closed form generating functions of a lot of common sequences to you.
 \begin{center}
@@ -84,7 +76,6 @@ Don't know much to say here. I didn't really know what to put right after these,
 		\bottomrule
 	\end{tabular}
 \end{center}
-
 \begin{example}[Sum of squares]
 	Find $S_n=\sum_{k=0}^nk^2$.
 \end{example}
@@ -97,12 +88,10 @@ Don't know much to say here. I didn't really know what to put right after these,
 	\[\sum_{n}S_nx^n=\frac{x+x^2}{(1-x)^4}\implies S_n=\binom{n+2}{3}+\binom{n+1}{3}=\frac{n(n+1)(2n+1)}6.\qedhere\]
 	You can see why $S_n$ was $\binom{n+2}{3}+\binom{n+1}{3}$ since the binomial coefficient $\binom{n}{3}$ results from $\frac{1}{(1-x)^4}$ and the $n+1$ translation is a result of multiplication by $x^1$
 \end{soln}
-
 \practice
 \prob{\e}{Find the OGF of $a_n=n$, of $a_n=\binom n2$, and of the harmonic numbers $H_n=1+\frac12+\dots+\frac1n$.}{For $H_n$, take partial sums of $-\log(1-x)$.}
 \prob{\e}{Evaluate $\sum_{n\ge0}\dfrac{n^2}{2^n}$.}{Put $x=\frac12$ into $x(1+x)/(1-x)^3$. Answer: $6$.}
 \prob{\m}{Prove that $\sum_{k=1}^{n}H_k=(n+1)H_n-n$.}{The OGF of the left side is $-\log(1-x)/(1-x)^2$. Compare with $\sum (n+1)H_nx^n$, the derivative of $-x\log(1-x)/(1-x)$.}
-
 %=====================================================
 \section{Linear recurrences}
 So, when you face a recurrence relation, and you want to show off in front of your friends, you can basically define a generating function for the sequnece,
@@ -115,7 +104,6 @@ Well, you wll get it better after you see this in action:
 	With $F(x)=\sum F_nx^n$, summing $F_{n+2}x^{n+2}=x\cdot F_{n+1}x^{n+1}+x^2\cdot F_nx^n$ gives $F-x=xF+x^2F$, so $F=\frac{x}{1-x-x^2}$. Factor $1-x-x^2=(1-\varphi x)(1-\psi x)$, where $\varphi,\psi=\frac{1\pm\sqrt5}2$. Then
 	\[F(x)=\frac1{\sqrt5}\Bigl(\frac1{1-\varphi x}-\frac1{1-\psi x}\Bigr),\qquad F_n=\frac{\varphi^n-\psi^n}{\sqrt5}.\qedhere\]
 \end{soln}
-
 \begin{example}[A forcing term]
 	$a_0=1$ and $a_{n+1}=2a_n+n$.
 \end{example}
@@ -124,7 +112,6 @@ Well, you wll get it better after you see this in action:
 	\[A(x)=\frac{1-2x+2x^2}{(1-x)^2(1-2x)}=\frac{2}{1-2x}-\frac{1}{(1-x)^2},\]
 	so $a_n=2^{n+1}-n-1$.
 \end{soln}
-
 \begin{theorem}[Rational generating functions]
 	For constants $c_1,\dots,c_d$ with $c_d\neq0$, the sequence satisfies $a_n=c_1a_{n-1}+\dots+c_da_{n-d}$ for all $n\ge d$ if and only if $A(x)=P(x)/Q(x)$, where $Q(x)=1-c_1x-\dots-c_dx^d$ and $\deg P<d$. If $Q(x)=\prod_i(1-r_ix)^{m_i}$ with distinct $r_i$, then
 	\[a_n=\sum_iP_i(n)\,r_i^n,\qquad\deg P_i<m_i.\]
@@ -133,7 +120,6 @@ Well, you wll get it better after you see this in action:
 	The coefficient of $x^n$ in $Q(x)A(x)$ is $a_n-c_1a_{n-1}-\dots-c_da_{n-d}$, which vanishes for $n\ge d$ exactly when $QA$ is a polynomial of degree less than $d$. The formula for $a_n$ follows from partial fractions and the expansion of $(1-rx)^{-m}$.
 \end{proof}
 Don't worry too much about this identity!
-
 \begin{example}[Tiling a $3\times n$ board with dominoes]
 	Let $a_n$ be the number of tilings. Let $b_n$ count tilings of a $3\times n$ board with one corner cell removed. Looking at the last column,
 	\[a_n=a_{n-2}+2b_{n-1},\qquad b_n=a_{n-1}+b_{n-2},\]
@@ -141,26 +127,22 @@ Don't worry too much about this identity!
 	\[A(x)=\frac{1-x^2}{1-4x^2+x^4},\]
 	so $a_{2m}=4a_{2m-2}-a_{2m-4}$, giving $1,3,11,41,153,\dots$. A system of recurrences is just a system of linear equations in series.
 \end{example}
-
 \practice
 \prob{\e}{Solve $a_0=0$, $a_1=1$, $a_n=5a_{n-1}-6a_{n-2}$.}{$A=x/((1-2x)(1-3x))$. Answer: $3^n-2^n$.}
 \prob{\e}{Solve $a_0=0$, $a_1=1$, $a_n=4a_{n-1}-4a_{n-2}$.}{Double root. Answer: $n2^{n-1}$.}
 \prob{\m}{Prove that $\displaystyle\sum_{n\ge0}F_n^2x^n=\frac{x(1-x)}{(1+x)(1-3x+x^2)}$.}{$F_n^2$ is a combination of $\varphi^{2n}$, $\psi^{2n}$ and $(-1)^n$.}
 \prob{\m}{A sequence has $a_0=1$ and $a_{n+1}=3a_n+\sqrt{8a_n^2+1}$. Show that every term is an integer and find the OGF.}{Square to get a relation symmetric in $a_n,a_{n+1}$; deduce $a_{n+2}=6a_{n+1}-a_n$. Answer: $1/(1-6x+x^2)$.}
-
 %=====================================================
 \section{Counting by multiplying}
 \begin{theorem}[Product principle]
 	Suppose an object is formed by choosing independently a part of type $1$, $\dots$, a part of type $k$, and its size is the sum of the sizes. If $A_i(x)$ is the OGF of parts of type $i$ by size, the OGF of objects is $A_1(x)A_2(x)\cdots A_k(x)$.
 \end{theorem}
 If instead we take a \emph{sequence} of any number of blocks, each of positive size with OGF $B(x)$, the OGF is $1+B+B^2+\dots=\dfrac1{1-B(x)}$.
-
 \begin{example}[Stars and bars]
 	The number of solutions of $y_1+\dots+y_k=n$ with $y_i\ge0$ is $\coef n(1-x)^{-k}=\binom{n+k-1}{k-1}$. If each $y_i\le m$, it becomes
 	\[\coef n\Bigl(\frac{1-x^{m+1}}{1-x}\Bigr)^k=\sum_{j}(-1)^j\binom kj\binom{n-j(m+1)+k-1}{k-1},\]
 	summed over $j$ with $j(m+1)\le n$. Inclusion--exclusion appears automatically.
 \end{example}
-
 \begin{example}[The fruit basket]
 	A basket of $n$ fruits has an even number of apples, a multiple of $5$ bananas, at most $4$ oranges and at most $1$ pear. How many baskets are there?
 \end{example}
@@ -168,7 +150,6 @@ If instead we take a \emph{sequence} of any number of blocks, each of positive s
 	\[\frac{1}{1-x^2}\cdot\frac{1}{1-x^5}\cdot\frac{1-x^5}{1-x}\cdot(1+x)=\frac{1}{(1-x)^2},\]
 	so there are exactly $n+1$ baskets.
 \end{soln}
-
 \begin{example}[Compositions]
 	Find the sum, over all compositions $n=c_1+\dots+c_k$ into positive integers, of the product $c_1c_2\cdots c_k$.
 \end{example}
@@ -177,7 +158,6 @@ If instead we take a \emph{sequence} of any number of blocks, each of positive s
 	\[\frac{1}{1-B}-1=\frac{x}{1-3x+x^2}=\sum_{n\ge1}F_{2n}x^n.\]
 	The answer is $F_{2n}$.
 \end{soln}
-
 \begin{example}[Sicherman dice]
 	Can two dice with positive integer faces, not the standard ones, give the same distribution of sums as two standard dice?
 \end{example}
@@ -188,27 +168,22 @@ If instead we take a \emph{sequence} of any number of blocks, each of positive s
 	\[P=x(1+x)(1+x+x^2),\qquad Q=P\cdot(1-x+x^2)^2.\]
 	Expanding, the faces are $\{1,2,2,3,3,4\}$ and $\{1,3,4,5,6,8\}$.
 \end{soln}
-
 \practice
 \prob{\e}{In how many ways can $n$ be written as $a+2b$ with $a,b\ge0$? As $a+b+c$ with $a$ even and $c\le1$?}{Answers: $\lfloor n/2\rfloor+1$ and $n+1$.}
 \prob{\e}{Show that the number of compositions of $n$ into odd parts is $F_n$, and into parts equal to $1$ or $2$ is $F_{n+1}$.}{Use $1/(1-B)$ with $B=x/(1-x^2)$, respectively $x+x^2$.}
 \prob{\m}{Show that the number of integer-sided triangles of perimeter $n$ (up to congruence) has OGF $\dfrac{x^3}{(1-x^2)(1-x^3)(1-x^4)}$.}{For $a\le b\le c<a+b$, write the sides as $(1,1,1)$ plus non-negative multiples of $(0,1,1)$, $(1,1,1)$, $(1,1,2)$.}
 \prob{\m}{Prove that the number of solutions of $a+2b+3c=n$ in non-negative integers is the integer nearest to $(n+3)^2/12$.}{Partial fractions of $1/((1-x)(1-x^2)(1-x^3))$: the main term is $(n+3)^2/12$ and the error has absolute value below $\frac12$.}
 \prob{\h}{Let $Q(n,k)=\coef k(1+x+x^2+x^3)^n$. Prove $Q(n,k)=\sum_j\binom nj\binom n{k-2j}$. (Putnam 1992)}{$1+x+x^2+x^3=(1+x)(1+x^2)$.}
-
 %=====================================================
 \section{Convolution and Catalan numbers}
 A sum of the shape $\sum_ka_kb_{n-k}$ is a signal to multiply series.
-
 \begin{example}[Vandermonde]
 	Comparing the coefficient of $x^n$ in $(1+x)^a(1+x)^b=(1+x)^{a+b}$ gives $\sum_k\binom ak\binom b{n-k}=\binom{a+b}n$. Comparing it in $(1-x^2)^n=(1-x)^n(1+x)^n$ gives
 	\[\sum_k(-1)^k\binom nk^2=\begin{cases}(-1)^{n/2}\binom n{n/2}&n\text{ even},\\0&n\text{ odd}.\end{cases}\]
 \end{example}
-
 \begin{example}
 	Since $\Bigl((1-4x)^{-1/2}\Bigr)^2=(1-4x)^{-1}$, we get $\displaystyle\sum_{k=0}^n\binom{2k}k\binom{2n-2k}{n-k}=4^n$. A bijective proof is surprisingly hard.
 \end{example}
-
 \subsection{Catalan numbers}
 A \vocab{Dyck path} of semilength $n$ has $n$ up-steps and $n$ down-steps and never goes below its starting level. Let $C_n$ be their number.
 \begin{center}
@@ -219,7 +194,6 @@ A \vocab{Dyck path} of semilength $n$ has $n$ up-steps and $n$ down-steps and ne
 		\fill[red] (8,0) circle (4pt) node[below] {first return};
 	\end{tikzpicture}
 \end{center}
-
 \begin{theorem}
 	$C(x)=\sum C_nx^n$ satisfies $C=1+xC^2$, and $C_n=\dfrac1{n+1}\dbinom{2n}n$.
 \end{theorem}
@@ -229,21 +203,17 @@ A \vocab{Dyck path} of semilength $n$ has $n$ up-steps and $n$ down-steps and ne
 	By the binomial theorem, $\coef{n+1}\bigl(-\sqrt{1-4x}\bigr)=\frac{2}{n+1}\binom{2n}{n}$, which gives the formula.
 \end{proof}
 Catalan numbers also count balanced bracket strings, full binary trees, triangulations of a convex $(n+2)$-gon and non-crossing handshakes among $2n$ people at a round table: each splits into two smaller copies of itself.
-
 \begin{example}[Quadratic self-convolution]
 	Let $a_0=1$ and $\sum_{k=0}^na_ka_{n-k}=1$ for all $n$. Then $A(x)^2=\frac1{1-x}$, so $A=(1-x)^{-1/2}$ (as $a_0=1$) and $a_n=\binom{2n}n4^{-n}$.
 \end{example}
-
 \begin{example}[Motzkin and Schr\"oder]
 	Paths with steps up, down and flat that stay non-negative satisfy $M=1+xM+x^2M^2$. If the flat step has length $2$ (large Schr\"oder numbers, with $x$ marking semilength), then $R=1+xR+xR^2$.
 \end{example}
-
 \practice
 \prob{\e}{Prove $\sum_{k}\binom ks\binom{n-k}t=\binom{n+1}{s+t+1}$.}{Multiply $x^s/(1-x)^{s+1}$ by $x^t/(1-x)^{t+1}$ and compare with the OGF of $\binom{n+1}{s+t+1}$.}
 \prob{\m}{Prove $\displaystyle\sum_{k=0}^nC_k\binom{2n-2k}{n-k}=\binom{2n+1}n$.}{Show that $C(x)/\sqrt{1-4x}=\sum\binom{2n+1}{n}x^n$, using $C/\sqrt{1-4x}=(\,(1-4x)^{-1/2}-1)/(2x)$.}
 \prob{\m}{Show that $C_n$ is odd if and only if $n=2^m-1$.}{Modulo $2$, $C=1+xC^2\equiv1+xC(x^2)$.}
 \prob{\h}{Let $T_n$ count ways to cut a convex $(2n+2)$-gon into quadrilaterals by non-crossing diagonals. Show $T=1+xT^3$. (Find $T_n$ after reading Section~\ref{sec:lagrange}.)}{Look at the quadrilateral containing a fixed side; three smaller polygons hang from its other sides.}
-
 %=====================================================
 \section{Binomial sums: the Snake Oil method}
 To evaluate $f(n)=\sum_k(\cdots)$, The ``Snake Oil'' method says:
@@ -253,14 +223,12 @@ To evaluate $f(n)=\sum_k(\cdots)$, The ``Snake Oil'' method says:
 	\ii do the inner sum over $n$ using the dictionary;
 	\ii do the outer sum over $k$, then read off coefficients.
 \end{enumerate}
-
 \begin{example}
 	Evaluate $f(n)=\sum_{k\ge0}\binom{k}{n-k}$.
 \end{example}
 \begin{soln}
 	$F(x)=\sum_kx^k\sum_n\binom k{n-k}x^{n-k}=\sum_kx^k(1+x)^k=\frac1{1-x-x^2}$, so $f(n)=F_{n+1}$.
 \end{soln}
-
 \begin{example}
 	Evaluate $f(n)=\sum_{k=0}^n\binom{n+k}{2k}2^{n-k}$.
 \end{example}
@@ -269,7 +237,6 @@ To evaluate $f(n)=\sum_k(\cdots)$, The ``Snake Oil'' method says:
 	\[F(x)=\sum_k2^{-k}\frac{(2x)^k}{(1-2x)^{2k+1}}=\frac1{1-2x}\cdot\frac{1}{1-\frac{x}{(1-2x)^2}}=\frac{1-2x}{(1-x)(1-4x)}.\]
 	Partial fractions give $F=\dfrac{1/3}{1-x}+\dfrac{2/3}{1-4x}$, so $f(n)=\dfrac{2^{2n+1}+1}{3}$.
 \end{soln}
-
 \begin{example}[A free variable]
 	Show that $\displaystyle\sum_k\binom mk\binom{n+k}m=\sum_k\binom mk\binom nk2^k$.
 \end{example}
@@ -279,17 +246,14 @@ To evaluate $f(n)=\sum_k(\cdots)$, The ``Snake Oil'' method says:
 	On the right, $\sum_n\binom nkx^n=x^k/(1-x)^{k+1}$, so the total is
 	\[\frac1{1-x}\sum_k\binom mk\Bigl(\frac{2x}{1-x}\Bigr)^k=\frac{(1+x)^m}{(1-x)^{m+1}}.\qedhere\]
 \end{soln}
-
 \begin{remark}
 	When the sum has two or more free parameters, take the generating function in the one that appears in the \emph{fewest} places.
 \end{remark}
-
 \practice
 \prob{\m}{Show that $\sum_k(-1)^k\binom{n-k}k$ is periodic in $n$ with period $6$.}{The OGF is $1/(1-x+x^2)=(1+x)/(1+x^3)$.}
 \prob{\m}{Evaluate $\sum_k\binom{n}{2k}\binom{2k}{k}2^{n-2k}$.}{The sum is $\coef0(x+2+x^{-1})^n$. Answer: $\binom{2n}n$.}
 \prob{\m}{Evaluate $\displaystyle\sum_k(-1)^k\binom{n+k}{2k}\binom{2k}k\frac1{k+1}$ for $n\ge1$.}{Snake Oil gives $\frac1{1-x}C\!\left(-x/(1-x)^2\right)=1$. Answer: $0$.}
 \prob{\h}{Prove $\displaystyle\sum_k\binom{2n+1}{2k+1}\binom{m+k}{2n}=\binom{2m}{2n}$.}{Sum over $m$ with $x^m$. The inner sum gives $x^{2n-k}/(1-x)^{2n+1}$, and odd-indexed terms of $(1\pm\sqrt x)^{2n+1}$ finish it.}
-
 %=====================================================
 \section{Roots of unity filter}
 Let $\omega=e^{2\pi i/m}$. Then $\dfrac1m\displaystyle\sum_{j=0}^{m-1}\omega^{j(n-r)}$ equals $1$ if $n\equiv r\pmod m$ and $0$ otherwise.
@@ -297,12 +261,10 @@ Let $\omega=e^{2\pi i/m}$. Then $\dfrac1m\displaystyle\sum_{j=0}^{m-1}\omega^{j(
 	For a polynomial (or convergent series) $A$,
 	\[\sum_{n\equiv r\ (\mathrm{mod}\ m)}a_n=\frac1m\sum_{j=0}^{m-1}\omega^{-jr}A(\omega^j).\]
 \end{theorem}
-
 \begin{example}
 	\[\binom n0+\binom n3+\binom n6+\dots=\frac{2^n+(1+\omega)^n+(1+\omega^2)^n}{3}=\frac{2^n+2\cos(n\pi/3)}3,\]
 	since $1+\omega=e^{i\pi/3}$ when $\omega=e^{2\pi i/3}$.
 \end{example}
-
 \begin{example}[Subset sums]
 	How many subsets of $\{1,2,\dots,2000\}$ have sum divisible by $5$?
 \end{example}
@@ -310,7 +272,6 @@ Let $\omega=e^{2\pi i/m}$. Then $\dfrac1m\displaystyle\sum_{j=0}^{m-1}\omega^{j(
 	Let $A(x)=\prod_{k=1}^{2000}(1+x^k)$. For a fifth root of unity $\omega\ne1$, the exponents run through every residue $400$ times. Putting $t=-1$ in $\prod_{k=0}^4(t-\omega^k)=t^5-1$ shows $\prod_{k=0}^4(1+\omega^k)=2$. Hence $A(\omega)=2^{400}$, and the answer is
 	\[\frac{2^{2000}+4\cdot2^{400}}5.\qedhere\]
 \end{soln}
-
 \begin{example}[IMO 1995, Problem 6]
 	Let $p$ be an odd prime. How many $p$-element subsets of $\{1,\dots,2p\}$ have sum divisible by $p$?
 \end{example}
@@ -318,11 +279,9 @@ Let $\omega=e^{2\pi i/m}$. Then $\dfrac1m\displaystyle\sum_{j=0}^{m-1}\omega^{j(
 	Use two variables: $G(x,y)=\prod_{k=1}^{2p}(1+yx^k)$, where $y$ counts elements and $x$ records the sum. We want the coefficients of $y^p$, filtered in $x$. For $x=1$ the coefficient of $y^p$ is $\binom{2p}p$. For $x=\omega\ne1$ a $p$th root of unity, the powers $\omega^k$ run through all roots twice, so $G(\omega,y)=(1+y^p)^2$, whose $y^p$ coefficient is $2$. The answer is
 	\[\frac{\binom{2p}p+2(p-1)}p.\qedhere\]
 \end{soln}
-
 \begin{example}[Dice modulo $7$]
 	The sum of $n$ fair dice is divisible by $7$ with what probability? Each non-trivial $7$th root of unity satisfies $\frac16(\omega+\dots+\omega^6)=-\frac16$, so the filter gives $\dfrac17+\dfrac67\Bigl(-\dfrac16\Bigr)^n$.
 \end{example}
-
 \begin{example}[Disjoint arithmetic progressions]
 	Prove that the non-negative integers cannot be split into $k\ge2$ infinite arithmetic progressions with pairwise distinct differences.
 \end{example}
@@ -331,24 +290,20 @@ Let $\omega=e^{2\pi i/m}$. Then $\dfrac1m\displaystyle\sum_{j=0}^{m-1}\omega^{j(
 	\[\frac1{1-x}=\sum_{i=1}^k\frac{x^{a_i}}{1-x^{d_i}}.\]
 	Let $d_k$ be the largest difference; then $d_k>1$. Let $x\to e^{2\pi i/d_k}$ from inside the unit disc. The last term blows up, while every other term on either side stays bounded because $e^{2\pi i d_i/d_k}\ne1$ for $i<k$. Contradiction.
 \end{soln}
-
 \practice
 \prob{\e}{Find $\binom n0+\binom n4+\binom n8+\dots$ for $n\ge1$.}{Answer: $2^{n-2}+2^{n/2-1}\cos(n\pi/4)$.}
 \prob{\m}{How many words of length $n$ in the letters $A,B,C$ contain a number of $A$'s divisible by $3$?}{Filter $(x+2)^n$. Answer: $\bigl(3^n+2\,\mathrm{Re}\,(2+\omega)^n\bigr)/3$.}
 \prob{\m}{Let $p$ be an odd prime. Count the subsets of $\{1,\dots,p\}$ (including the empty set) with sum divisible by $p$.}{Show $\prod_{k=1}^p(1+\omega^k)=2$. Answer: $(2^p+2(p-1))/p$.}
 \prob{\h}{A rectangle is cut into finitely many rectangles each having at least one side of integer length. Prove that the whole rectangle has this property.}{Not a power series, but the same idea: weight the plane by $e^{2\pi i(x+y)}$ and integrate.}
-
 %=====================================================
 \section{Comparing generating functions}
 Some of the prettiest olympiad solutions never extract a coefficient. They translate a property of sets into a functional equation and study it.
-
 \begin{example}[USAMO 1996, Problem 6]
 	Is there a set $X$ of integers such that every integer $n$ has exactly one representation $n=a+2b$ with $a,b\in X$?
 \end{example}
 \begin{soln}
 	Try non-negative integers first: with $f(x)=\sum_{a\in X}x^a$ we need $f(x)f(x^2)=\frac1{1-x}=\prod_{k\ge0}(1+x^{2^k})$. Taking $f(x)=\prod_{k\ge0}(1+x^{4^k})$ works: $X$ is the set of numbers whose base-$4$ digits are $0$ or $1$. For all integers, use base $-4$ instead: every integer has a unique expansion in base $-4$ with digits $0,1,2,3$, and each digit is uniquely $\alpha+2\beta$ with $\alpha,\beta\in\{0,1\}$. So the answer is \textbf{yes}.
 \end{soln}
-
 \begin{example}[Putnam 2003, A6]
 	Can $\{0,1,2,\dots\}$ be split into sets $A$, $B$ so that every $n$ has equally many representations as a sum of two distinct elements of $A$ as of two distinct elements of $B$?
 \end{example}
@@ -359,7 +314,6 @@ Some of the prettiest olympiad solutions never extract a coefficient. They trans
 	\[D(x)=\prod_{k\ge0}(1-x^{2^k}).\]
 	The coefficient of $x^n$ is $(-1)^{s(n)}$, where $s(n)$ is the binary digit sum. So $A$ consists of the $n$ with $s(n)$ even (the \emph{Thue--Morse} split), and this works.
 \end{soln}
-
 \begin{example}[Recovering a set from its pairwise sums]
 	Let $n$ not be a power of $2$. Prove that a multiset of $n$ integers is determined by the multiset of its $\binom n2$ pairwise sums.
 \end{example}
@@ -368,19 +322,16 @@ Some of the prettiest olympiad solutions never extract a coefficient. They trans
 	\[f(x)+g(x)=\frac{h(x^2)}{h(x)}=(x+1)^k\,\frac{q(x^2)}{q(x)}.\]
 	At $x=1$ this reads $2n=2^k$, so $n$ is a power of $2$.
 \end{soln}
-
 \begin{example}[Stern's sequence]
 	Let $s(n)$ be the number of ways to write $n$ as a sum of powers of $2$, each used at most twice. Its OGF is $S(x)=\prod_{k\ge0}(1+x^{2^k}+x^{2^{k+1}})$, so $S(x)=(1+x+x^2)S(x^2)$. Comparing coefficients,
 	\[s(2m+1)=s(m),\qquad s(2m)=s(m)+s(m-1).\]
 	Calkin and Wilf showed that the ratios $s(n)/s(n+1)$ list every positive rational exactly once.
 \end{example}
-
 \practice
 \prob{\m}{Prove that every non-negative integer is uniquely a sum of distinct powers of $2$.}{Show $(1-x)\prod_{k<N}(1+x^{2^k})=1-x^{2^N}$.}
 \prob{\m}{For $n=2^k$, construct two different sets of $n$ integers with the same pairwise sums.}{Split $\{0,\dots,2^{k+1}-1\}$ by the parity of the binary digit sum.}
 \prob{\m}{Find all ways to write $\{0,1,2,\dots\}=A+B$ uniquely when $A=\{0,1,2,3,4,5\}$.}{$\frac{1-x^6}{1-x}\,B(x)=\frac1{1-x}$ forces $B=\frac1{1-x^6}$: the multiples of $6$.}
 \prob{\m}{Show that a multiset of $4$ integers is determined by its four sums of three elements, but find two different multisets of $6$ integers with the same twenty triple sums.}{For $4$: the triple sums add to three times the total $T$, and each element is $T$ minus a triple sum. For $6$: replace each $a$ by $T/3-a$, for example $\{0,0,0,0,1,2\}$ and $\{1,1,1,1,0,-1\}$.}
-
 %=====================================================
 \section{Integer partitions}\label{sec:partitions}
 A \vocab{partition} of $n$ is a way to write $n$ as a sum of positive integers, order ignored. Let $p(n)$ be their number. Choosing how often each part occurs gives Euler's product
@@ -398,7 +349,6 @@ A \vocab{partition} of $n$ is a way to write $n$ as a sum of positive integers, 
 		\bottomrule
 	\end{tabular}
 \end{center}
-
 \begin{theorem}[Euler]
 	The number of partitions of $n$ into distinct parts equals the number into odd parts.
 \end{theorem}
@@ -406,7 +356,6 @@ A \vocab{partition} of $n$ is a way to write $n$ as a sum of positive integers, 
 	\[\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\prod_{k\text{ odd}}\frac1{1-x^k}.\qedhere\]
 \end{proof}
 Replacing $2$ by $d$ gives \vocab{Glaisher's theorem}: partitions with no part used $d$ or more times are as many as partitions into parts not divisible by $d$.
-
 \subsection{Ferrers diagrams}
 Draw a partition as rows of dots. Reflecting in the diagonal gives the \vocab{conjugate}.
 \begin{center}
@@ -419,7 +368,6 @@ Draw a partition as rows of dots. Reflecting in the diagonal gives the \vocab{co
 	\end{tikzpicture}
 \end{center}
 So partitions into \emph{at most} $k$ parts are as many as partitions into parts \emph{of size at most} $k$, with OGF $\prod_{i=1}^k(1-x^i)^{-1}$. Peeling hooks along the diagonal shows that self-conjugate partitions match partitions into distinct odd parts.
-
 \subsection{The pentagonal number theorem}
 \begin{theorem}[Euler]
 	\[\prod_{k\ge1}(1-x^k)=\sum_{j\in\ZZ}(-1)^jx^{j(3j-1)/2}=1-x-x^2+x^5+x^7-x^{12}-x^{15}+\cdots\]
@@ -431,7 +379,6 @@ So partitions into \emph{at most} $k$ parts are as many as partitions into parts
 	Multiplying by $\sum p(n)x^n$ gives the fast recurrence
 	\[p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+\cdots\]
 \end{corollary}
-
 \begin{example}
 	Partitions of $n$ with no part occurring exactly once are as many as partitions into parts $\not\equiv\pm1\pmod6$.
 \end{example}
@@ -440,13 +387,11 @@ So partitions into \emph{at most} $k$ parts are as many as partitions into parts
 	\[1+x^{2k}+x^{3k}+\dots=\frac{1-x^k+x^{2k}}{1-x^k}=\frac{1-x^{6k}}{(1-x^{2k})(1-x^{3k})}.\]
 	In the product over $k$, the denominators give parts divisible by $2$ and by $3$, and the numerators cancel one copy of the multiples of $6$. What is left is one copy of each part $\equiv0,2,3,4\pmod6$.
 \end{soln}
-
 \practice
 \prob{\e}{Show that partitions of $n$ into parts not divisible by $3$ equal partitions where no part occurs more than twice.}{Glaisher with $d=3$.}
 \prob{\m}{Show that the number of partitions of $n$ into exactly $k$ distinct parts has OGF $x^{k(k+1)/2}/\prod_{i=1}^k(1-x^i)$.}{Subtract the staircase $k,k-1,\dots,1$.}
 \prob{\m}{Show that the number of partitions of $n$ with no part equal to $1$ is $p(n)-p(n-1)$, and that $p(n)-p(n-1)$ is non-decreasing for $n\ge1$.}{For monotonicity, add $1$ to the largest part.}
 \prob{\h}{Prove that the number of partitions of $n$ into distinct parts is odd exactly when $n=j(3j-1)/2$ for some integer $j$.}{$1+x^k\equiv1-x^k\pmod2$; use the pentagonal theorem.}
-
 %=====================================================
 \section{Exponential generating functions}
 \begin{definition}
@@ -458,23 +403,19 @@ Well, when do we use it? When the objects are \textbf{labelled} (permutations, s
 	So the product counts: split the label set into two parts, put an $A$-structure on one and a $B$-structure on the other.
 \end{theorem}
 Also, $\hat A'(x)$ is the EGF of $a_1,a_2,a_3,\dots$, so recurrences become differential equations.
-
 \begin{example}[Derangements]
 	Each permutation is a set of fixed points together with a derangement of the rest, so $\frac1{1-x}=e^x\hat D(x)$. Hence
 	\[\hat D(x)=\frac{e^{-x}}{1-x},\qquad D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.\]
 \end{example}
-
 \begin{example}[Words with parity conditions]
 	Count words of length $n\ge1$ over $\{0,1,2,3\}$ with an even number of $0$s and of $1$s.
 \end{example}
 \begin{soln}
 	\[\Bigl(\frac{e^x+e^{-x}}2\Bigr)^2e^{2x}=\frac{e^{4x}+2e^{2x}+1}{4}\implies a_n=4^{n-1}+2^{n-1}.\qedhere\]
 \end{soln}
-
 \begin{example}[Surjections and Stirling numbers]
 	A surjection from $[n]$ onto $k$ labelled boxes uses $k$ non-empty blocks, so its EGF is $(e^x-1)^k$. Expanding, the number is $\sum_j(-1)^j\binom kj(k-j)^n$, and the Stirling number $S(n,k)$ has EGF $(e^x-1)^k/k!$.
 \end{example}
-
 \subsection{The exponential formula}
 \begin{theorem}
 	Suppose every structure is a \textbf{set of connected components} on disjoint label sets, and $\hat C(x)$ is the EGF of components (with $c_0=0$). Then the EGF of all structures is $e^{\hat C(x)}$. If $y$ marks the number of components, it is $e^{y\hat C(x)}$.
@@ -496,11 +437,9 @@ Also, $\hat A'(x)$ is the EGF of $a_1,a_2,a_3,\dots$, so recurrences become diff
 		\bottomrule
 	\end{tabular}
 \end{center}
-
 \begin{example}[Bell recurrence]
 	Differentiating $\hat B=e^{e^x-1}$ gives $\hat B'=e^x\hat B$, that is $B_{n+1}=\sum_k\binom nkB_k$.
 \end{example}
-
 \begin{example}[Odd cycles versus even cycles]
 	Show that for $2n$ letters, the number of permutations with all cycles odd equals the number with all cycles even.
 \end{example}
@@ -509,19 +448,16 @@ Also, $\hat A'(x)$ is the EGF of $a_1,a_2,a_3,\dots$, so recurrences become diff
 	\[E_{\text{odd}}=\sqrt{\frac{1+x}{1-x}},\qquad E_{\text{even}}=\frac1{\sqrt{1-x^2}}.\]
 	But $E_{\text{odd}}=(1+x)E_{\text{even}}$ and $E_{\text{even}}$ is even, so the coefficients of $x^{2n}$ agree. Both counts are $\bigl((2n-1)!!\bigr)^2$.
 \end{soln}
-
 \begin{example}[Permutations with square roots]
 	Squaring splits an even cycle into two equal halves and keeps odd cycles odd. So $\sigma$ is a square if and only if, for each even $\ell$, it has an even number of $\ell$-cycles. Therefore the EGF is
 	\[\sqrt{\frac{1+x}{1-x}}\prod_{k\ge1}\cosh\Bigl(\frac{x^{2k}}{2k}\Bigr).\]
 \end{example}
-
 \practice
 \prob{\e}{Show that $D_n=nD_{n-1}+(-1)^n$ and $D_n=(n-1)(D_{n-1}+D_{n-2})$.}{Use $(1-x)\hat D=e^{-x}$, then differentiate: $(1-x)\hat D'=x\hat D$.}
 \prob{\m}{Let $I_n$ be the number of involutions. Show $I_{n+1}=I_n+nI_{n-1}$.}{$\hat I'=(1+x)\hat I$.}
 \prob{\m}{Count permutations of $[n]$ all of whose cycle lengths divide $3$.}{EGF: $e^{x+x^3/3}$. Answer: $\sum_k\frac{n!}{(n-3k)!\,k!\,3^k}$.}
 \prob{\m}{Show that the number of labelled graphs on $n$ vertices with every degree equal to $2$ has EGF $e^{-x/2-x^2/4}/\sqrt{1-x}$.}{Components are cycles of length $k\ge3$; there are $(k-1)!/2$ of each.}
 \prob{\h}{Show that the number of set partitions of $[n]$ with all blocks of even size has EGF $e^{\cosh x-1}$, and find how many permutations of $[2n]$ have an even number of cycles, all of even length.}{The second EGF is $\cosh\bigl(-\tfrac12\log(1-x^2)\bigr)$.}
-
 %=====================================================
 \section{Averages and probability}
 \begin{definition}
@@ -530,7 +466,6 @@ Also, $\hat A'(x)$ is the EGF of $a_1,a_2,a_3,\dots$, so recurrences become diff
 \begin{theorem}
 	$G(1)=1$, $\mathbb E[X]=G'(1)$, $\mathrm{Var}(X)=G''(1)+G'(1)-G'(1)^2$, and independent variables satisfy $G_{X+Y}=G_XG_Y$.
 \end{theorem}
-
 \begin{example}[Waiting for HH]
 	How many fair coin tosses are needed on average to see two heads in a row?
 \end{example}
@@ -541,40 +476,33 @@ Also, $\hat A'(x)$ is the EGF of $a_1,a_2,a_3,\dots$, so recurrences become diff
 	\[
 		G(x) = \frac{x^2}{4} \sum_{k} (\frac{x}{2}+\frac{x^2}{4})^k
 		= \frac{x^2/4}{1-x/2-x^2/4} = \frac{x^2}{4-2x-x^2}
-
 	\]
 	As, $G(x)$ has the probablity function that is the sum of variables of failed blocks, and the power of $x^k$ represents amount of tosses. So, the previous lemmas lead this to $G(x)$
 	Now, it's easy to see that $G'(1)=6$ and we are done.
 \end{soln}
-
 \begin{example}[Cycles of a random permutation]
 	By the exponential formula, $\sum_n\frac1{n!}\sum_{\sigma\in S_n}y^{c(\sigma)}x^n=(1-x)^{-y}$. So the PGF of the number of cycles is
 	\[G_n(y)=\frac{y(y+1)\cdots(y+n-1)}{n!},\]
 	and logarithmic differentiation at $y=1$ gives the mean $H_n$.
 \end{example}
-
 \practice
 \prob{\e}{Find the mean and variance of the number of heads in $n$ tosses of a coin with $\Pr(H)=p$.}{$G=(q+px)^n$. Answers: $np$, $npq$.}
 \prob{\m}{Show that the number of fixed points of a random permutation of $[n]$, $n\ge2$, has mean $1$ and variance $1$.}{EGF in $x$: $e^{(y-1)x}/(1-x)$. Differentiate in $y$.}
 \prob{\m}{Find the expected number of tosses to see \texttt{HHH}.}{Blocks \texttt{T}, \texttt{HT}, \texttt{HHT}, then \texttt{HHH}. Answer: $14$.}
 \prob{\h}{Two players roll two dice. Can you weight two six-sided dice independently so that all sums $2,\dots,12$ are equally likely?}{No: $PQ=(x^2-x^{13})/(11(1-x))$ would force two real degree-$5$ polynomials to multiply to $1+x+\dots+x^{10}$, which has no real roots.}
-
 %=====================================================
 \section{Several variables}
 Introduce one variable for each quantity you want to track.
-
 \begin{example}[Delannoy numbers]
 	Paths from $(0,0)$ to $(m,n)$ with steps east, north and north-east have
 	\[\sum_{m,n}d_{m,n}x^my^n=\frac1{1-x-y-xy}.\]
 	It can be shown that the diagonal $d_{n,n}$ has OGF $(1-6t+t^2)^{-1/2}$.
 \end{example}
-
 \begin{example}[Inversions]
 	Inserting the letter $i$ into a permutation of $[i-1]$ creates between $0$ and $i-1$ new inversions. Hence
 	\[\sum_{\sigma\in S_n}q^{\mathrm{inv}(\sigma)}=\prod_{i=1}^n(1+q+\dots+q^{i-1}).\]
 	At $q=-1$ the factor for $i=2$ vanishes, so for $n\ge2$ there are as many even as odd permutations.
 \end{example}
-
 \subsection{Gaussian binomial coefficients}
 Let $[n]!_q=\prod_{i=1}^n\frac{1-q^i}{1-q}$ and $\dbinom nk_{\!q}=\dfrac{[n]!_q}{[k]!_q[n-k]!_q}$. The coefficient of $q^N$ in $\binom{a+b}a_{\!q}$ counts partitions of $N$ into at most $a$ parts, each at most $b$.
 \begin{theorem}[$q$-binomial theorem]
@@ -583,11 +511,9 @@ Let $[n]!_q=\prod_{i=1}^n\frac{1-q^i}{1-q}$ and $\dbinom nk_{\!q}=\dfrac{[n]!_q}
 \begin{proof}
 	If $P_n(x)$ is the left side, then $(1+x)P_n(qx)=(1+q^nx)P_n(x)$. Comparing coefficients of $x^k$ gives $a_k(1-q^k)=a_{k-1}q^{k-1}(1-q^{n-k+1})$; induct from $a_0=1$.
 \end{proof}
-
 \practice
 \prob{\m}{Evaluate $\binom nk_{\!q}$ at $q=-1$.}{Put $q=-1$ in the theorem. Answer: $0$ if $n$ is even and $k$ odd, else $\binom{\lfloor n/2\rfloor}{\lfloor k/2\rfloor}$.}
 \prob{\m}{Show that the number of lattice paths from $(0,0)$ to $(a,b)$ enclosing area $N$ with the $x$-axis is the coefficient of $q^N$ in $\binom{a+b}a_{\!q}$.}{Columns under the path form a partition with at most $a$ parts of size at most $b$.}
-
 %=====================================================
 \section{Lagrange inversion}\label{sec:lagrange}
 Sometimes a series is only known implicitly.
@@ -595,23 +521,19 @@ Sometimes a series is only known implicitly.
 	Let $\phi$ be a power series with $\phi(0)\ne0$ and let $w=x\,\phi(w)$. Then for $n\ge1$ and any power series $H$,
 	\[\coef nH(w(x))=\frac1n[w^{n-1}]\,H'(w)\,\phi(w)^n.\]
 \end{theorem}
-
 \begin{example}[Cayley's formula]
 	A rooted labelled tree is a root together with a set of rooted subtrees, so its EGF satisfies $T=xe^{T}$. With $\phi(w)=e^w$,
 	\[\frac{t_n}{n!}=\frac1n[w^{n-1}]e^{nw}=\frac{n^{n-1}}{n!}.\]
 	So there are $n^{n-1}$ rooted trees and $n^{n-2}$ trees.
 \end{example}
-
 \begin{example}[Ternary structures]
 	If $T=1+xT^3$, put $w=T-1$, so $w=x(1+w)^3$. Then
 	\[\coef nT=\frac1n\binom{3n}{n-1}=\frac{1}{2n+1}\binom{3n}{n}.\]
 \end{example}
-
 \practice
 \prob{\m}{Prove that $\coef nC(x)^k=\dfrac{k}{2n+k}\dbinom{2n+k}{n}$, where $C$ is the Catalan series.}{$w=C-1$ satisfies $w=x(1+w)^2$; take $H(w)=(1+w)^k$.}
 \prob{\m}{How many rooted forests are there on $n$ labelled vertices?}{EGF $e^T$. Answer: $(n+1)^{n-1}$.}
 \prob{\h}{Prove Abel's identity $\displaystyle\sum_k\binom nka(a+k)^{k-1}(b+n-k)^{n-k-1}b=(a+b)(a+b+n)^{n-1}$ for $a,b\ne0$.}{With $T=xe^T$, the EGF of $a(a+n)^{n-1}$ is $(T/x)^a=e^{aT}$. Multiply two such.}
-
 %=====================================================
 \section{Number theory}
 \subsection{Congruences}
@@ -628,21 +550,17 @@ In $\FF_p[x]$ we have $(1+x)^p=1+x^p$.
 \begin{example}[Binomials modulo $p^2$]
 	$(1+x)^{pa}=(1+x^p+p\,g(x))^a$ with $g$ having integer coefficients and no terms of degree divisible by $p$. Expanding modulo $p^2$ shows $\binom{pa}{pb}\equiv\binom ab\pmod{p^2}$, since the term linear in $p$ has no exponent divisible by $p$.
 \end{example}
-
 \subsection{Dirichlet series}
 For multiplicative problems use $\sum a_n/n^s$, whose product is the \vocab{Dirichlet convolution} $\sum_{d\mid n}a_db_{n/d}$. With $\zeta(s)=\sum n^{-s}=\prod_p(1-p^{-s})^{-1}$:
 \[\sum\frac{\mu(n)}{n^s}=\frac1{\zeta(s)},\qquad\sum\frac{\tau(n)}{n^s}=\zeta(s)^2,\qquad\sum\frac{\varphi(n)}{n^s}=\frac{\zeta(s-1)}{\zeta(s)}.\]
 Thus $\varphi*1=\mathrm{id}$, that is $\sum_{d\mid n}\varphi(d)=n$, and M\"obius inversion is just ``divide by $\zeta$''.
-
 \begin{example}[Primitive words]
 	Let $g(n)$ count words of length $n$ over $k$ letters that are not a repetition of a shorter word. Every word is uniquely a power of a primitive one, so $k^n=\sum_{d\mid n}g(d)$ and $g(n)=\sum_{d\mid n}\mu(n/d)k^d$. In particular $n\mid g(n)$, which contains Fermat's little theorem.
 \end{example}
-
 \practice
 \prob{\e}{How many entries of row $100$ of Pascal's triangle are odd?}{$100=1100100_2$. Answer: $8$.}
 \prob{\m}{Show that $\binom{2p}p\equiv2\pmod{p^2}$ for every prime $p$.}{Take $a=2$, $b=1$.}
 \prob{\m}{Prove $\sum_{n\ge1}\dfrac{\varphi(n)x^n}{1-x^n}=\dfrac{x}{(1-x)^2}$.}{Expand and use $\sum_{d\mid N}\varphi(d)=N$.}
-
 %=====================================================
 \section{Sieve method and growth}
 \subsection{Exactly \texorpdfstring{$k$}{k} properties}
@@ -651,7 +569,6 @@ Let $e_k$ count objects with exactly $k$ of some properties and let $N_j$ be the
 \begin{example}
 	For fixed points, $N_j=\binom nj(n-j)!=n!/j!$, so the number of permutations with exactly $k$ fixed points is $\frac{n!}{k!}\sum_{i=0}^{n-k}\frac{(-1)^i}{i!}$.
 \end{example}
-
 \subsection{Asymptotics from poles}
 If $A$ is rational and $1/r$ is its unique pole of smallest modulus, of order $m$, then $a_n\sim c\,n^{m-1}r^n$ for some constant $c\ne0$.
 \begin{example}[Schur's theorem]
@@ -660,7 +577,6 @@ If $A$ is rational and $1/r$ is its unique pole of smallest modulus, of order $m
 	Indeed $x=1$ is a pole of order $k$ of $\prod(1-x^{c_i})^{-1}$, and every other pole has smaller order.
 \end{example}
 \prob{\m}{Deduce that every sufficiently large integer is a non-negative combination of coprime positive integers $c_1,\dots,c_k$.}{Schur's theorem gives $a_n>0$ for large $n$.}
-
 %=====================================================
 \section{Mixed problem set}
 Which tool to use is part of the problem here.
@@ -670,7 +586,6 @@ Which tool to use is part of the problem here.
 \prob{\h}{For a positive integer $n$, let $f(n)$ be the number of partitions of $n$ into powers of $2$. Prove that $f(n)$ is even for all $n\ge2$.}{$F(x)=F(x^2)/(1-x)$, so $f(2m+1)=f(2m)$ and $f(2m)=f(2m-1)+f(m)$. Induct.}
 \prob{\h}{Prove that $\displaystyle\sum_{k=0}^n\binom{3k}{k}\binom{3n-3k}{n-k}=\sum_{k=0}^n2^k\binom{3n+1}{n-k}$.}{Both sides have OGF $(1-xT^2\cdot3)^{-2}$, where $T=1+xT^3$.}
 \prob{\h}{The set $\{1,2,\dots,n\}$, $n\ge1$: show that the sum over all non-empty subsets with no two consecutive integers of the square of the product of the elements equals $(n+1)!-1$.}{Let $s_n$ include the empty set. Then $s_n=s_{n-1}+n^2s_{n-2}$; check $s_n=(n+1)!$.}
-
 %=====================================================
 \section{Strategy sheet}
 \begin{center}
@@ -694,10 +609,8 @@ Which tool to use is part of the problem here.
 		\bottomrule
 	\end{tabular}
 \end{center}
-
 \subsection*{Further reading}
 H.\,S. Wilf, \emph{generatingfunctionology}; R.\,P. Stanley, \emph{Enumerative Combinatorics}; P. Flajolet and R. Sedgewick, \emph{Analytic Combinatorics}.
-
 \newpage
 \section{Hints and answers}
 Try each problem seriously before looking. Problem numbers match those in the text.
