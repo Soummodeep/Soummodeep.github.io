@@ -35,6 +35,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Update main before compiling
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git rebase origin/main
+
       - name: Compile handouts
         uses: xu-cheng/latex-action@v4
         env:
@@ -44,15 +52,6 @@ jobs:
             handouts/*.tex
             handouts/**/*.tex
           work_in_root_file_dir: true
-
-      - name: Pull latest changes before pushing
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git stash --include-untracked
-          git pull --rebase origin main
-          git stash pop
 
       - name: Publish compiled PDFs
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
