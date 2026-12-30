@@ -75,7 +75,7 @@
 	\DeclareOption{#1}{\csname evan#1true\endcsname}%
 	\DeclareOption{no#1}{\csname evan#1false\endcsname}%
 }
-\evan@boolopt{asy}{true}        % Enable Asympote package
+\evan@boolopt{asy}{false}       % Enable Asymptote package only explicitly
 \evan@boolopt{author}{true}     % Set author to "Evan Chen"
 \evan@boolopt{bib}{false}       % BibLaTeX
 \evan@boolopt{british}{true}    % Use British dates (e.g. 1 September 2026)
@@ -739,11 +739,16 @@
 		bodyfont=\normalfont,headpunct={},postheadspace=\newline]{redbox}
 	\declaretheoremstyle[headfont=\bfseries\color{navy},notefont=\normalfont\color{navy},bodyfont=\normalfont]{plainnavy}
 	\declaretheoremstyle[headfont=\bfseries,bodyfont=\small\normalfont]{graybar}
-	\declaretheorem[style=bluebox,numberwithin=section]{theorem}
-	\declaretheorem[style=bluebox,sibling=theorem]{lemma,proposition,corollary,claim}
-	\declaretheorem[style=redbox,sibling=theorem]{example}
-	\declaretheorem[style=plainnavy,sibling=theorem]{definition,exercise,problem}
-	\declaretheorem[style=graybar,sibling=theorem]{remark}
+	\newtheorem{theorem}{Theorem}[section]
+	\newtheorem{lemma}{Lemma}[section]
+	\newtheorem{proposition}{Proposition}[section]
+	\newtheorem{corollary}{Corollary}[section]
+	\newtheorem{claim}{Claim}[section]
+	\newtheorem{example}{Example}[section]
+	\newtheorem{definition}{Definition}[section]
+	\newtheorem{exercise}{Exercise}[section]
+	\newtheorem{problem}{Problem}[section]
+	\newtheorem{remark}{Remark}[section]
 	\tcbset{every box/.style={lines before break=4}}
 	\tcbset{evanblue/.style={enhanced,breakable,colback=boxblue!4,colframe=blue!80!black,boxrule=0.8pt,arc=3mm,
 				before skip=10pt,after skip=10pt}}

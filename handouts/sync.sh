@@ -8,6 +8,7 @@ export TEXINPUTS="$SCRIPT_DIR//:$REPO_ROOT:"
 
 echo "Checking for updated LaTeX handouts (soummo.sty)..."
 
+changed=0
 while IFS= read -r -d '' texfile; do
     dir="$(dirname "$texfile")"
     base="$(basename "$texfile" .tex)"
@@ -24,11 +25,14 @@ while IFS= read -r -d '' texfile; do
             latexmk -pdf -interaction=nonstopmode -halt-on-error "$base.tex"
             latexmk -c "$base.tex"
         )
+        changed=1
     fi
 done < <(find "$SCRIPT_DIR" -type f -name "*.tex" -print0)
 
 # Existing git sync commands follow below
 cd "$REPO_ROOT"
 git add .
-git commit -m "${1:-Update handouts and site}"
+if [ "$changed" -eq 1 ] || ! git diff --cached --quiet; then
+    git diff --cached --quiet || git commit -m "${1:-Update handouts and site}"
+fi
 git push
