@@ -38,7 +38,7 @@ jobs:
       - name: Compile handouts
         uses: xu-cheng/latex-action@v4
         env:
-          TEXINPUTS: "${{ github.workspace }}/handouts//:${{ github.workspace }}:"
+          TEXINPUTS: ".:..:../..:../../..:"
         with:
           root_file: |
             handouts/*.tex
