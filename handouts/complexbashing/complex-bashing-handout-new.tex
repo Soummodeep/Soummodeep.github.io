@@ -1,0 +1,2601 @@
+% Compile with pdfLaTeX; keep soummo.sty in the same folder.
+\documentclass[11pt]{scrartcl}
+\usepackage[handout,secthm,colorsec,nobritish]{soummo}
+\title{Complex Bashing Olympiad Geometry}
+\author{Soummodeep Das}
+\date{December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+
+%% ===== ch01 =====
+\section{What is a complex number, really?}
+\label{ch:found}
+You have probably done coordinate geometry, where you turn geometry into algebra, and pay the price by writing out hundreds of lines of calculation until you forget which problem you were even solving.
+\medskip
+Well, complex bashing is coordinate geometry, but much more \emph{cool}. Instead of considering pairs of points $(x,y)$ for $x,y \in \Real$ , we actually consider one complex number $z \in \Complex$
+\smallskip
+What's the benefit, you may ask. Well, things like rotation, tangencies, circles, and angles are much easier in complex bashing compared to normal coordinate geometry. 
+As you go through this handout, you will slowly learn how to use complex bashing to bash through geometry, where complex bashing is used, and how, what areas it can tackle and what areas it cannot. 
+I assume you have never seen a complex number. You will only need some coordinate geometry knowledge and nothing else.
+\medskip
+But, we will get into a lot of advanced topics like \vocab{Jacobi Bialternant Formula}, \vocab{Mobius Transformations}, etc. 
+Excited, now? Great! Let's begin.
+
+\begin{remark}
+Points are capital letters; the matching small letter is the point's \vocab{affix}, the complex number at that
+point. So $A$ has affix $a$ and $H$ has affix $h$. The conjugate of $z$ is $\ol z$. The \vocab{unit circle} is
+$\{z : z\ol z = 1\}$, on which $\ol z = 1/z$. The letters $\RR$ and $\CC$ denote the real and complex numbers.
+\end{remark}
+
+\subsection{Wait, we can multiply points?}
+In normal-people coordinate geometry, we can write out each point $P$ by a pair, $(a,b)$ which costs us two equations.
+The problem with that, is that we cannot multiply these pairs, \emph{but} multiplication is really well-behaved 
+in complex bash. 
+So, here's how we define multiplication of complex numbers.
+
+
+\begin{definition}
+  A \vocab{complex number} is an ordered pair $(a,b)$ of real numbers, with
+  \[ (a,b)+(c,d) = (a+c,\, b+d), \qquad (a,b)\cdot(c,d) = (ac-bd,\, ad+bc). \]
+  The set of all of them is $\CC$.
+\end{definition}
+Pairs of the form $(a,0)$ add and multiply exactly like real numbers, so we write $(a,0)$ as $a$. Put
+$i = (0,1)$. The product rule gives $i^2 = (-1,0) = -1$, and $(a,b) = (a,0)+(b,0)\cdot(0,1) = a+bi$. In this
+notation the rule for products is just ``expand, then replace $i^2$ by $-1$'':
+\[ (a+bi)(c+di) = ac + adi + bci + bd\,i^2 = (ac-bd) + (ad+bc)i. \]
+We call $a = \RE z$ the \vocab{real part} and $b = \IM z$ the \vocab{imaginary part} of $z = a+bi$. Note that
+$\IM z$ is a real number.
+
+\begin{theorem}[$\CC$ is a field]
+  Addition and multiplication are commutative and associative, multiplication distributes over addition, and
+  every $z\neq 0$ has a reciprocal.
+\end{theorem}
+\begin{proof}
+  The Proof is nearly-obvious, (bruh) so it is left as an exercise to the reader. 
+  Don't really worry about these big words. All you have to know is that, $\CC$ is quite similar to $\RR$
+\end{proof}
+\medskip
+One thing you do need to know is that, if $zw=0$ then $z=0$ or $w=0$ and that inequalities don't work in $\CC$ since it is a two-dimensional number system. 
+\begin{example}[Square roots by coordinates]
+  Find all $z$ with $z^2 = 3+4i$.
+\end{example}
+\begin{intuition}
+Our unknown is a pair, so one complex equation is two real equations. Write both down and solve.
+\end{intuition}
+\begin{proof}
+  Write $z = x+yi$ with $x,y$ real. Then $z^2 = (x^2-y^2) + 2xy\,i$, so $x^2-y^2=3$ and $xy=2$. Hence $x\neq0$,
+  $y = 2/x$, and $x^2 - 4/x^2 = 3$, that is $(x^2-4)(x^2+1)=0$. As $x$ is real, $x=\pm2$ and correspondingly
+  $y=\pm1$. So $z = \pm(2+i)$, and both satisfy the equation.
+\end{proof}
+\begin{remark}
+
+  Notice how there is a $\pm$ sign here? Well, we will find out what we can do with square-roots like that more later on. 
+  Also note that when we will be working with square roots in complex bashing, we actually name $a= x^2$  \emph{properly} to avoid trouble later on. 
+\end{remark}
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:arith}
+  Write $(2-i)(3+2i)$ and $\dfrac{1}{1+i}$ in the form $a+bi$.
+\end{exercise}
+\begin{exercise}\label{cp:paradox}
+  Find the false step in $-1 = (\sqrt{-1})^2 = \sqrt{(-1)^2} = \sqrt1 = 1$. \quad 
+\end{exercise}
+
+\subsection{The mirror: conjugates and moduli}
+A complex unknown is simply two real unknowns. We would like to get both back without writing $x+yi$.
+Because, when you write it as $x+yi$ you are returning to coordinate geometry again. To avoid this we write a 
+$\ol z$ symbol. This has a few interesting properties. 
+\begin{definition}
+  For $z=a+bi$, the \vocab{conjugate} is $\ol z = a-bi$ and the \vocab{modulus} is $\abs z = \sqrt{a^2+b^2}$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (-1,0) -- (5,0) node[right] {$\RE$};
+  \draw[->] (0,-3) -- (0,3) node[above] {$\IM$};
+  \draw (0,0) -- (3.6,2.2) node[right] {$z=a+bi$};
+  \draw[dashed] (0,0) -- (3.6,-2.2) node[right] {$\ol z=a-bi$};
+  \fill (3.6,2.2) circle (2pt) (3.6,-2.2) circle (2pt);
+  \node at (1.5,1.4) {$\abs z$};
+\end{tikzpicture}
+\end{center}
+\begin{lemma}[Rules of conjugation]
+  For all $z,w$: $\ol{\ol z}=z$, $\ol{z+w}=\ol z+\ol w$, $\ol{zw}=\ol z\,\ol w$, and
+  $\ol{z/w}=\ol z/\ol w$ if $w\neq0$. Moreover $z\ol z = \abs z^2$,
+  \[ \RE z = \frac{z+\ol z}{2}, \qquad \IM z = \frac{z-\ol z}{2i}. \]
+\end{lemma}
+\begin{proof}
+  Write $z=a+bi$, $w=c+di$. The first two identities are immediate. For the third,
+  $\ol{zw} = (ac-bd) - (ad+bc)i = (a-bi)(c-di)$. For quotients, apply the product rule to $(z/w)\cdot w = z$.
+  The last three identities are direct computations.
+\end{proof}
+\begin{corollary}[Reality tests]\label{cor:real}
+  $z$ is real if and only if $z=\ol z$, and $z$ is \vocab{purely imaginary} (that is, $\RE z = 0$) if and only if
+  $z+\ol z=0$.
+\end{corollary}
+Note that $0$ is both.
+\begin{lemma}[Modulus]
+  $\abs{zw}=\abs z\abs w$, and $\abs{z+w}\le\abs z+\abs w$. For $z,w\ne 0$ equality holds if and only if
+  $z/w$ is a positive real number.
+\end{lemma}
+\begin{proof}
+  First, $\abs{zw}^2 = zw\,\ol z\,\ol w = \abs z^2\abs w^2$. Second,
+  \[ \abs{z+w}^2 = (z+w)(\ol z+\ol w) = \abs z^2 + \abs w^2 + 2\RE(z\ol w). \]
+  Since $\RE u\le\abs u$ and $\abs{z\ol w}=\abs z\abs w$, the right side is at most $(\abs z+\abs w)^2$. Equality
+  means $\RE(z\ol w)=\abs{z\ol w}$, that is, $z\ol w>0$. As $z\ol w = (z/w)\abs w^2$, this is the claim.
+\end{proof}
+The distance between the points $A$ and $B$ is $\abs{a-b}$, so
+\[ AB^2 = (a-b)(\ol a-\ol b). \]
+\begin{proposition}[Equation of a circle]
+  The circle with centre $m$ and radius $r>0$ is $(z-m)(\ol z-\ol m)=r^2$.
+\end{proposition}
+In particular the unit circle is $z\ol z=1$, so there $\ol z=1/z$ 
+
+\begin{example}[Ptolemy's inequality]
+  For any four points, $AC\cdot BD \le AB\cdot CD + AD\cdot BC$.
+\end{example}
+\begin{intuition}
+Both sides of the inequality are moduli of products of differences. So hunt for an identity between those three products, then punch it with the triangle inequality.
+\end{intuition}
+\begin{proof}
+  Expanding both sides confirms that for all $a,b,c,d$,
+  \[ (a-c)(b-d) = (a-b)(c-d) + (a-d)(b-c). \]
+  Indeed the right side is $(ac-ad-bc+bd) + (ab-ac-bd+cd) = ab-ad-bc+cd$, which equals the left side. Take
+  moduli and use both parts of the previous lemma.
+  Bang.
+\end{proof}
+\begin{remark}
+In Cartesian coordinates this is four square roots and a very painful squaring.(I am not making up the painful part. Trust me, I know.)
+Here the identity is just 1 line.
+(Equality needs $(a-b)(c-d)$ to be a positive multiple of $(a-d)(b-c)$, 
+which \Cref{ch:mobius} will read as ``$A,B,C,D$ lie in this order on a circle or line''.)
+\end{remark}
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:unitconj}
+  If $\abs a=\abs b=1$, express $\ol{a+b}$ and $\ol{a-b}$ through $a+b$, $a-b$ and $ab$.
+\end{exercise}
+\begin{exercise}\label{cp:circle}
+  Find the centre and radius of $z\ol z + (1+i)z + (1-i)\ol z = 2$. \quad (\src{S5}, Exercise 2.4b.)
+\end{exercise}
+
+\subsection{Addition is just vectors}
+Adding complex numbers is just adding vectors: $b-a$ is the arrow from $A$ to $B$, and $z\mapsto z+t$ slides the whole plane. Nothing scary. Let's collect what we get before any rotation shows up: ratios on a line, centroids, and the two real numbers hiding inside $u\ol v$.
+
+\begin{lemma}[Section formula]
+  The point $P$ on line $AB$ with $\vec{AP} = t\,\vec{AB}$ has affix $p=(1-t)a+tb$, where $t\in\RR$. In
+  particular the midpoint of $AB$ is $\half(a+b)$.
+\end{lemma}
+\begin{proof}
+  The hypothesis reads $p-a=t(b-a)$.
+\end{proof}
+\begin{definition}
+  The \vocab{centroid} of $\triangle ABC$ has affix $g=\frac13(a+b+c)$.
+\end{definition}
+It lies on each median: $g = \frac13 a + \frac23\cdot\half(b+c)$, so it divides the median from $A$ in ratio $2:1$,
+and by symmetry of the formula the same holds for the others.
+\begin{lemma}[Dot and cross product]\label{lem:dotcross}
+  For vectors $u=u_1+u_2i$ and $v=v_1+v_2i$,
+  \[ \ol u\, v = (u_1v_1+u_2v_2) + (u_1v_2-u_2v_1)i = (u\cdot v) + (u\times v)\,i. \]
+  Hence, for $u,v\neq0$: $u\perp v$ if and only if $\ol u v$ is purely imaginary, and $u\parallel v$ if and only if
+  $\ol u v$ is real.
+\end{lemma}
+\begin{proof}
+  Expand $(u_1-u_2i)(v_1+v_2i)$. Perpendicularity is $u\cdot v=0$ and parallelism is $u\times v=0$.
+\end{proof}
+
+\begin{example}[\src{S1}, Problem 1: AIME 2012]
+  Complex numbers $a,b,c$ are the zeros of $P(z)=z^3+qz+r$, and $\abs a^2+\abs b^2+\abs c^2=250$. Their points
+  are the vertices of a right triangle with hypotenuse $h$. Find $h^2$.
+\end{example}
+\begin{intuition}
+There is no $z^2$ term, so $a+b+c=0$. The centroid is the origin! We never need $q$, $r$, or the roots themselves. Please do not solve the cubic.
+\end{intuition}
+\begin{proof}[Solution]
+  Since $P(z)=(z-a)(z-b)(z-c)$, comparing $z^2$ coefficients gives $a+b+c=0$. Expanding each square,
+  \[ \abs{a-b}^2+\abs{b-c}^2+\abs{c-a}^2 = 3\left( \abs a^2+\abs b^2+\abs c^2 \right) - \abs{a+b+c}^2. \]
+  To check this, note that the left side is
+  $2\sum\abs a^2 - 2\sum\RE(a\ol b)$ and that $\abs{a+b+c}^2 = \sum\abs a^2+2\sum\RE(a\ol b)$. So the sum of the
+  squared sides is $750$. In a right triangle that sum is $2h^2$, hence $h^2=375$.
+\end{proof}
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:para}
+  Show that $ABCD$ is a parallelogram (possibly degenerate), with vertices in this order, if and only if
+  $a+c=b+d$.
+\end{exercise}
+\begin{exercise}\label{cp:perp}
+  Use \Cref{lem:dotcross} to decide whether the segment from $0$ to $3+i$ is perpendicular to the segment from
+  $1$ to $2-3i$.
+\end{exercise}
+
+\subsection{Multiplication go brr}
+Alright, this is the good part. Rotating by an arbitrary angle in coordinates needs a $2\times2$ matrix. Here it is one multiplication. Read this part slowly, you will need it most later on.
+
+Every $z\neq0$ has $\abs{z/\abs z}=1$, so $z = r(\cos\theta+i\sin\theta)$ with $r=\abs z>0$. The angle $\theta$, the
+\vocab{argument} $\arg z$, is determined modulo $2\pi$. We abbreviate
+\[ e^{i\theta} = \cos\theta+i\sin\theta, \qquad\text{so}\qquad z = re^{i\theta}. \]
+\begin{theorem}[Product rule]
+  $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. Hence moduli multiply and arguments add:
+  $\arg(zw)\equiv\arg z+\arg w \pmod{2\pi}$.
+\end{theorem}
+\begin{proof}
+  The product $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$ has real part
+  $\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)$ and imaginary part
+  $\sin\alpha\cos\beta+\cos\alpha\sin\beta=\sin(\alpha+\beta)$.
+\end{proof}
+This justifies the exponential notation and gives \vocab{De Moivre's formula}
+$(e^{i\theta})^n=e^{in\theta}$ for every integer $n$. Also $\ol{e^{i\theta}}=e^{-i\theta}=1/e^{i\theta}$.
+
+\begin{remark}
+  To find $\arg(x+yi)$ from $\tan\theta=y/x$, check the quadrant: $\arctan$ only returns angles in
+  $(-\pi/2,\pi/2)$, so add $\pi$ when $x<0$. More generally one defines $e^{x+iy}=e^xe^{iy}$,
+  $\cos z=\half(e^{iz}+e^{-iz})$ and $\sin z=\frac1{2i}(e^{iz}-e^{-iz})$. For real $z$ the last two are the usual
+  functions.
+\end{remark}
+
+\begin{theorem}[Rotation, dilation, spiral similarity]\label{thm:spiral}\hfill
+  \begin{enumerate}
+    \item Rotation about $M$ by $\theta$ (anticlockwise) is $z\mapsto m+e^{i\theta}(z-m)$.
+    \item The homothety at $M$ with real ratio $k\neq0$ is $z\mapsto m+k(z-m)$.
+    \item Every map $f(z)=\alpha z+\beta$ with $\alpha\neq0$ is a translation (if $\alpha=1$), or else fixes exactly
+      one point $m=\beta/(1-\alpha)$ and equals $z\mapsto m+\alpha(z-m)$: a rotation by $\arg\alpha$ composed with
+      a dilation by $\abs\alpha$ about $M$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  For (a), the vector $z-m$ is multiplied by a number of modulus $1$, so by the product rule its length is kept
+  and its argument grows by $\theta$. Part (b) is the definition. For (c), $f(m)=m$ has the unique solution
+  $m=\beta/(1-\alpha)$ when $\alpha\neq1$, and then $f(z)-m = f(z)-f(m) = \alpha(z-m)$.
+\end{proof}
+The maps in (c) are the \vocab{direct similarities}. Those $z\mapsto\alpha\ol z+\beta$ reverse orientation.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (M) at (0,0); \coordinate (Z) at (3,0.5); \coordinate (W) at (1.07,2.85);
+  \draw (M) -- (Z) node[right] {$z$};
+  \draw (M) -- (W) node[above] {$m+e^{i\theta}(z-m)$};
+  \draw[->] (0.9,0.15) arc (9.5:69.5:0.91);
+  \node at (0.95,0.7) {$\theta$};
+  \fill (M) circle (2pt) node[left] {$m$}; \fill (Z) circle (2pt) (W) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[Angles]
+  For $A,C\neq B$, the anticlockwise angle from ray $BA$ to ray $BC$ is $\arg\dfrac{c-b}{a-b}$.
+\end{lemma}
+\begin{proof}
+  By the product rule, $\arg\frac{c-b}{a-b}\equiv\arg(c-b)-\arg(a-b)$.
+\end{proof}
+The powers of $i$ and of $\omega=e^{2\pi i/3}=\half(-1+i\sqrt3)$ are our two favourite tools for rotation: multiplying by $i$ turns
+through $90^\circ$, and $-\omega^2=e^{i\pi/3}$ through $60^\circ$. Note $\omega^3=1$ and $1+\omega+\omega^2=0$.
+
+\begin{lemma}[Equilateral triangles]\label{lem:equi}
+  Three points form an equilateral triangle labelled anticlockwise, or coincide, if and only if
+  $a+\omega b+\omega^2c=0$.
+\end{lemma}
+\begin{proof}
+  Substituting $\omega^2=-1-\omega$, the condition becomes $(a-c)+\omega(b-c)=0$, that is
+  $a-c = -\omega(b-c) = e^{-i\pi/3}(b-c)$. Equivalently $b-c = e^{i\pi/3}(a-c)$: rotating $A$ about $C$ by
+  $+60^\circ$ gives $B$. That says precisely that $ABC$ is equilateral and anticlockwise, unless all three
+  points coincide.
+\end{proof}
+
+\begin{example}[Van Aubel's theorem]\label{ex:aubel}
+  Squares are erected on the sides of a quadrilateral $ABCD$, all on the right of the directed sides
+  $A\to B\to C\to D\to A$ (outward, if $ABCD$ is convex and anticlockwise). Let $P,Q,R,S$ be the centres of the
+  squares on $AB,BC,CD,DA$. Then $PR=QS$ and $PR\perp QS$.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray] (0.00,0.00) -- (0.00,-4.00) -- (4.00,-4.00) -- (4.00,0.00);
+  \draw[gray] (4.00,0.00) -- (6.80,0.40) -- (6.40,3.20) -- (3.60,2.80);
+  \draw[gray] (3.60,2.80) -- (3.00,5.60) -- (0.20,5.00) -- (0.80,2.20);
+  \draw[gray] (0.80,2.20) -- (-1.40,3.00) -- (-2.20,0.80) -- (0.00,0.00);
+  \draw[thick] (0.00,0.00) -- (4.00,0.00) -- (3.60,2.80) -- (0.80,2.20) -- cycle;
+  \coordinate (P) at (2.00,-2.00); \fill (P) circle (2.5pt) node[below] {$P$};
+  \coordinate (Q) at (5.20,1.60); \fill (Q) circle (2.5pt) node[right] {$Q$};
+  \coordinate (R) at (1.90,3.90); \fill (R) circle (2.5pt) node[above] {$R$};
+  \coordinate (S) at (-0.70,1.50); \fill (S) circle (2.5pt) node[left] {$S$};
+  \draw[dashed] (P)--(R) (Q)--(S);
+  \node[below left] at (0.00,0.00) {$A$};
+  \node[below right] at (4.00,0.00) {$B$};
+  \node[above right] at (3.60,2.80) {$C$};
+  \node[above left] at (0.80,2.20) {$D$};
+\end{tikzpicture}
+\end{center}
+\begin{intuition}
+  The condition $PR=QS$ and $PR \perp QS$ is simply 1 equation in complex nums: $s-q = \pm i(r-p)$ and therefore we simply need to find the centers of the square, which can be found using a midpoint and then a $90^\circ$ turn above. 
+\end{intuition}
+\begin{proof}
+  The centre of the square on $AB$ is reached from the midpoint by the vector $\half(b-a)$ turned clockwise
+  through $90^\circ$. Hence
+  \[ p=\frac{a+b}{2}-i\,\frac{b-a}{2}, \quad q=\frac{b+c}{2}-i\,\frac{c-b}{2}, \quad
+     r=\frac{c+d}{2}-i\,\frac{d-c}{2}, \quad s=\frac{d+a}{2}-i\,\frac{a-d}{2}. \]
+  Therefore
+  \[ 2(r-p) = (c+d-a-b) + i(c-d+b-a), \qquad 2(s-q) = (a+d-b-c) + i(c+d-a-b). \]
+  Multiplying the first by $i$ gives $2i(r-p) = i(c+d-a-b) - (c-d+b-a) = 2(s-q)$. So $s-q=i(r-p)$.
+\end{proof}
+We chose no origin and chased no angle. But, the orientation can still go wrong. Meaning, you can erect a square on the wrong side, and all equations will go to hell. So, test your calculations on a square(meaning you do the complex bashing with same calculations on a square) and see if your calculations hold up. Trust me on this.
+
+
+\begin{example}[Napoleon's theorem]
+  Equilateral triangles are erected outward on the sides of $\triangle ABC$. Their centres form an equilateral
+  triangle.
+\end{example}
+\begin{intuition}
+  Just like the last problem, you can also find the centers using transformations. So, first find the vertex of the equilateral triangles erected on each side,
+  Then, use the equilateral triangle criterion on the erected triangle. Finally, find the center using the centroid formula, and then apply equilateral triangle criterion on the three centers.
+  Bang.
+
+\end{intuition}
+\begin{proof}
+  Label $ABC$ anticlockwise and let $A'$ be the outer vertex on $BC$. Then $CBA'$ is anticlockwise, so by
+  \Cref{lem:equi}, $c+\omega b+\omega^2a'=0$, giving $a'=-\omega^2b-\omega c$. Its triangle has centre
+  \[ n_a=\frac{a'+b+c}{3}=\frac{(1-\omega^2)b+(1-\omega)c}{3}, \]
+  and cyclically
+  \[ n_b=\frac{(1-\omega^2)c+(1-\omega)a}{3}, \qquad n_c=\frac{(1-\omega^2)a+(1-\omega)b}{3}. \]
+  Now collect coefficients in $3(n_a+\omega n_b+\omega^2n_c)$, using $\omega^3=1$:
+  \begin{align*}
+    a &: \quad \omega(1-\omega)+\omega^2(1-\omega^2) = \omega-\omega^2+\omega^2-\omega = 0,\\
+    b &: \quad (1-\omega^2)+\omega^2(1-\omega) = 1-\omega^2+\omega^2-1 = 0,\\
+    c &: \quad (1-\omega)+\omega(1-\omega^2) = 1-\omega+\omega-1 = 0.
+  \end{align*}
+  By \Cref{lem:equi} the centres are equilateral or coincide. They can't coincide: $n_a=n_b$ would give
+  $a=-\omega^2b-\omega c=a'$, but $A$ and $A'$ are on opposite sides of $BC$. We are done. Bang.
+\end{proof}
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:rot}
+  Rotate the point $3+i$ by $90^\circ$ anticlockwise about $1+i$.
+\end{exercise}
+\begin{exercise}\label{cp:center}
+  Find the fixed point of $z\mapsto iz+2$ and describe the map.
+\end{exercise}
+\begin{exercise}\label{cp:power}
+  Compute $(1+i)^{10}$.
+\end{exercise}
+
+\subsection{Roots of unity and polynomials}
+Regular polygons are just the solutions of $z^n=1$. So all their symmetry turns into polynomial algebra: sums vanish, products factor. The same tools (factor theorem, Vieta) will later let us handle two intersection points at once without finding either of them, which is as nice as it sounds.
+
+\begin{theorem}[$n$th roots]
+  If $\alpha=re^{i\varphi}\neq0$, the equation $z^n=\alpha$ has exactly the $n$ solutions
+  $\sqrt[n]{r}\,e^{i(\varphi+2\pi k)/n}$, $k=0,\dots,n-1$. They are the vertices of a regular $n$-gon centred at
+  $0$ (for $n\ge3$).
+\end{theorem}
+\begin{proof}
+  Write $z=\rho e^{i\theta}$. Then $z^n=\alpha$ means $\rho^n=r$ and $n\theta\equiv\varphi \pmod{2\pi}$. So
+  $\rho=\sqrt[n]r$ and $\theta=(\varphi+2\pi k)/n$, which gives $n$ distinct values modulo $2\pi$.
+\end{proof}
+The solutions of $z^n=1$ are the \vocab{$n$th roots of unity} $1,\zeta,\dots,\zeta^{n-1}$, where
+$\zeta=e^{2\pi i/n}$.
+\begin{remark}
+  Unless $\alpha$ is a positive real, there is no preferred $n$th root, and $\sqrt{zw}=\sqrt z\sqrt w$ is not a
+  safe rule. Always say which root you mean.
+\end{remark}
+\begin{theorem}[Fundamental theorem of algebra; stated without proof]
+  A polynomial of degree $n\ge1$ with complex coefficients factors as $c(z-z_1)\cdots(z-z_n)$.
+\end{theorem}
+Two facts we do prove. \textbf{Factor theorem:} if $p(z_0)=0$, then $z-z_0$ divides $p$, because $z-z_0$ divides
+each $z^k-z_0^k$ in $p(z)-p(z_0)$. \textbf{Real polynomials:} if $p$ has real coefficients then
+$p(\ol z)=\ol{p(z)}$, so non-real roots come in conjugate pairs. Pairing $(z-w)(z-\ol w)=z^2-2\RE w\,z+\abs w^2$
+shows that $p$ is a product of real factors of degree at most $2$; in particular a real polynomial of odd degree
+has a real root.
+\begin{lemma}[Vieta]
+  If $p,q$ are the roots of $z^2-sz+t$, then $p+q=s$ and $pq=t$. If $a,b,c$ are the roots of
+  $z^3-s_1z^2+s_2z-s_3$, then $s_1=a+b+c$, $s_2=ab+bc+ca$ and $s_3=abc$.
+\end{lemma}
+\begin{proof}
+  Expand $(z-p)(z-q)$ and $(z-a)(z-b)(z-c)$ and compare coefficients.
+\end{proof}
+The quadratic formula remains valid in $\CC$, by completing the square, with $\pm$ covering both square roots of
+the discriminant.
+\begin{lemma}[Sums and products over roots of unity]\label{lem:unity}
+  Let $\zeta=e^{2\pi i/n}$ with $n\ge2$. Then:
+  \begin{enumerate}
+    \item $\sum_{k=0}^{n-1}\zeta^{mk}$ equals $n$ if $n\mid m$ and $0$ otherwise;
+    \item $\prod_{k=1}^{n-1}(x-\zeta^k)=1+x+\dots+x^{n-1}$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (a) If $n\mid m$ every term is $1$. Otherwise $\zeta^m\neq1$, and the geometric series equals
+  $(\zeta^{mn}-1)/(\zeta^m-1)=0$. (b) The $n$ numbers $\zeta^k$ are distinct roots of $x^n-1$, so
+  $x^n-1=\prod_{k=0}^{n-1}(x-\zeta^k)$. Cancel the factor $x-1$, as an identity of polynomials.
+\end{proof}
+
+\begin{example}[Chords of a regular polygon]
+  $A_0A_1\dots A_{n-1}$ is regular with circumradius $1$. Then
+  $\prod_{k=1}^{n-1}A_0A_k=n$, and consequently $\prod_{k=1}^{n-1}\sin\dfrac{\pi k}{n}=\dfrac{n}{2^{n-1}}$.
+\end{example}
+\begin{proof}
+  Place $a_k=\zeta^k$. Put $x=1$ in \Cref{lem:unity}(b): $\prod(1-\zeta^k)=n$; take moduli. For the second claim,
+  \[ 1-e^{2i\theta}=e^{i\theta}\left( e^{-i\theta}-e^{i\theta} \right)=-2i\sin\theta\,e^{i\theta}, \]
+  so $\abs{1-\zeta^k}=2\sin(\pi k/n)$ for $0<k<n$.
+\end{proof}
+Keep $\abs{1-e^{2i\theta}}=2\abs{\sin\theta}$ in your pocket. It translates between chord lengths and trigonometry both ways.
+
+
+There is a gorgeous Iran problem that runs entirely on roots of unity. It is too mean for this early, so it is waiting for you among the boss fights (\Cref{ex:iran}).
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:cube}
+  List the solutions of $z^3=-1$ and factor $z^3+1$ into real polynomials. \quad (\src{S5}, Exercise 3.11a.)
+\end{exercise}
+\begin{exercise}\label{cp:filter}
+  Evaluate $\omega^{100}+\omega^{101}+\omega^{102}$.
+\end{exercise}
+\begin{exercise}\label{cp:vieta}
+  The roots of $z^2-(2+i)z+3i=0$ are $p,q$. Without finding them, compute $p^2+q^2$.
+\end{exercise}
+
+\subsection{Problems for you}
+All together now, roughly from gentle to nasty. Don't rush these.
+\begin{problem}\label{p:11a}
+  \tier{Easy}\ Compute $\dfrac{3+4i}{1-2i}$.
+\end{problem}
+\begin{problem}\label{p:12a}
+  \tier{Easy} \ Prove $\abs{z+w}^2+\abs{z-w}^2 = 2\abs z^2+2\abs w^2$ and interpret it.
+\end{problem}
+\begin{problem}\label{p:13a}
+  \tier{Easy} \ Prove that the midpoints of the sides of any quadrilateral form a parallelogram.
+\end{problem}
+\begin{problem}\label{p:14a}
+  \tier{Easy}\ $ABCD$ is a square labelled anticlockwise, with $a=1+i$ and $b=4+2i$. Find $c$ and $d$.
+\end{problem}
+\begin{problem}\label{p:15a}
+  \tier{Easy} \ For a regular $n$-gon inscribed in the unit circle and any point $P$, show
+  $\sum PA_k^2=n(1+OP^2)$.
+\end{problem}
+\begin{problem}\label{p:12b}
+  \tier{Medium}\ If $\abs a=\abs b=1$ and $ab\neq-1$, show that $\dfrac{a+b}{1+ab}$ is real.
+\end{problem}
+\begin{problem}\label{p:12c}
+  \tier{Medium}\ If $\abs a=\abs b=\abs c=1$, prove $\abs{ab+bc+ca}=\abs{a+b+c}$.
+\end{problem}
+\begin{problem}\label{p:13b}
+  \tier{Medium} \ For any $P$, show $\sum PA^2 = \sum GA^2 + 3PG^2$ (sums over the three vertices).
+\end{problem}
+\begin{problem}\label{p:14b}
+  \tier{Medium} \ Squares $ABDE$ and $ACFG$ are erected outward on two sides of $\triangle ABC$. Show
+  that the median of $\triangle ABC$ from $A$ is perpendicular to $EG$ and half as long.
+\end{problem}
+\begin{problem}\label{p:15b}
+  \tier{Medium} \ If $\abs a=\abs b=\abs c=1$ and $a+b+c=0$, show that $ABC$ is equilateral.
+\end{problem}
+\begin{problem}\label{p:14c}
+  \tier{Olympiad} \ $ABC$ is equilateral and $P$ lies on the arc $BC$ of its circumcircle not containing
+  $A$. Prove $PA=PB+PC$, and that $PA\le PB+PC$ for every point $P$ in the plane.
+\end{problem}
+\begin{problem}\label{p:15c}
+  \tier{Olympiad} \textsf{\small(\src{S1}, Problem 13: Math Prize for Girls 2017.)} Give an example of an
+  equilateral $13$-gon, convex and nondegenerate, whose internal angle measures are all multiples of $20^\circ$.
+\end{problem}
+\begin{problem}\label{p:15d}
+  \tier{Hard Bash} \ $A_1\dots A_7$ is a regular heptagon. Prove
+  \[ \frac{1}{A_1A_2}=\frac{1}{A_1A_3}+\frac{1}{A_1A_4}. \]
+\end{problem}
+
+\subsection*{The stuff to remember}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Geometry} & \textbf{Algebra}\\
+\midrule
+distance $AB$ & $\abs{a-b}$, with $\abs u^2=u\ol u$\\
+midpoint; centroid & $\half(a+b)$; $\frac13(a+b+c)$\\
+$u\perp v$; $u\parallel v$ & $\ol uv$ imaginary; $\ol uv$ real\\
+rotation about $M$ & $z\mapsto m+e^{i\theta}(z-m)$\\
+direct similarity & $z\mapsto\alpha z+\beta$\\
+equilateral, anticlockwise & $a+\omega b+\omega^2c=0$\\
+regular $n$-gon & roots of unity\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What's next?}
+You can now add, multiply, conjugate and rotate. What you can't do yet is read a geometry problem. Let's fix that.
+
+%% ===== ch02 =====
+\section{Turning geometry into equations}
+\label{ch:setup}
+So now you know the arithmetic. But a geometry problem does not say ``multiply these numbers''. It says line, circle, parallel, concurrent, similar. So we need a dictionary that turns those words into equations.
+
+We learn the words first: lines, angles, circles, similarity, area. Then we talk about the decision you make before writing any equation at all: where do you put the origin, and which letters stay free? Get this right and the problem is half a page. Get it wrong and you will be expanding things until next week.
+
+\subsection{Lines}
+A line is one real equation. Written with $z$ and $\ol z$ it is linear in both, so intersecting two lines is just a $2\times2$ linear system, and concurrency is a determinant. Not bad at all.
+
+\begin{lemma}[Collinearity]\label{lem:collinear}
+  Let $a\neq b$. Then $P$ lies on line $AB$ if and only if $\dfrac{p-a}{b-a}$ is real.
+\end{lemma}
+\begin{proof}
+  This is the section formula: $p=a+t(b-a)$ with $t\in\RR$.
+\end{proof}
+\begin{lemma}[Parallel and perpendicular]\label{lem:perp}
+  Let $a\neq b$ and $c\neq d$. Then $AB\parallel CD$ (or $AB=CD$) if and only if $\dfrac{a-b}{c-d}$ is real, and
+  $AB\perp CD$ if and only if $\dfrac{a-b}{c-d}$ is purely imaginary.
+\end{lemma}
+\begin{proof}
+  Put $u=c-d$, $v=a-b$. Then $\ol uv=\abs u^2\,(v/u)$ is a positive multiple of $v/u$. Apply
+  \Cref{lem:dotcross}.
+\end{proof}
+\begin{lemma}[Equation of a line]\label{lem:line}
+  For $a\neq b$, the point $Z$ lies on $AB$ if and only if
+  \[ (\ol a-\ol b)\,z-(a-b)\,\ol z=\ol ab-a\ol b. \]
+\end{lemma}
+\begin{proof}
+  By \Cref{lem:collinear} and \Cref{cor:real}, the condition is $(z-a)(\ol b-\ol a)=(\ol z-\ol a)(b-a)$. Expand;
+  the terms $a\ol a$ cancel.
+\end{proof}
+\begin{lemma}[Intersection of two lines]\label{lem:intersect}
+  If lines $AB$ and $CD$ are not parallel, they meet at
+  \[ z=\frac{(\ol ab-a\ol b)(c-d)-(a-b)(\ol cd-c\ol d)}{(\ol a-\ol b)(c-d)-(a-b)(\ol c-\ol d)}. \]
+\end{lemma}
+\begin{proof}
+  Write \Cref{lem:line} for both lines and eliminate $\ol z$: multiply the first equation by $c-d$, the second by
+  $a-b$, and subtract. The coefficient of $z$ is the stated denominator. It vanishes exactly when
+  $(a-b)/(c-d)$ equals its own conjugate, that is, when the lines are parallel.
+\end{proof}
+This formula is heavy. It becomes light when one line passes through $0$, or when the four points lie on the unit
+circle (\Cref{ch:unit}).
+\begin{lemma}[Reflection and foot in a general line]\label{lem:reflect-gen}
+  Let $a\neq b$. The reflection of $Z$ in line $AB$ is
+  \[ w=\frac{(a-b)\,\ol z+\ol ab-a\ol b}{\ol a-\ol b}, \]
+  and the foot of the perpendicular from $Z$ to $AB$ is $\half(z+w)$.
+\end{lemma}
+\begin{proof}
+  The map $t\mapsto(t-a)/(b-a)$ is a direct similarity taking line $AB$ to the real axis. Reflection in the real
+  axis is conjugation, so
+  \[ \frac{w-a}{b-a}=\frac{\ol z-\ol a}{\ol b-\ol a}. \]
+  Solve for $w$. The foot is the midpoint of $Z$ and its reflection.
+\end{proof}
+\begin{lemma}[Concurrency]\label{lem:concur}
+  Let $\ell_k$, $k=1,2,3$, be the lines $\alpha_kz+\beta_k\ol z+\gamma_k=0$. If they pass through a common point,
+  then $D=\det(\alpha_k,\beta_k,\gamma_k)=0$. Conversely, if $D=0$ and $\ell_1$, $\ell_2$ meet in one point, then
+  $\ell_3$ passes through it.
+\end{lemma}
+\begin{proof}
+  A common point makes $(z,\ol z,1)$ a nonzero solution of the homogeneous system, so $D=0$. Conversely, if
+  $\ell_1,\ell_2$ meet in one point, the first two rows are independent; $D=0$ makes the third a combination of
+  them, so it vanishes wherever they do.
+\end{proof}
+
+\begin{example}[Orthologic triangles]\label{ex:2:ortho}
+  $ABC$ and $XYZ$ are nondegenerate triangles. If the perpendiculars from $A$ to $YZ$, from $B$ to $ZX$ and from
+  $C$ to $XY$ are concurrent, then so are the perpendiculars from $X$ to $BC$, $Y$ to $CA$ and $Z$ to $AB$.
+\end{example}
+\begin{intuition}
+Each perpendicular is linear in $p,\ol p$. When you add the three equations, the unknown point should vanish and leave a condition on the data alone.
+\end{intuition}
+\begin{proof}
+  By \Cref{lem:perp}, $P$ is on the perpendicular from $A$ to $YZ$ exactly when $E_a=0$, where
+  \[ E_a=(p-a)(\ol y-\ol z)+(\ol p-\ol a)(y-z), \]
+  and similarly for $E_b,E_c$ with $(a,y,z)$ advanced cyclically. In $E_a+E_b+E_c$ the coefficients of $p$ and
+  $\ol p$ are $0$, so
+  \[ E_a+E_b+E_c=-T,\qquad T=S+\ol S,\qquad S=\sum_{\text{cyc}}a(\ol y-\ol z). \]
+  The first two perpendiculars meet because $YZ\nparallel ZX$. Hence all three concur if and only if $T=0$.
+  For the second family the same argument gives the criterion $S'+\ol{S'}=0$ with
+  $S'=\sum x(\ol b-\ol c)$. Re-indexing the cyclic sum,
+  \[ \ol{S'}=\sum_{\text{cyc}}\ol x(b-c)=\sum_{\text{cyc}}a(\ol z-\ol y)=-S. \]
+  So $S'+\ol{S'}=-T$, and the two criteria are equivalent.
+\end{proof}
+We never computed the intersection point! Whenever a concurrency has a cyclic structure, try adding the line equations first.
+
+
+\begin{example}[\src{S2}, Problem 3 and \src{S3}, Example 15: USAMO 2012]\label{ex:2:usamo}
+  $P$ is a point in the plane of $\triangle ABC$ and $\gamma$ a line through $P$. The reflections of lines
+  $PA,PB,PC$ in $\gamma$ meet lines $BC,CA,AB$ at $A',B',C'$. Prove that $A',B',C'$ are collinear.
+\end{example}
+\begin{intuition}
+Reflection in $\gamma$ is just conjugation if $\gamma$ is the real axis, and then ``line through $P$'' is trivial if $p=0$. The price is that $a,b,c$ are completely free. That's fine, since we only need one intersection per point.
+\end{intuition}
+\begin{proof}
+  Take $p=0$ and $\gamma=\RR$; we assume $A',B',C'$ exist. The reflection of line $PA$ consists of the points
+  $t\ol a$ with $t$ real. Put $z=t\ol a$, $\ol z=ta$ into the equation of $BC$ (\Cref{lem:line}):
+  \[ t\,D_a=N_a,\qquad D_a=(\ol b-\ol c)\ol a-(b-c)a,\qquad N_a=\ol bc-b\ol c. \]
+  Both $N_a$ and $D_a$ are purely imaginary, so $a'=\ol aN_a/D_a$ and $\ol{a'}=aN_a/D_a$. By \Cref{lem:area}
+  (below) the three points are collinear when $\det(a',\ol{a'},1)=0$; multiplying each row by its $D$, this is
+  \[ \det\begin{pmatrix}N_a\ol a&N_aa&D_a\\N_b\ol b&N_bb&D_b\\N_c\ol c&N_cc&D_c\end{pmatrix}=0. \]
+  Expand along the third column. The cofactor of $D_a$ is
+  $N_bN_c(\ol bc-b\ol c)=N_aN_bN_c$, and cyclically the others are the same. So the determinant is
+  \[ N_aN_bN_c\,(D_a+D_b+D_c), \]
+  and $D_a+D_b+D_c=\sum(\ol a\,\ol b-\ol c\,\ol a)-\sum(ab-ca)=0$.
+\end{proof}
+If you expand the determinant before noticing that the cofactors are the $N$'s, you get dozens of terms and a bad evening. Name repeated expressions, then look for them again.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:2:line}
+  Write the equation of the line through $1$ and $i$ in the form of \Cref{lem:line}.
+\end{exercise}
+\begin{exercise}\label{cp:2:refl}
+  Reflect $0$ in the line through $1$ and $i$.
+\end{exercise}
+
+\subsection{Angles and circles}
+You know how angle chasing splits into cases depending on the order of the points? Directed angles get rid of the cases, and the argument of a quotient \emph{is} a directed angle. So we get them basically for free.
+
+$\dang ABC$ is the angle, modulo $\pi$, through which line $BA$ turns anticlockwise to reach line $BC$.
+\begin{lemma}[Angle criterion]\label{lem:anglecrit}
+  $\dang ABC\equiv\arg\dfrac{c-b}{a-b}\pmod\pi$. Hence $\dang ABC=\dang DEF$ if and only if
+  \[ \frac{c-b}{a-b}\Big/\frac{f-e}{d-e}\ \text{ is real.} \]
+\end{lemma}
+\begin{proof}
+  The first statement is the angle lemma of \Cref{ch:found} read modulo $\pi$. Two nonzero numbers have
+  arguments equal modulo $\pi$ exactly when their quotient is real.
+\end{proof}
+Undirected equality of angles is stronger: with equal orientation the quotient is positive; with opposite
+orientations it is the \emph{product} of the two fractions that is positive.
+\begin{theorem}[Concyclicity]\label{thm:concyclic}
+  For four distinct points, the quotient $\dfrac{a-c}{b-c}\Big/\dfrac{a-d}{b-d}$ is real if and only if
+  $A,B,C,D$ lie on one circle \emph{or on one line}.
+\end{theorem}
+\begin{proof}
+  By \Cref{lem:anglecrit} the quotient is real exactly when $\dang BCA=\dang BDA$. The directed inscribed angle
+  theorem states that this holds if and only if the four points are concyclic or collinear.
+\end{proof}
+\begin{lemma}[Circumcentre with one vertex at $0$]\label{lem:circum0}
+  If $0,u,v$ are not collinear, the circumcentre of the triangle they form is
+  \[ o=\frac{uv(\ol u-\ol v)}{\ol uv-u\ol v}. \]
+  If moreover $\abs u=\abs v$, then $o=\dfrac{uv}{u+v}$.
+\end{lemma}
+\begin{proof}
+  $\abs o=\abs{o-u}$ expands to $\ol uo+u\ol o=u\ol u$; similarly $\ol vo+v\ol o=v\ol v$. Eliminate $\ol o$; the
+  determinant $\ol uv-u\ol v$ is nonzero since $v/u$ is not real. If $\abs u=\abs v=r$, substitute
+  $\ol u=r^2/u$, $\ol v=r^2/v$ and cancel $v-u$.
+\end{proof}
+For a general triangle, translate one vertex to $0$, apply the lemma, and translate back.
+
+\begin{example}[Miquel's theorem]\label{ex:2:miquel}
+  $D,E,F$ are points on lines $BC,CA,AB$, distinct from the vertices. Suppose circles $BFD$ and $CDE$ meet again
+  at $M\neq D$. Then $M$ lies on circle (or line) $AEF$.
+\end{example}
+\begin{intuition}
+Each circle is a ``something is real'' statement. Multiply the two we already know and see what falls out.
+\end{intuition}
+\begin{proof}
+  If $M=E$ or $M=F$ there is nothing to prove. Write $x\sim y$ when $x/y$ is a nonzero real. By
+  \Cref{thm:concyclic},
+  \[ \frac{m-f}{m-d}\sim\frac{b-f}{b-d},\qquad\frac{m-d}{m-e}\sim\frac{c-d}{c-e}. \]
+  Multiply, then use $b-d\sim c-d$, $b-f\sim a-f$ and $c-e\sim a-e$ (collinearities on the sides):
+  \[ \frac{m-f}{m-e}\sim\frac{(b-f)(c-d)}{(b-d)(c-e)}\sim\frac{a-f}{a-e}. \]
+  By \Cref{thm:concyclic} again, $M,A,E,F$ are concyclic or collinear.
+\end{proof}
+We chose no coordinates at all. The relation $\sim$ (``equal up to a real factor'') is basically the algebra of directed angles, and it keeps expressions far smaller than equations full of conjugates.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:2:cyc}
+  Are $1$, $i$, $-1$ and $2+i$ concyclic?
+\end{exercise}
+\begin{exercise}\label{cp:2:circ}
+  Find the circumcentre of the triangle $0$, $2$, $2i$ with \Cref{lem:circum0}.
+\end{exercise}
+
+\subsection{Similarity, and spinning things}
+``These two triangles are similar'' is a single complex equation, linear in every point. It does the job of two real equations, and even better, it hands you a map that you can throw at every other point in the figure.
+
+\begin{lemma}[Similarity determinant]\label{lem:similar}
+  Let $a\neq b$ and $x\neq y$. Triangles $ABC$ and $XYZ$ are directly similar, with $A\to X$, $B\to Y$, $C\to Z$,
+  if and only if
+  \[ \det\begin{pmatrix}a&x&1\\b&y&1\\c&z&1\end{pmatrix}=0. \]
+  For opposite similarity replace $x,y,z$ by their conjugates.
+\end{lemma}
+\begin{proof}
+  Subtracting the first row shows that the determinant is $(b-a)(z-x)-(c-a)(y-x)$. It vanishes exactly when
+  $\frac{z-x}{y-x}=\frac{c-a}{b-a}$, that is, when the map $f(t)=\alpha t+\beta$ with $f(a)=x$, $f(b)=y$ also
+  sends $c$ to $z$. Composing with conjugation gives the second statement.
+\end{proof}
+\begin{lemma}[Spiral centre]\label{lem:spiral-centre}
+  Let $a\neq b$ and $a+d\neq b+c$. The direct similarity with $A\mapsto C$, $B\mapsto D$ is not a translation, and
+  its fixed point is
+  \[ m=\frac{ad-bc}{a+d-b-c}. \]
+\end{lemma}
+\begin{proof}
+  The map is $f(z)=c+\alpha(z-a)$ with $\alpha=(d-c)/(b-a)$, and $\alpha\neq1$ by hypothesis. Solve $f(m)=m$.
+\end{proof}
+The formula is symmetric in $b$ and $c$: the same point also carries $A\to B$, $C\to D$. Spiral similarities come
+in pairs.
+\begin{lemma}[Where the centre is]\label{lem:miquel}
+  Let $f(z)=m+\alpha(z-m)$ with $\alpha\neq0,1$, and $f(A)=C$, $f(B)=D$ with $A,B\neq M$. If lines $AC$ and $BD$
+  meet at $P$, then $M$ lies on circle (or line) $ABP$ and on circle (or line) $CDP$.
+\end{lemma}
+\begin{proof}
+  If $M=P$ this is clear, so let $M\neq P$. Since $c-a=(\alpha-1)(a-m)$,
+  \[ \frac{c-a}{m-a}=1-\alpha, \]
+  which does not depend on $A$. Hence $\dang(AM,AC)=\dang(BM,BD)$, that is, $\dang MAP=\dang MBP$. Likewise
+  $\frac{a-c}{m-c}=-\frac{1-\alpha}{\alpha}$ does not depend on $A$, which gives $\dang MCP=\dang MDP$. (If $P$
+  coincides with $A$ or $B$, read the corresponding line as a tangent.) Apply \Cref{thm:concyclic}.
+\end{proof}
+
+\begin{example}[\src{S2}, Problem 1 and \src{S6}, Problem 21: USA TST 2006/6]\label{ex:2:tst}
+  Triangles $PAB$ and $QAC$ are built outside $\triangle ABC$ with $AP=AB$, $AQ=AC$ and
+  $\angle BAP=\angle CAQ=\theta$. Segments $BQ,CP$ meet at $R$, and $O$ is the circumcentre of $BCR$. Prove
+  $AO\perp PQ$ (with $P\neq Q$).
+\end{example}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (1,2.2);
+  \coordinate (P) at (1.5,-2.598); \coordinate (Q) at (-1.405,1.966);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(P)--(B); \draw (A)--(Q)--(C);
+  \draw[dashed] (B)--(Q) (C)--(P); \draw[gray] (P)--(Q);
+  \foreach \n/\pos in {A/below left,B/right,C/above,P/below,Q/left}{\fill (\n) circle (1.5pt) node[\pos]{$\n$};}
+\end{tikzpicture}
+\end{center}
+\begin{intuition}
+Everything rotates about $A$, so $a=0$. The point $R$ is ugly, but $O$ only needs the \emph{angle} at $R$, and we can see that angle from the rotation.
+\end{intuition}
+\begin{proof}
+  Label $ABC$ anticlockwise, put $a=0$ and $\tau=e^{i\theta}$. Outwardness gives $p=b/\tau$ and $q=c\tau$.
+  Rotation about $A$ by $\theta$ sends $P\mapsto B$ and $C\mapsto Q$, so it carries line $PC$ to line $BQ$. Hence
+  $\dang(RC,RB)\equiv\theta \pmod\pi$. The central angle is twice the inscribed angle, so
+  \[ b-o=\tau^2(c-o),\qquad\text{whence}\qquad o=\frac{b-\tau^2c}{1-\tau^2}. \]
+  Here $\tau^2\neq1$ since $0<\theta<\pi$. Now $q-p=(c\tau^2-b)/\tau$, nonzero because $P\neq Q$, and
+  \[ \frac{o-a}{q-p}=\frac{-\tau}{1-\tau^2}=\frac{-1}{\ol\tau-\tau}=\frac{1}{2i\sin\theta}. \]
+  This is purely imaginary, so $AO\perp PQ$ by \Cref{lem:perp}.
+\end{proof}
+We even get $PQ=2\,AO\sin\theta$ for free. The solution in \src{S7} (Noah Walsh) instead makes circle $BCR$ the unit circle and brings in square roots. Both are short. But if you put the origin where the rotations are, you need no synthetic lemma about arc midpoints.
+
+
+\begin{example}[\src{S2}, Problem 16 and \src{S6}, Problem 10: Shortlist 2000 G6]\label{ex:2:isl}
+  In quadrilateral $ABCD$ with $AB\nparallel CD$, a point $X$ inside satisfies
+  $\angle ADX=\angle BCX<90^\circ$ and $\angle DAX=\angle CBX<90^\circ$. The perpendicular bisectors of $AB$ and
+  $CD$ meet at $Y$. Show $\angle AYB=2\angle ADX$.
+\end{example}
+\begin{intuition}
+Triangles $ADX$ and $BCX$ are oppositely similar with $X$ fixed, so put $x=0$ and the similarity becomes $z\mapsto\kappa\ol z$. Then guess $Y$: it should make $AYB$ similar to $AOX$, where $O$ is the centre of circle $ADX$.
+\end{intuition}
+\begin{proof}
+  Put $x=0$. Since $X$ is inside the quadrilateral, $ADX$ and $BCX$ have opposite orientations, and the equal
+  angles give $b=\kappa\ol a$, $c=\kappa\ol d$ for one constant $\kappa$. Let $o$ be the circumcentre of $ADX$ and
+  set
+  \[ y=o+\kappa\ol o. \]
+  From $\abs{o-a}=\abs o$ we get $\ol ao+a\ol o=a\ol a$, that is, $\ol a(a-o)=a\ol o$. Therefore
+  \[ a+(o-a)\left(1-\frac{\kappa\ol a}{a}\right)=o+\kappa\frac{\ol a(a-o)}{a}=o+\kappa\ol o=y. \]
+  With $t=1-\kappa\ol a/a=(a-b)/a\neq0$ this says $y-a=t(o-a)$, while $b-a=t(x-a)$. So $AYB$ is directly similar
+  to $AOX$. Consequently $YA=YB$ and $\angle AYB=\angle AOX=2\angle ADX$.
+
+  The point $y=o+\kappa\ol o$ does not mention $a$. The same computation with $d$ in place of $a$ shows that
+  $DYC$ is similar to $DOX$, so $YD=YC$. Hence $Y$ lies on both perpendicular bisectors, which meet only once.
+\end{proof}
+The whole difficulty was choosing $x=0$, which squashed the second triangle into one constant $\kappa$. The condition $\angle ADX<90^\circ$ is what makes the central angle $AOX$ the convex one.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:2:spiral}
+  Find the centre of the spiral similarity with $0\mapsto 2$ and $1\mapsto 2+i$.
+\end{exercise}
+\begin{exercise}\label{cp:2:sim}
+  Is the triangle $0,1,i$ directly similar to $0,i,-1$ in that order?
+\end{exercise}
+
+\subsection{Area, and borrowing from barycentrics}
+Some points are cheap in barycentric coordinates (cevian intersections), while the angle conditions about them are cheap in $\CC$. The two systems are joined by one linear formula. So why choose? Use each where it is strong.
+
+The \vocab{signed area} $[ABC]$ is positive when $A,B,C$ are anticlockwise.
+\begin{lemma}[Complex shoelace]\label{lem:area}
+  \[ [ABC]=\frac i4\det\begin{pmatrix}a&\ol a&1\\b&\ol b&1\\c&\ol c&1\end{pmatrix}. \]
+  In particular $A,B,C$ are collinear if and only if the determinant vanishes. \textup{(This answers \src{S2},
+  Problem 6.)}
+\end{lemma}
+\begin{proof}
+  By \Cref{lem:dotcross}, $[ABC]=\half\IM(\ol uv)$ with $u=b-a$, $v=c-a$, and
+  $\half\IM(\ol uv)=\frac1{4i}(\ol uv-u\ol v)$. Subtracting the first row, the determinant equals
+  $u\ol v-\ol uv$. Multiply by $i/4$ and use $i=-1/i$.
+\end{proof}
+\begin{lemma}[Barycentric bridge]\label{lem:bary}
+  Let $ABC$ be nondegenerate. Every $P$ can be written uniquely as $p=\lambda a+\mu b+\nu c$ with real
+  $\lambda+\mu+\nu=1$, and $\lambda=[PBC]/[ABC]$, cyclically. Hence the point with homogeneous barycentric
+  coordinates $(x:y:z)$, $x+y+z\neq0$, has affix
+  \[ p=\frac{xa+yb+zc}{x+y+z}. \]
+\end{lemma}
+\begin{proof}
+  $a-c$ and $b-c$ are independent over $\RR$, so $p-c=\lambda(a-c)+\mu(b-c)$ has a unique solution. By
+  \Cref{lem:area}, $[PBC]$ is an affine function of $P$, vanishing at $B$ and $C$; evaluating it at
+  $\lambda a+\mu b+\nu c$ gives $\lambda[ABC]$.
+\end{proof}
+
+\begin{example}[\src{S6}, Example 2.4: ELMO Shortlist 2013 G11]\label{ex:2:elmo}
+  In $\triangle ABC$ with $AB=AC$, let $D,E,F$ be the midpoints of $BC,CA,AB$. Line $BE$ meets the circumcircle
+  again at $G$, and $H$ is the midpoint of the minor arc $BC$. Let $I=CF\cap DG$ and $J=BI\cap AC$. Prove that
+  $\angle BJH=\angle ADG$ if and only if $\angle BID=\angle GBC$.
+\end{example}
+\begin{intuition}
+$G,I,J$ come from intersecting cevians, which is barycentric work. The conclusion compares angles, which is complex work. One real parameter describes the whole triangle, and every angle is acute, so compare tangents.
+\end{intuition}
+\begin{proof}
+  Write $\alpha=BC$, $\beta=CA=AB$ for side lengths and put $u=\alpha^2+\beta^2$. The circumcircle is
+  $\alpha^2yz+\beta^2zx+\beta^2xy=0$ and line $BE$ is $x=z$. Substituting, $x\,(\alpha^2y+\beta^2x+\beta^2y)=0$,
+  so $G=(u:-\beta^2:u)$. Line $CF$ is $x=y$, and line $DG$, through $(0:1:1)$ and $G$, is
+  \[ (u+\beta^2)x+uy-uz=0. \]
+  Hence $I=(u:u:2u+\beta^2)$, and therefore $J=(u:0:2u+\beta^2)$.
+
+  Now set $D=0$, $B=-1$, $C=1$, $A=ri$ with $r>0$. Then $\alpha=2$, $\beta^2=r^2+1$, $u=r^2+5$, and $H=-i/r$
+  (because $DA\cdot DH=DB\cdot DC=1$). \Cref{lem:bary} gives
+  \[ g=\frac{N}{r^2+9},\quad i_0=\frac{N}{5r^2+21},\quad N=2r^2+6+ir(r^2+5),\qquad
+     j=\frac{3r^2+11+ir(r^2+5)}{4r^2+16}, \]
+  where $i_0$ and $j$ are the affixes of $I$ and $J$.
+
+  \textbf{First equation.} $\angle GBC=\arg(g+1)$, and $g+1=\dfrac{(r^2+5)(3+ir)}{r^2+9}$, so its tangent is
+  $r/3$. Also $\angle BID=\arg\dfrac{i_0}{i_0+1}=\arg\left(\abs{i_0}^2+i_0\right)$, whose tangent is
+  \[ \frac{r(r^2+5)(5r^2+21)}{r^6+24r^4+121r^2+162}. \]
+  Equating with $r/3$ and clearing denominators gives
+  \[ 0=r^6+9r^4-17r^2-153=(r^4-17)(r^2+9). \]
+
+  \textbf{Second equation.} $DA$ points along $i$, so $\tan\angle ADG=\dfrac{2r^2+6}{r(r^2+5)}$. Also
+  $\angle BJH=\arg\dfrac{j+i/r}{j+1}=\arg\left((j+i/r)(\ol j+1)\right)$, both parts positive, and a direct
+  computation gives
+  \[ \tan\angle BJH=\frac{(4r^2+16)(r^2+3)(r^2+9)}{r\,(r^6+35r^4+219r^2+377)}. \]
+  Equating and cancelling $2(r^2+3)$ leaves $2(r^2+4)(r^2+5)(r^2+9)=r^6+35r^4+219r^2+377$, that is,
+  \[ 0=r^6+r^4-17r^2-17=(r^4-17)(r^2+1). \]
+  Both conditions are therefore equivalent to $r=\sqrt[4]{17}$.
+\end{proof}
+A pure complex bash would compute $G,I,J$ with \Cref{lem:intersect} and drown. A pure barycentric bash would fight the angles with cotangent formulas. Switching in the middle costs one line.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:2:area}
+  Compute the signed area of $0$, $4$, $1+3i$ from \Cref{lem:area}.
+\end{exercise}
+\begin{exercise}\label{cp:2:bary}
+  Which point has barycentric coordinates $(1:1:1)$? And $(0:1:2)$?
+\end{exercise}
+
+\subsection{Where do I even put the origin?}
+Now that you have the words, here is the decision that actually wins or loses problems.
+
+You can move, turn and resize a figure without changing whether a statement about incidences, angles and ratios is true. In $\CC$ those motions are exactly $z\mapsto\alpha z+\beta$. So \emph{spend} them. Put a convenient point at $0$, another at $1$, or make a convenient circle the unit circle, before you compute anything.
+
+The \vocab{degrees of freedom} of a configuration, counted up to translation and rotation, are the number of real
+parameters needed to specify it. A triangle has $3$, a cyclic quadrilateral $4$, a general quadrilateral $5$, and
+a general $n$-gon $2n-3$. Up to similarity, subtract one more.
+
+A free variable on the unit circle carries one degree of freedom. A free complex variable carries two, since $z$
+and $\ol z$ behave as independent letters. If your letters carry $N$ degrees of freedom and the figure has $M<N$,
+then $N-M$ relations connect them and you will have to use these somewhere.
+
+\begin{lemma}[Normalization]
+  Let $A\neq B$. There is exactly one map $f(z)=\alpha z+\beta$ with $f(a)=0$ and $f(b)=1$. It preserves
+  collinearity, parallelism, angles with their orientation, ratios of lengths, and circles.
+\end{lemma}
+\begin{proof}
+  The two conditions force $\alpha=1/(b-a)$ and $\beta=-a/(b-a)$. By \Cref{thm:spiral}(c), $f$ is a translation or
+  a rotation followed by a dilation, and each preserves the listed properties.
+\end{proof}
+Which point should be the origin? In order of preference: the centre of the most important circle (it becomes the
+unit circle); the common vertex of several rotations or similarities; the centre of a symmetry such as the
+midpoint of a segment or the centre of a parallelogram.
+
+\begin{example}[British flag theorem]\label{ex:2:flag}
+  For any point $P$ and rectangle $ABCD$, $PA^2+PC^2=PB^2+PD^2$.
+\end{example}
+\begin{intuition}
+The centre of the rectangle is a centre of symmetry, so put it at $0$. Then $c=-a$, $d=-b$, and all four vertices are equally far from $0$.
+\end{intuition}
+\begin{proof}
+  With $c=-a$, $d=-b$ and $\abs a=\abs b$,
+  \[ PA^2+PC^2 = \abs{p-a}^2+\abs{p+a}^2 = 2\abs p^2+2\abs a^2, \]
+  and the same computation gives $PB^2+PD^2=2\abs p^2+2\abs b^2$.
+\end{proof}
+With the origin at $A$ this still works, but you lose the symmetry that made it a one-liner. Also notice that $P$ never needed coordinates of its own. Cute.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:2:dof}
+  How many degrees of freedom does a triangle together with a point on its circumcircle have?
+\end{exercise}
+\begin{exercise}\label{cp:2:norm}
+  Find the map $z\mapsto\alpha z+\beta$ sending $1+i\mapsto0$ and $3+i\mapsto1$, and apply it to $2+3i$.
+\end{exercise}
+
+\subsection{Problems for you}
+All together now, roughly from gentle to nasty. Don't rush these.
+\begin{problem}\label{p:2:lineint}
+  \tier{Easy}\ Find where the line through $0$ and $1+i$ meets the line through $2$ and $2i$.
+\end{problem}
+\begin{problem}\label{p:2:circ}
+  \tier{Easy}\ Find the circumcentre of the triangle with vertices $1$, $5$, $1+2i$.
+\end{problem}
+\begin{problem}\label{p:2:mid}
+  \tier{Easy} \ $f$ is a direct similarity with $f(A)=A'$, $f(B)=B'$, $f(C)=C'$ for a triangle $ABC$.
+  Show that the midpoints of $AA'$, $BB'$, $CC'$ form a triangle directly similar to $ABC$, or coincide.
+\end{problem}
+\begin{problem}\label{p:2:medial}
+  \tier{Easy} \ Show that the medial triangle has a quarter of the signed area of $ABC$.
+\end{problem}
+\begin{problem}\label{p:2:apoll}
+  \tier{Easy} \ $M$ is the midpoint of $BC$. Prove $AB^2+AC^2=2AM^2+2BM^2$.
+\end{problem}
+\begin{problem}\label{p:2:homo}
+  \tier{Medium} \ Triangles $ABC$ and $XYZ$ have $AB\parallel XY$, $BC\parallel YZ$,
+  $CA\parallel ZX$, and are nondegenerate. Prove that lines $AX,BY,CZ$ are concurrent or parallel
+  (assume $A\neq X$, $B\neq Y$, $C\neq Z$).
+\end{problem}
+\begin{problem}\label{p:2:tangent}
+  \tier{Medium} \ A triangle $ABC$ is given. Show that the line through $A$ tangent to circle $ABC$ is
+  the set of $z$ with $\dfrac{(z-a)(b-c)}{(a-b)(a-c)}$ real.
+\end{problem}
+\begin{problem}\label{p:2:gauss}
+  \tier{Medium} \ (Gauss line.) In a convex quadrilateral $ABCD$, lines $AB,CD$ meet at $E$ and lines
+  $AD,BC$ meet at $F$. Show that the midpoints of $AC$, $BD$ and $EF$ are collinear.
+\end{problem}
+\begin{problem}\label{p:2:right}
+  \tier{Medium} \ $M$ is the midpoint of $BC$. Prove that $\angle BAC=90^\circ$ if and only if
+  $AM=\half BC$, using a single identity.
+\end{problem}
+\begin{problem}\label{p:2:rmm}
+  \tier{Olympiad} \textsf{\small(\src{S4}, Example 4.10: RMM 2026/5.)} Let $ABC$ be a triangle with $AB<AC$ and
+  circumcentre $O$, and let $XYZT$ be a (nondegenerate) parallelogram inside it such that
+  $\angle AXB=\angle AZC$, $\angle AZB=\angle AXC$, $\angle AYB=\angle ATC$ and $\angle ATB=\angle AYC$. Prove
+  that $XZ$ and $YT$ meet on circle $BOC$. (Assume $\angle BAC\neq90^\circ$, so that this circle exists.)
+\end{problem}
+\begin{problem}\label{p:2:usamo06}
+  \tier{Olympiad} \textsf{\small(\src{S2}, Problem 12: USAMO 2006/6.)} $E,F$ lie on segments $AD,BC$ of
+  quadrilateral $ABCD$ with $AE/ED=BF/FC$. Ray $FE$ meets rays $BA$ and $CD$ at $S$ and $T$. Prove that the
+  circumcircles of $SAE$, $SBF$, $TCF$, $TDE$ pass through a common point.
+\end{problem}
+\begin{problem}\label{p:2:bicentric}
+  \tier{Olympiad} \textsf{\small(\src{S6}, Problem 23: Mock Geo USAMO 2.)} A convex $n$-gon has a circumcircle
+  with centre $O$ and an incircle with centre $I$. Points $P,Q$ inside it satisfy $PQ\perp OI$. Prove that the sum
+  of the distances to the $n$ side lines is the same for $P$ and for $Q$.
+\end{problem}
+\begin{problem}\label{p:2:wop}
+  \tier{Hard Bash} \textsf{\small(\src{S2}, Problem 9: WOP 2004, with the misprint corrected.)} $ABCD$ is convex
+  and cyclic, $M,N$ are the midpoints of $AC,BD$, lines $AB,CD$ meet at $E$, and lines $AD,BC$ meet at $F$. Prove
+  \[ \frac{2MN}{EF}=\left\lvert\frac{AC}{BD}-\frac{BD}{AC}\right\rvert. \]
+\end{problem}
+
+\subsection*{The stuff to remember}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Task} & \textbf{Tool}\\
+\midrule
+collinear, parallel, perpendicular, angles & quotient of differences is real or imaginary\\
+concyclic or collinear & real cross-ratio\\
+intersection of general lines & \Cref{lem:intersect}\\
+similar triangles & \Cref{lem:similar}\\
+centre of a spiral similarity & \Cref{lem:spiral-centre}\\
+area; circumcentre through the origin & \Cref{lem:area}; \Cref{lem:circum0}\\
+ratios along cevians & barycentric bridge, \Cref{lem:bary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What's next?}
+These work for any points, but the conjugates get heavy. Next comes the trick that deletes them.
+
+%% ===== ch03 =====
+\section{The unit circle is overpowered}
+\label{ch:unit}
+The criteria from \Cref{ch:setup} work for any points, but they drag conjugates along with them, and conjugates are annoying.
+
+So here is the move that basically defines complex bashing: if the points that matter lie on one circle, call it the unit circle. Then $\ol a=1/a$. The conjugates simply disappear, and everything below is a rational expression in free variables. Learn these formulas properly. You will use them forever.
+
+\subsection{Chords and tangents}
+Usually a line needs a point and a direction. A chord of the unit circle only needs its two ends, and the two symmetric things $a+b$ and $ab$ tell you everything about it.
+
+\textbf{Standing hypothesis.} In this section $a,b,c,d,e$ have modulus $1$.
+
+\begin{lemma}[Chord and tangent]\label{lem:chord}
+  For $a\ne b$, the point $Z$ lies on line $AB$ if and only if $z+ab\,\ol z=a+b$. It lies on the tangent at $A$
+  if and only if $z+a^2\ol z=2a$ (the same equation with $b=a$).
+\end{lemma}
+\begin{proof}
+  $Z$ lies on $AB$ exactly when $(z-a)/(b-a)$ is real. Since $\ol b-\ol a=(a-b)/(ab)$, this reads
+  \[ \frac{z-a}{b-a}=\frac{(\ol z-1/a)\,ab}{a-b}, \]
+  that is $z-a=-ab\,\ol z+b$. For the tangent, $z-a$ must be perpendicular to the radius $a$, so
+  $(z-a)/a$ is purely imaginary: $(z-a)/a+(\ol z-\ol a)a=0$. Multiply by $a$.
+\end{proof}
+\begin{corollary}[Directions of chords]\label{cor:slopes}
+  $\dfrac{a-b}{\ol a-\ol b}=-ab$. Hence chords $AB$, $CD$ are parallel if and only if $ab=cd$, and perpendicular
+  if and only if $ab+cd=0$.
+\end{corollary}
+\begin{proof}
+  The identity is the computation above. For $u,v\ne0$ we have $u\parallel v$ if and only if
+  $u/\ol u=v/\ol v$, and $u\perp v$ if and only if $u/\ol u=-v/\ol v$.
+\end{proof}
+\begin{lemma}[Intersection of chords]\label{lem:chordint}
+  If $ab\ne cd$, lines $AB$ and $CD$ meet at
+  \[ p=\frac{ab(c+d)-cd(a+b)}{ab-cd}, \qquad \ol p=\frac{a+b-c-d}{ab-cd}. \]
+  The formula remains valid with $a=b$ or $c=d$, the corresponding line being a tangent.
+\end{lemma}
+\begin{proof}
+  Solve $p+ab\,\ol p=a+b$ and $p+cd\,\ol p=c+d$: subtracting gives $\ol p$, and then $p=a+b-ab\,\ol p$.
+\end{proof}
+\begin{lemma}[Two tangents]\label{lem:tangent}
+  If $a+b\ne0$, the tangents at $A$ and $B$ ($a\neq b$) meet at
+  \[ p=\frac{2ab}{a+b}, \qquad \ol p=\frac{2}{a+b}. \]
+\end{lemma}
+\begin{proof}
+  Apply \Cref{lem:chordint} to the two doubled chords $AA$ and $BB$:
+  $p=\dfrac{2a^2b-2ab^2}{a^2-b^2}=\dfrac{2ab}{a+b}$.
+\end{proof}
+\begin{lemma}[Second intersection]\label{lem:second}
+  Let $|a|=1$, $p\ne a$, and suppose line $AP$ is not tangent at $A$. It meets the unit circle again at
+  \[ b=\frac{a-p}{a\,\ol p-1}. \]
+\end{lemma}
+\begin{proof}
+  Read $p+ab\,\ol p=a+b$ as a linear equation for $b$: $b(a\ol p-1)=a-p$. The coefficient vanishes only when
+  $p+a^2\ol p=2a$, the tangent case.
+\end{proof}
+
+\begin{example}[\src{S4.E4.1}: Canada 1991/3]\label{ex:3:canada}
+  $P$ lies inside a circle $\Gamma$. The midpoints of all chords of $\Gamma$ through $P$ lie on one circle.
+\end{example}
+\begin{intuition}
+If you solve for $b$ in terms of $a$, you break the symmetry of the chord. The midpoint is $\half(a+b)$ and the chord condition involves $a+b$ and $ab$, so eliminate $a+b$.
+\end{intuition}
+\begin{proof}
+  Take $\Gamma$ as the unit circle. A chord $AB$ through $P$ satisfies $p+ab\,\ol p=a+b$. Its midpoint $m$
+  therefore obeys $m-\half p=\half ab\,\ol p$, so $\abs{m-\half p}=\half\abs p$. All midpoints lie on the circle
+  with diameter $OP$. (If $P=O$ that circle is the single point $O$.)
+\end{proof}
+The only trace of the chord that survives is the product $ab$, which has modulus $1$. Watch for this shape: (constant) $+$ (unimodular)$\times$(constant) is a circle.
+
+
+\begin{example}[\src{S1.E2.3} $=$ \src{S1.P8} $=$ \src{S6.E2.1}: JMO 2011/5]\label{ex:3:jmo}
+  $A,B,C,D,E$ lie on a circle $\Gamma$ and $P$ is outside it. Lines $PB$, $PD$ are tangent to $\Gamma$, the points
+  $P,A,C$ are collinear, and $DE\parallel AC$. Prove that $BE$ bisects $AC$.
+\end{example}
+\begin{intuition}
+There are three degrees of freedom. Take $b,d,e$ free. Then $p=2bd/(b+d)$ is rational, and $DE\parallel AC$ gives the product $ac=de$. We never need $a$ and $c$ separately.
+\end{intuition}
+\begin{proof}
+  On the unit circle, \Cref{cor:slopes} gives $ac=de$, and \Cref{lem:tangent} gives $p=\dfrac{2bd}{b+d}$. As $P$
+  lies on $AC$, \Cref{lem:chord} gives
+  \[ a+c=p+ac\,\ol p=\frac{2bd+2de}{b+d}. \]
+  So the midpoint of $AC$ is $m=\dfrac{d(b+e)}{b+d}$. Conjugating,
+  $\ol m=\dfrac{b+e}{e(b+d)}$. Hence
+  \[ m+be\,\ol m=\frac{d(b+e)+b(b+e)}{b+d}=b+e, \]
+  and $m$ lies on line $BE$.
+\end{proof}
+If you start with free $a,c$, you have to solve a quadratic for $b,d$ (the tangents from $P$). Choose variables so that you never have to solve anything. (The synthetic way uses the harmonic quadrilateral $ABCD$, see \Cref{ch:mobius}.)
+
+
+\begin{example}[\src{S1.E2.1} $=$ \src{S3.P3}: Newton]\label{ex:3:newton}
+  $ABCD$ is circumscribed about a circle $\gamma$ with centre $O$. The midpoints of $AC$ and $BD$ are collinear
+  with $O$.
+\end{example}
+\begin{intuition}
+For a polygon drawn around a circle, make the \emph{touch points} the free variables. Every vertex is then an intersection of two tangents.
+\end{intuition}
+\begin{proof}
+  Let $\gamma$ be the unit circle, touching $AB,BC,CD,DA$ at $W,X,Y,Z$. By \Cref{lem:tangent},
+  $\ol a=\frac{2}{z+w}$, $\ol b=\frac2{w+x}$, $\ol c=\frac{2}{x+y}$, $\ol d=\frac2{y+z}$. With $S=w+x+y+z$, the
+  conjugates of the midpoints $m$ of $AC$ and $n$ of $BD$ are
+  \[ \ol m=\frac{S}{(z+w)(x+y)}, \qquad \ol n=\frac{S}{(w+x)(y+z)}. \]
+  If $S=0$ then $m=n=0$ and there is nothing to prove. Otherwise
+  \[ t=\frac{\ol m}{\ol n}=\frac{(w+x)(y+z)}{(z+w)(x+y)}. \]
+  Replacing each variable by its reciprocal multiplies numerator and denominator by the same factor
+  $1/(wxyz)$, so $\ol t=t$. Hence $m/n$ is real, and $O,M,N$ are collinear.
+\end{proof}
+Keeping everything factored made the last step free. Expanding would have hidden it completely.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:par}
+  On the unit circle, where does the line through $A$ parallel to chord $BC$ meet the circle again?
+\end{exercise}
+\begin{exercise}\label{cp:3:tan}
+  Where does the tangent at $A$ meet line $BC$?
+\end{exercise}
+
+\subsection{Feet, reflections, and Simson}
+Perpendiculars are where Cartesian work explodes. On a chord of the unit circle, though, the foot and the reflection are linear in $z$ and $\ol z$ with no denominators at all. Honestly unfair.
+
+\begin{lemma}[Foot]\label{lem:foot}
+  For $|a|=|b|=1$ and any $z$, the foot of the perpendicular from $Z$ to line $AB$ (the tangent at $A$, if $a=b$)
+  is
+  \[ f=\half\left( a+b+z-ab\,\ol z \right). \]
+\end{lemma}
+\begin{proof}
+  First, $ab\,\ol f=\half(b+a+ab\,\ol z-z)$, so $f+ab\,\ol f=a+b$: $f$ is on the line. Second,
+  $u=z-f=\half(z-a-b+ab\,\ol z)$ satisfies $ab\,\ol u=u$. So $u/\ol u=ab$, the negative of the chord's $-ab$,
+  whence $u\perp AB$ (or $u=0$).
+\end{proof}
+\begin{lemma}[Reflection]\label{lem:refl}
+  The reflection of $Z$ in chord $AB$ is $a+b-ab\,\ol z$.
+\end{lemma}
+\begin{proof}
+  It is $2f-z$.
+\end{proof}
+A foot from $P$ \emph{on} the circle is $\half(a+b+p-ab/p)$.
+
+\begin{lemma}[Simson line]\label{lem:simson}
+  Let $ABC$ be inscribed in the unit circle and $|p|=1$. The feet from $P$ to the three sides lie on one line.
+  That line passes through the midpoint of $PH$, where $h=a+b+c$.
+\end{lemma}
+\begin{proof}[Proof \textnormal{(\src{S1.E2.2} $=$ \src{S3.P4})}]
+  Put $m=\half(a+b+c+p)$, the midpoint of $PH$. The foot $f_a$ on $BC$ satisfies
+  \[ f_a-m=-\frac{ap+bc}{2p}, \qquad \ol{f_a-m}=-\frac{(1/(ap)+1/(bc))\,p}{2}=-\frac{ap+bc}{2abc}. \]
+  Hence $f_a-m=\dfrac{abc}{p}\,\ol{(f_a-m)}$. The coefficient is symmetric in $a,b,c$, so all three feet satisfy
+  \[ z-m=\frac{abc}{p}\left( \ol z-\ol m \right), \]
+  the equation of one line through $m$. (A foot equal to $m$ satisfies it trivially.)
+\end{proof}
+You could test whether $(z-x)/(z-y)$ is real to get collinearity, but then you need a second computation for $PH$. Guessing that the line passes through $m$ and writing every foot relative to $m$ does both at once.
+
+
+%%FIG-SIMSON
+
+\begin{example}[\src{S1.P11} $=$ \src{S2.P15}: USA TST 2000]\label{ex:3:tst}
+  $ABCD$ is cyclic, $P=AC\cap BD$, and $E,F$ are the feet from $P$ to $AB$, $CD$. Prove that $EF$ is
+  perpendicular to the line joining the midpoints $M$ of $AD$ and $N$ of $BC$ (assume $M\ne N$).
+\end{example}
+\begin{intuition}
+Two free chords, two feet, so everything is rational in $a,b,c,d$. Expect $e-f$ to factor.
+\end{intuition}
+\begin{proof}
+  On the unit circle, \Cref{lem:chordint} gives $\ol p=\dfrac{a+c-b-d}{ac-bd}$. By \Cref{lem:foot},
+  \[ e-f=\half\left[ (a+b-c-d)-(ab-cd)\,\ol p \right]. \]
+  Over the denominator $ac-bd$ the numerator of the bracket is
+  \begin{align*}
+    &(a+b-c-d)(ac-bd)-(ab-cd)(a+c-b-d)\\
+    &\quad= a^2(c-b)-a(c^2-b^2)+d(c^2-b^2)-d^2(c-b)\\
+    &\quad= (c-b)(a-d)(a+d-b-c).
+  \end{align*}
+  Since $m-n=\half(a+d-b-c)\ne0$,
+  \[ t=\frac{e-f}{m-n}=\frac{(c-b)(a-d)}{ac-bd}. \]
+  Conjugating, numerator becomes $\dfrac{(b-c)(d-a)}{abcd}$ and denominator $\dfrac{bd-ac}{abcd}$, so
+  $\ol t=-t$. Thus $t$ is purely imaginary.
+\end{proof}
+The factors were predictable. Setting $a=d$ or $b=c$ kills the numerator, and the answer forces the factor $m-n$. Guess the factors first, then verify.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:foot}
+  Find the foot of the altitude from $A$ in a triangle on the unit circle, and the second point where that
+  altitude meets the circle.
+\end{exercise}
+
+\subsection{Triangle centres for free}
+If $(ABC)$ is the unit circle, the classical centres become the simplest symmetric expressions you could ask for.
+
+\begin{theorem}[Centres]\label{thm:centres}
+  Let $|a|=|b|=|c|=1$. The circumcentre, centroid, orthocentre and nine-point centre of $ABC$ are
+  \[ o=0, \quad g=\tfrac13(a+b+c), \quad h=a+b+c, \quad n_9=\half(a+b+c). \]
+  The nine-point circle, of radius $\half$, contains the midpoints of the sides, the feet of the altitudes and the
+  midpoints of $AH,BH,CH$.
+\end{theorem}
+\begin{proof}
+  $h-a=b+c$ and $(b+c)/\ol{(b+c)}=bc$, opposite to the value $-bc$ for chord $BC$. So the line from $A$ to $a+b+c$
+  is perpendicular to $BC$ (if $b=-c$ then $h=a$, the right angle). By symmetry of the expression this point lies
+  on all altitudes. For the circle, the three kinds of point minus $\half h$ are
+  \[ \frac{b+c}{2}-\frac h2=-\frac a2, \qquad \frac{h-bc/a}{2}-\frac h2=-\frac{bc}{2a}, \qquad
+     \frac{a+h}{2}-\frac h2=\frac a2, \]
+  all of modulus $\half$.
+\end{proof}
+So $O,G,N_9,H$ are collinear (the \vocab{Euler line}) with $OH=3\,OG$. Also the reflection of $H$ in $BC$ is, by
+\Cref{lem:refl}, $b+c-bc\,\ol h=-bc/a$, a point of the circumcircle, and the reflection of $H$ in the midpoint of
+$BC$ is $-a$, the antipode of $A$.
+
+\begin{example}[\src{S1.P7} $=$ \src{S2.P8} $=$ \src{S3.E13}: China TST 2006 $/$ MOP 2006]\label{ex:3:refl}
+  $D,E,F$ lie on the circumcircle of $ABC$ with $AD\parallel BE\parallel CF$, and $S,T,U$ are their reflections in
+  $BC,CA,AB$. Prove that $S,T,U,H$ are concyclic.
+\end{example}
+\begin{intuition}
+Parallel chords share a product: $ad=be=cf=k$. Then $d=k/a$ comes for free.
+\end{intuition}
+\begin{proof}
+  By \Cref{lem:refl}, $s=b+c-bc\,\ol d=b+c-\dfrac{abc}{k}$. Put $q=abc/k$, a number of modulus $1$. Then
+  $s=(h-q)-a$, and likewise $t=(h-q)-b$, $u=(h-q)-c$. So
+  \[ \abs{s-(h-q)}=\abs{t-(h-q)}=\abs{u-(h-q)}=\abs{h-(h-q)}=1. \]
+  All four points lie on the circle of radius $1$ centred at $h-q$.
+\end{proof}
+\src{S3} finishes this with a cross-ratio. But once you spot that $STU$ is a point reflection of $ABC$, you get the centre and radius and there is no degenerate case left. So, before testing concyclicity, look for a centre.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:h}
+  In $\triangle HBC$, which point is the orthocentre? Check it against $h=a+b+c$ after choosing the right centre.
+\end{exercise}
+
+\subsection{The incentre, without crying}
+Angle bisectors bring square roots. Fine. Put the square roots into the variables from the very start, and fix a sign convention once so you never think about it again.
+
+\begin{theorem}[Arc midpoints]\label{thm:arcs}
+  For a triangle inscribed in the unit circle one can choose $x,y,z$ with $a=x^2$, $b=y^2$, $c=z^2$ such that
+  the midpoints of arcs $BC$, $CA$, $AB$ not containing the third vertex are $-yz$, $-zx$, $-xy$. The incentre is
+  \[ j=-(xy+yz+zx). \]
+  The midpoint of arc $BC$ \emph{containing} $A$ is $+yz$, and the $A$-excentre is $xy+xz-yz$.
+\end{theorem}
+\begin{proof}
+  The statement is unchanged by swapping $(B,y)$ with $(C,z)$, so let $ABC$ be anticlockwise:
+  $a=e^{i\alpha}$, $b=e^{i\beta}$, $c=e^{i\gamma}$ with $\alpha<\beta<\gamma<\alpha+2\pi$. Take
+  $x=e^{i\alpha/2}$, $y=-e^{i\beta/2}$, $z=e^{i\gamma/2}$. Then $-xy=e^{i(\alpha+\beta)/2}$ and
+  $-yz=e^{i(\beta+\gamma)/2}$ are the required midpoints, and the midpoint of arc $CA$ is
+  $e^{i(\gamma+\alpha+2\pi)/2}=-zx$.
+
+  Let $d,e,f$ be these three midpoints. Line $AD$ bisects angle $A$. By \Cref{cor:slopes}, $AD\perp EF$, because
+  $ad+ef=-x^2yz+x^2yz=0$. So the bisectors of $ABC$ are the altitudes of $DEF$, and $I$ is the orthocentre
+  $d+e+f$ of $DEF$. Next, $\abs{d-b}=\abs{y+z}$ and $\abs{d-j}=\abs{xy+xz}=\abs{y+z}$, so $DI=DB$. As the internal
+  and external bisectors at $B$ are perpendicular and the external one passes through the excentre $I_A$ on line
+  $AD$, the triangle $IBI_A$ is right angled at $B$, and $D$ on its hypotenuse with $DI=DB$ is the midpoint. So
+  $i_A=2d-j=xy+xz-yz$.
+\end{proof}
+\begin{lemma}[Four points; \src{S4}]\label{lem:quadarcs}
+  For a convex quadrilateral $ABCD$ in the unit circle one can write $a=p^2$, $b=q^2$, $c=r^2$, $d=s^2$ so that
+  the midpoints of the arcs $AB,BC,CD,DA$ (free of other vertices) are $-pq,-qr,-rs,+sp$, and the midpoints of
+  arcs $ABC$, $BCD$ are $+pr$, $+qs$.
+\end{lemma}
+\begin{proof}
+  Let the arguments be $\alpha<\beta<\gamma<\delta<\alpha+2\pi$ (reverse all arcs if clockwise) and take
+  $p=e^{i\alpha/2}$, $q=-e^{i\beta/2}$, $r=e^{i\gamma/2}$, $s=-e^{i\delta/2}$. Each claim is a half-sum of
+  arguments, with $2\pi$ added to $\alpha$ for arc $DA$; for instance that midpoint is
+  $-e^{i(\alpha+\delta)/2}=sp$.
+\end{proof}
+
+\begin{example}[\src{S6.P3}: the mixtilinear touch point]\label{ex:3:mix}
+  The $A$-mixtilinear incircle touches $AB$, $AC$ and, internally, the circumcircle at $T$. Compute $t$.
+\end{example}
+%%FIG-MIX
+\begin{intuition}
+There is a classical fact that $TI$ passes through $+yz$, which suggests the answer through \Cref{lem:second}. Rather than quoting it, we compute that candidate and then \emph{check} the tangencies.
+\end{intuition}
+\begin{proof}[Solution]
+  The line through $u=yz$ and $j$ meets the circle again at $(u-j)/(u\,\ol j-1)$, where
+  $\ol j=-(x+y+z)/(xyz)$. This gives
+  \[ t=-\frac{x\,N}{D}, \qquad N=xy+xz+2yz, \quad D=2x+y+z. \]
+  Here $D\ne0$, and $\ol t=-D/(xN)$. We show that a circle tangent to $\Gamma$ at $t$ is tangent to $AB$, $AC$.
+  Its centre is $k=\lambda t$ with $\lambda$ real and its radius $1-\lambda$. Put $k$ on the bisector $AD$, whose
+  equation is $k-x^2yz\,\ol k=x^2-yz$. The identity $N^2-yz D^2=(y-z)^2(x^2-yz)$ gives
+  $t-x^2yz\,\ol t=-x(y-z)^2(x^2-yz)/(ND)$. Hence
+  \[ \lambda=-\frac{ND}{x(y-z)^2} \quad(\text{taking this value also if }x^2=yz), \qquad
+     1-\lambda=\frac{2(x+y)(y+z)(z+x)}{x(y-z)^2}. \]
+  With this $\lambda$ the bisector equation holds in all cases, so $\lambda$ is real. By \Cref{lem:foot}, the
+  distance from $k$ to $AB$ is $\half\abs{\lambda(t+x^2y^2\ol t)-x^2-y^2}$, and
+  \[ \lambda(t+x^2y^2\ol t)-x^2-y^2=\frac{N^2+y^2D^2-(x^2+y^2)(y-z)^2}{(y-z)^2}
+     =\frac{4y(x+y)(y+z)(z+x)}{(y-z)^2}. \]
+  So the distance equals $\abs{1-\lambda}$: tangency to $AB$, and to $AC$ by the symmetry $y\leftrightarrow z$.
+
+  Finally the sign. One checks $\abs j^2-1=(x+y)(y+z)(z+x)/(xyz)$ and $(y-z)^2/(yz)=-\abs{y-z}^2$. Hence
+  $1-\lambda=2(1-\abs j^2)/\abs{y-z}^2>0$. In terms of the inradius $r_0=\half(1-\abs j^2)$
+  (\Cref{p:3:euler}) and $\abs{y-z}=2\cos\frac A2$, this is
+  $r_0/\cos^2\frac A2$. Using $r_0=4\sin\frac A2\sin\frac B2\sin\frac C2$ and
+  $\sin\frac B2\sin\frac C2\le\half(1-\sin\frac A2)$, we get $1-\lambda\le 2\sigma/(1+\sigma)<1$ with
+  $\sigma=\sin\frac A2$. So $0<\lambda<1$: the circle lies inside $\Gamma$ and is the mixtilinear incircle. Thus
+  \[ \boxed{\,t=-\frac{x(xy+xz+2yz)}{2x+y+z}\,}. \]
+\end{proof}
+Guess by synthesis, prove by computation. Solving the tangency conditions for $k$ from scratch would have meant a quadratic, and nobody wants that.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:ex}
+  Show that the midpoint of the segment joining the $B$- and $C$-excentres is the midpoint of arc $BAC$.
+\end{exercise}
+
+\subsection{Or just use the incircle}
+If the problem is about the incircle and its touch points, make \emph{that} the unit circle. No square roots appear. The price is that the circumcentre becomes a bit unpleasant.
+
+\begin{lemma}[Incircle setup]\label{lem:incircle}
+  Let the incircle of $ABC$ be the unit circle, touching $BC,CA,AB$ at $D,E,F$. Then $j=0$,
+  \[ a=\frac{2ef}{e+f}, \quad b=\frac{2fd}{f+d}, \quad c=\frac{2de}{d+e}, \]
+  and the circumcircle of $ABC$ has centre and radius
+  \[ o=\frac{2def\,(d+e+f)}{(d+e)(e+f)(f+d)}, \qquad R=\frac{2}{\abs{(d+e)(e+f)(f+d)}}. \]
+\end{lemma}
+\begin{proof}
+  The vertex formulas are \Cref{lem:tangent}. The inversion $z\mapsto 1/\ol z$ sends $A$ to $\half(e+f)$, so it
+  sends the circle $ABC$ to the circle through the side midpoints of $DEF$, which by \Cref{thm:centres} has centre
+  $m=\half(d+e+f)$ and radius $\half$. Substituting $w=1/\ol z$ in $(w-m)(\ol w-\ol m)=\frac14$ gives
+  \[ \left( \abs m^2-\tfrac14 \right)z\ol z-\ol m z-m\ol z+1=0, \]
+  a circle of centre $m/(\abs m^2-\frac14)$ and radius $\half/\abs{\abs m^2-\frac14}$. With $s=d+e+f$,
+  \[ \abs s^2-1=\frac{s(de+ef+fd)-def}{def}=\frac{(d+e)(e+f)(f+d)}{def}. \]
+  Insert $\abs m^2-\frac14=\frac14(\abs s^2-1)$.
+\end{proof}
+For an actual triangle the contacts lie on no common semicircle. The circle through the midpoints of $DEF$ then
+does not enclose the origin, so $\abs s<1$.
+
+\begin{example}[\src{S4.E4.2}: EMC 2024 J3]\label{ex:3:emc}
+  $ABC$ has incircle $\gamma$ with centre $I$. The tangent to $\gamma$ parallel to $BC$ (other than $BC$) meets
+  $AC$ at $D$, and $M$ is the midpoint of $ID$. Prove $\angle AMD=\angle DBC$.
+\end{example}
+\begin{intuition}
+Let $\gamma$ be the unit circle with touch points $x,y,z$ on $BC,CA,AB$. The parallel tangent touches at $-x$, so $D$ is again just an intersection of tangents.
+\end{intuition}
+\begin{proof}
+  \Cref{lem:tangent} gives $a=\dfrac{2yz}{y+z}$, $b=\dfrac{2zx}{z+x}$, $c=\dfrac{2xy}{x+y}$,
+  $d=\dfrac{2xy}{x-y}$, and $m=\half d=\dfrac{xy}{x-y}$. Then
+  \[ \frac{a-m}{d-m}=\frac{xz-2yz-xy}{x(y+z)}, \qquad
+     \frac{d-b}{c-b}=\frac{(xy+2yz-xz)(x+y)}{x(x-y)(y-z)}. \]
+  Their quotient is
+  \[ Q=-\frac{x-y}{x+y}\cdot\frac{y-z}{y+z}. \]
+  For unimodular $u,v$ one has $\dfrac{u-v}{u+v}=i\tan\dfrac{\arg u-\arg v}{2}$. Take $ABC$ anticlockwise;
+  the contacts occur anticlockwise as $z,x,y$, with central angles $\pi-B$ from $z$ to $x$ and $\pi-C$ from $x$ to
+  $y$. So
+  \[ Q=\tan\left( -\frac{\pi-C}{2} \right)\tan\left( \pi-\frac{B+C}{2} \right)
+     =\tan\frac{\pi-C}{2}\,\tan\frac{B+C}{2}>0. \]
+  A positive quotient means that the rotation from $MD$ to $MA$ equals the rotation from $BC$ to $BD$. Hence
+  $\angle AMD=\angle DBC$.
+\end{proof}
+A real quotient only gives you the angles modulo $\pi$. The sign check is what upgrades it to equality of actual angles. Don't skip it.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:inc}
+  In the incircle setup, what is the orthocentre of the contact triangle $DEF$?
+\end{exercise}
+
+\subsection{Power of a point and radical axes}
+The concyclicity test gets miserable when many circles show up. Power of a point turns ``two circles'' into one linear equation.
+
+\begin{definition}
+  The \vocab{power} of $P$ with respect to the circle with centre $m$ and radius $r$ is $\abs{p-m}^2-r^2$. For the
+  unit circle it is $p\,\ol p-1$.
+\end{definition}
+\begin{lemma}[Radical axis]\label{lem:radical}
+  For circles with distinct centres $m_1,m_2$ and radii $r_1,r_2$, the points of equal power form the line
+  \[ (\ol{m_2}-\ol{m_1})z+(m_2-m_1)\ol z=\abs{m_2}^2-\abs{m_1}^2+r_1^2-r_2^2, \]
+  perpendicular to $m_1m_2$. It contains every common point. For the circle with diameter $UV$, the power of $P$
+  is $\RE\left[ (p-u)(\ol p-\ol v) \right]$.
+\end{lemma}
+\begin{proof}
+  Expanding $\abs{z-m_1}^2-r_1^2=\abs{z-m_2}^2-r_2^2$ cancels $z\ol z$ and leaves the equation, whose normal
+  direction is $m_2-m_1$. Common points have power $0$ on both. For the last claim put $k=\half(u+v)$,
+  $w=\half(u-v)$: then $(p-u)(\ol p-\ol v)=(p-k-w)(\ol p-\ol k+\ol w)$ has real part
+  $\abs{p-k}^2-\abs w^2$.
+\end{proof}
+For three circles with non-collinear centres the three axes concur, at the \vocab{radical centre}: equality of
+powers is transitive.
+
+\begin{example}\label{ex:3:cev}
+  $D,E,F$ are arbitrary points on lines $BC,CA,AB$. Prove that $H$ has the same power with respect to the circles
+  with diameters $AD$, $BE$, $CF$.
+\end{example}
+\begin{intuition}
+$D$ is a free parameter, so it has to drop out somehow. The reason: the foot $A'$ of the altitude lies on the circle with diameter $AD$.
+\end{intuition}
+\begin{proof}
+  Write $p=h$, $u=a$, $v=d$ in \Cref{lem:radical}. Since $h-a$ is perpendicular to $BC$ and $a'-d$ is along $BC$,
+  \[ \RE\left[ (h-a)\ol{(h-d)} \right]=\RE\left[ (h-a)\ol{(h-a')} \right]. \]
+  On the unit circle $h-a=b+c$ and $h-a'=\half\left( a+b+c+bc/a \right)=\dfrac{(a+b)(a+c)}{2a}$. So the power is
+  the real part of
+  \[ (b+c)\cdot\frac{(a+b)(a+c)}{2\,abc}=\frac{(a+b)(b+c)(c+a)}{2abc}. \]
+  This number is real (check by conjugating) and symmetric, so the three powers are equal.
+\end{proof}
+We never wrote down a single circle. Whenever a locus must be a line that does not care about the parameters, compute the power of one point.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:3:pow}
+  Find the radical axis of the unit circle and the circle $z\ol z-\ol m z-m\ol z+k=0$.
+\end{exercise}
+
+\subsection{Problems for you}
+All together now, roughly from gentle to nasty. Don't rush these.
+\begin{problem}\label{p:3:ohdef}
+  \tier{Easy} \ Prove that the orthocentre of the contact triangle, the incentre and the circumcentre of
+  $ABC$ are collinear.
+\end{problem}
+\begin{problem}\label{p:3:tot}
+  \tier{Medium} \textsf{\small(\src{S4.W3.2}: ToT Spring 2018 J-A4.)} $O$ is the circumcentre of $ABC$, $H$ the
+  foot of the $A$-altitude, and $P$ the foot of the perpendicular from $A$ to line $CO$, with $P\ne H$. Prove that
+  line $HP$ bisects $AB$.
+\end{problem}
+\begin{problem}\label{p:3:tst14}
+  \tier{Medium} \textsf{\small(\src{S1.P3} $=$ \src{S3.P7}: USA TST 2014/5.)} $ABCD$ is cyclic and $E,F,G,H$
+  are the midpoints of $AB,BC,CD,DA$. Let $W,X,Y,Z$ be the orthocentres of $AHE,BEF,CFG,DGH$. Prove that $ABCD$
+  and $WXYZ$ have equal area.
+\end{problem}
+\begin{problem}\label{p:3:euler}
+  \tier{Medium} \ Prove Euler's formula $OI^2=R^2-2Rr_0$, where $r_0$ is the inradius.
+\end{problem}
+\begin{problem}\label{p:3:china96}
+  \tier{Olympiad} \textsf{\small(\src{S1.P12} $=$ \src{S2.P13} $=$ \src{S4.W3.5}: China 1996.)} $H$ is the
+  orthocentre of $ABC$. The tangents from $A$ to the circle with diameter $BC$ touch it at $P$ and $Q$. Prove that
+  $H,P,Q$ are collinear.
+\end{problem}
+\begin{problem}\label{p:3:china11}
+  \tier{Olympiad} \textsf{\small(\src{S1.P6} $=$ \src{S3.P2}: China TST 2011.)} $AA'$, $BB'$, $CC'$ are
+  diameters of the circumcircle of $ABC$, and $P\ne O$ is a point inside $ABC$ with feet $D,E,F$ on
+  $BC,CA,AB$. Let $X$ be the reflection of $A'$ in $D$, and define $Y,Z$ likewise. Prove
+  $\triangle XYZ\sim\triangle ABC$.
+\end{problem}
+\begin{problem}\label{p:3:mop18}
+  \tier{Olympiad} \textsf{\small(\src{S2.P18}: MOP 2006.)} $P$ is inside triangle $ABC$ with circumcircle
+  $\Gamma$, $P\ne O$. Rays $AP,BP,CP$ meet $\Gamma$ again at $A_1,B_1,C_1$, and $A_2,B_2,C_2$ are the reflections
+  of $A_1,B_1,C_1$ in the midpoints of $BC,CA,AB$. Prove that the circle $A_2B_2C_2$ passes through $H$.
+\end{problem}
+\begin{problem}\label{p:3:japan}
+  \tier{Olympiad} \ $ABCD$ is a convex cyclic quadrilateral. Prove that the incentres of
+  $ABC,BCD,CDA,DAB$ are the vertices of a rectangle.
+\end{problem}
+\begin{problem}\label{p:3:djgo}
+  \tier{Olympiad} \textsf{\small(\src{S6.P24}: DJGO 2023.)} $ABC$ is acute with circumcentre $O$. Points $P,Q$
+  on lines $OB,OC$ are such that $A,P,O,Q$ are concyclic, and $M,N$ are the midpoints of $AB,AC$. The circles
+  $POM$ and $QON$ meet again at $Z\ne O$. Prove $OZ\parallel BC$.
+\end{problem}
+\begin{problem}\label{p:3:simson}
+  \tier{Hard Bash} \ Let $P,Q$ be points of the circumcircle of $ABC$. Show that the Simson lines of
+  $P$ and $Q$ are perpendicular if and only if $P$ and $Q$ are diametrically opposite, and that in this case they
+  meet on the nine-point circle.
+\end{problem}
+\begin{problem}\label{p:3:g4}
+  \tier{Hard Bash} \textsf{\small(\src{S6.P4}: Shortlist 2016 G4.)} $ABC$ has $AB=AC\ne BC$ and incentre $I$.
+  Line $BI$ meets $AC$ at $D$, and the perpendicular to $AC$ at $D$ meets $AI$ at $E$. Prove that the reflection of
+  $I$ in $AC$ lies on the circle $BDE$.
+\end{problem}
+
+\subsection*{The stuff to remember}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Object} (unit circle) & \textbf{Formula}\\
+\midrule
+line $AB$; tangent at $A$ & $z+ab\ol z=a+b$; $z+a^2\ol z=2a$\\
+$AB\cap CD$; tangents at $A,B$ & $\frac{ab(c+d)-cd(a+b)}{ab-cd}$; $\frac{2ab}{a+b}$\\
+foot; reflection of $Z$ in $AB$ & $\half(a+b+z-ab\ol z)$; $a+b-ab\ol z$\\
+second point of line $AP$ & $(a-p)/(a\ol p-1)$\\
+$G$, $H$, $N_9$ & $\frac{a+b+c}{3}$, $a+b+c$, $\frac{a+b+c}{2}$\\
+incentre, arc midpoint, excentre & $-(xy+yz+zx)$, $-yz$, $xy+xz-yz$\\
+mixtilinear touch point & $-x(xy+xz+2yz)/(2x+y+z)$\\
+incircle setup: vertex; circumcentre & $\frac{2ef}{e+f}$; $\frac{2def(d+e+f)}{(d+e)(e+f)(f+d)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What's next?}
+You now have the real weapon. The danger is that it happily produces two pages of algebra, so next we learn to keep it small.
+
+%% ===== ch04 =====
+\section{Keeping the algebra small}
+\label{ch:compress}
+\Cref{ch:setup} and \Cref{ch:unit} turn geometry into algebra. Great. Now you have algebra, and it can get big. Very big.
+
+This section is about keeping it small. This is, in my opinion, what separates someone who \emph{knows} complex bashing from someone who can actually finish a bash in a contest.
+
+\subsection{Your setup decides your suffering}
+The same problem can cost three lines or eight pages. So before you compute, fix three things: which circle (if any) is the unit circle, which variables are free, and how you get every other point.
+
+A \vocab{free variable} on the unit circle carries one degree of freedom, a free complex point carries two. A good
+setup has as many degrees of freedom as the figure; extra variables force side relations. Rules that pay off:
+\begin{enumerate}
+  \item Make tangency points, not vertices, the variables of a circumscribed figure.
+  \item Define points by the cheapest construction (a second intersection is linear; a general intersection is not).
+  \item If a condition is symmetric in two points, work with their sum and product.
+  \item Never solve a quadratic whose two roots play equal roles.
+\end{enumerate}
+
+\begin{lemma}[Calculus of the quotient $z/\ol z$]\label{lem:quot}
+  For $z\neq0$ put $\tau(z)=z/\ol z$. Then $\tau(zw)=\tau(z)\tau(w)$, and $z$ is real exactly when $\tau(z)=1$,
+  imaginary exactly when $\tau(z)=-1$. For $\abs a=\abs b=1$, $a\ne\pm b$: $\tau(a)=a^2$, $\tau(a+b)=ab$,
+  $\tau(a-b)=-ab$.
+\end{lemma}
+\begin{proof}
+  Multiplicativity is clear. Also $\ol{a\pm b}=1/a\pm1/b=\pm(a\pm b)/(ab)$, the signs matching for $+$ and
+  giving $-(a-b)/(ab)$ for $-$.
+\end{proof}
+So a product of factors of the shapes $a$, $a\pm b$ is tested for reality by reading off signs and letters. This
+is why one keeps expressions factored.
+
+\begin{lemma}[Homogeneity]\label{lem:homog}
+  Suppose a figure is built from points $a,b,c,\dots$ of the unit circle by constructions that commute with
+  rotation about $0$. Then each constructed point $p(a,b,\dots)$ satisfies $p(ta,tb,\dots)=t\,p(a,b,\dots)$ for
+  $\abs t=1$. A rational $p$ with this property has numerator degree exactly one more than denominator degree
+  when both are homogeneous.
+\end{lemma}
+\begin{proof}
+  Rotating all inputs by $t$ rotates the whole figure. If $p=N/D$ with $N,D$ homogeneous of degrees $m,n$, then
+  $p(ta,\dots)=t^{m-n}p(a,\dots)$; this equals $tp$ on the infinite set $\abs t=1$, so $m-n=1$.
+\end{proof}
+A line of algebra that adds $ab$ to $c$ is therefore wrong. Two further checks: substitute $a=b=c=1$ into
+consecutive lines, and test the symmetry the points should have.
+
+\subsection{Vieta without solving anything}
+The two ends of a chord through a fixed point, or the two intersections of a line and a circle, are usually ugly irrationals. Their sum and product are not. So never find them.
+
+\begin{lemma}[Chords through $K$]\label{lem:pq}
+  Let $p,q$ be on the unit circle. The line $PQ$ (tangent if $p=q$) passes through $K$ if and only if
+  $p+q=k+pq\,\ol k$.
+\end{lemma}
+\begin{proof}
+  This is \Cref{lem:chord} read as a relation between $p+q$ and $pq$.
+\end{proof}
+Hence a chord through $K$ is described by the single parameter $s=pq$, with $\abs s=1$; perpendicular chords have
+parameters $s$ and $-s$ (\Cref{cor:real} and the direction formula of Section~\ref{ch:unit}).
+
+\begin{lemma}[Equal values at two roots]\label{lem:resultant}
+  Let $h$ be a quadratic with distinct roots $r,s$, and $f,g$ polynomials with $g(r)g(s)\neq0$. Then
+  $f(r)/g(r)=f(s)/g(s)$ if and only if there are $\alpha,\beta$, not both $0$, with $h$ dividing
+  $\alpha f+\beta g$.
+\end{lemma}
+\begin{proof}
+  Equality of the two quotients says that the vectors $(f(r),g(r))$ and $(f(s),g(s))$ are parallel, that is, the
+  columns of the matrix with rows $(f(r),f(s))$ and $(g(r),g(s))$ are dependent. Then the rows are dependent too:
+  $\alpha(f(r),f(s))+\beta(g(r),g(s))=0$, which says that $\alpha f+\beta g$ vanishes at $r$ and $s$. The argument
+  reverses, since $g(r),g(s)\neq0$.
+\end{proof}
+So one reduces $f$ and $g$ modulo $h$ to linear polynomials and checks proportionality. No root is ever found.
+
+\begin{example}[\src{S4}, Example 4.4: HMMT Team 2026/6]\label{ex:4:hmmt}
+  $ABCD$ is cyclic with circumcentre $O$, $M$ is the midpoint of $AB$, $\angle CMD=90^\circ$ and $AD\perp BC$.
+  Prove that the reflection of $O$ over $AB$ lies on line $CD$.
+\end{example}
+\begin{intuition}
+Unit circle. The conditions only involve $x=a+b$ and $y=cd(\ol a+\ol b)$, once you make the perpendicularity $ad+bc=0$ symmetric.
+\end{intuition}
+\begin{proof}
+  $AD\perp BC$ gives $ad+bc=0$. The reflection of $0$ in $AB$ is $a+b$, and it lies on $CD$ iff
+  $x+cd\,\ol x=c+d$, that is $x+y=c+d$. Now $\angle CMD=90^\circ$ says $(c-x/2)/(d-x/2)$ is imaginary. Since
+  $\ol x=y/(cd)$, the conjugate of $2c-x$ is $(2d-y)/(cd)$ and that of $2d-x$ is $(2c-y)/(cd)$. So
+  \[ (2c-x)(2c-y)+(2d-x)(2d-y)=0, \quad\text{i.e.}\quad 2(c^2+d^2)-(x+y)(c+d)+xy=0. \tag{1}\]
+  Next, $xy=cd(a+b)(\ol a+\ol b)=cd(a+b)^2/(ab)$. From $a=-bc/d$ we get $a+b=b(d-c)/d$ and $ab=-b^2c/d$, so
+  $xy=-(c-d)^2$. Substituting in (1), $2c^2+2d^2-(c-d)^2=(c+d)^2=(x+y)(c+d)$. If $c+d\neq0$ then $x+y=c+d$.
+
+  Finally $c+d\neq0$: if $d=-c$, then $ad+bc=0$ gives $c(b-a)=0$, so $a=b$, which is impossible.
+\end{proof}
+Solving for $b$ from $ad+bc=0$ right at the start would break the symmetry between $a$ and $b$ that $x,y$ are using. And check the degenerate case $c+d=0$ before you cancel anything.
+
+
+\begin{example}[\src{S1}, Example 2.4 $=$ \src{S4}, Example 4.3: Romania 2003]\label{ex:4:rom}
+  The midpoints of the altitudes of a nondegenerate triangle are collinear if and only if it is right.
+\end{example}
+\begin{intuition}
+The answer must vanish when two vertices are antipodal ($a+b=0$) and when two coincide. Count degrees and only a constant is left.
+\end{intuition}
+\begin{proof}
+  On the unit circle the foot from $A$ is $\half(a+b+c-bc/a)$, so the midpoint $X$ of that altitude satisfies
+  $4x-(a+b+c)=2a-bc/a$. Collinearity is unchanged by $z\mapsto4z-(a+b+c)$, so we test
+  $x'=2a-bc/a=(2a^2-bc)/a$, with $\ol{x'}=(2bc-a^2)/(abc)$, and cyclically. By \Cref{lem:area} we need
+  \[ D=\det\begin{pmatrix}x'&\ol{x'}&1\\y'&\ol{y'}&1\\z'&\ol{z'}&1\end{pmatrix}=0. \]
+  Multiply the row of $A$ by $a$ (similarly for $B,C$) and the second column by $abc$. Then $(abc)^2D=\det M$,
+  where the row of $M$ belonging to $a$ is $(2a^2-bc,\;2abc-a^3,\;a)$.
+
+  Expand $\det M$ by the permutation formula. It is the alternating sum over all permutations of $(a,b,c)$ of
+  \[ (2a^2-bc)(2abc-b^3)\,c = 4a^3bc^2 - 2a^2b^3c - 2ab^2c^3 + b^4c^2 . \]
+  Write $\mathrm{Alt}$ for that alternating sum. Each of the first three monomials is $abc$ times a permutation of
+  $a^2b$, and all three permutations are odd relative to $a^3b^2c$. So their total is
+  $(-4+2+2)\,\mathrm{Alt}(a^3b^2c)=0$. The exponent vector $(0,4,2)$ of $b^4c^2$ is a cyclic, hence even,
+  rearrangement of $(4,2,0)$. Therefore
+  \[ \det M=\mathrm{Alt}(a^4b^2)=\det\begin{pmatrix}a^4&a^2&1\\b^4&b^2&1\\c^4&c^2&1\end{pmatrix}
+     =(a^2-b^2)(a^2-c^2)(b^2-c^2), \]
+  a Vandermonde determinant in $a^2,b^2,c^2$. Since the vertices are distinct, $D=0$ if and only if some two of
+  $a,b,c$ are negatives of each other, that is, the triangle is right.
+\end{proof}
+The cancellation in the alternating sum did all the work. Expanding $\det M$ into all its monomials would be six times longer. \Cref{ch:det} turns this into a method.
+
+
+\begin{example}[\src{S6}, Example 2.2: USAMO 2015]\label{ex:4:usamo15}
+  $APBQ$ is inscribed in $\Gamma$ with $\angle P=\angle Q=90^\circ$ and $AP=AQ<BP$. For $X$ on segment $PQ$, line
+  $AX$ meets $\Gamma$ again at $S$; $T$ on arc $AQB$ satisfies $XT\perp AX$; $M$ is the midpoint of $ST$. Show
+  that $M$ moves on a circle.
+\end{example}
+\begin{intuition}
+$AB$ is a diameter and $PQ\perp AB$, so take $a=-1$, $b=1$ and $\RE x=k$ constant. Choose $s,t$ as the variables and compute $x$, not the other way round. We are sacrificing homogeneity on purpose.
+\end{intuition}
+\begin{proof}
+  Since $XT\perp AS$, $X$ is the foot from $T$ to the chord $AS$, so by \Cref{lem:foot}
+  $x=\half(-1+s+t+s/t)$. Therefore
+  \[ 4k+2=4\RE x+2=2(x+\ol x)+2=s+t+\ol s+\ol t+s\ol t+\ol st . \]
+  But $\abs{s+t+1}^2=3+s+\ol s+t+\ol t+s\ol t+\ol st$. Hence $\abs{s+t+1}^2=4k+5$, that is,
+  \[ \abs{\frac{s+t}{2}+\frac12}=\frac{\sqrt{4k+5}}{2}. \]
+  So $M$ lies on the circle with that radius about $-\half$, the midpoint of $AO$.
+\end{proof}
+The fixed condition ($\RE x=k$) got written in terms of the free variables, instead of us solving for $T$ from $X$.
+
+
+\begin{example}[\src{S6}, Problem 2: ELMO 2017]\label{ex:4:elmo17}
+  $H$ is the orthocentre of $ABC$ and $M$ the midpoint of $BC$. Distinct points $P,Q\ne A$ on the circle with
+  diameter $AH$ are collinear with $M$. Prove that the orthocentre of $APQ$ lies on the circumcircle of $ABC$.
+\end{example}
+\begin{intuition}
+The circle carrying $A,P,Q$ is the one on diameter $AH$, not the circumcircle. So make \emph{that one} the unit circle, and the orthocentre of $APQ$ is free.
+\end{intuition}
+\begin{proof}
+  Take the circle on diameter $AH$ as unit circle, so $h=-a$. Let $o$ be the circumcentre of $ABC$. The standard
+  relation $\vec{AH}=2\vec{OM}$ reads $-2a=2(m-o)$, so $o=m+a$. The orthocentre of $APQ$ is $a+p+q$
+  (\Cref{thm:centres}), and by \Cref{lem:pq} $p+q=m+pq\,\ol m$. Hence
+  \[ \abs{(a+p+q)-o}=\abs{p+q-m}=\abs{pq\,\ol m}=\abs m=\abs{a-o}. \]
+\end{proof}
+Three lines. Three! With the circumcircle of $ABC$ as the unit circle, $P$ and $Q$ would be two awkward points on an off-centre circle.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:4:quot}
+  For unit $a,b,c$, is $\dfrac{(a-b)(a-c)(b+c)}{(a^2+bc)(b-c)}$ real, imaginary, or neither? (\src{S4}.)
+\end{exercise}
+\begin{exercise}\label{cp:4:pq}
+  Chords $PQ$ pass through $k=\half$ and have $pq=-1$. Find $p+q$.
+\end{exercise}
+
+\subsection{Work smarter: symmetry}
+The best part of a good bash is the half you don't compute. If a construction is cyclic in $A,B,C$, do it once.
+
+\begin{lemma}[Symmetric witness]\label{lem:witness}
+  Let lines $\ell_A$ be given by a formula, with $\ell_B$, $\ell_C$ obtained by permuting $a,b,c$. If a point whose
+  affix is symmetric in $a,b,c$ lies on $\ell_A$, then the three lines pass through it.
+\end{lemma}
+\begin{proof}
+  Permute the letters in the true identity ``the point lies on $\ell_A$''.
+\end{proof}
+The caveat: the identity must hold for all admissible values, and the permutation must preserve every convention
+(with $a=x^2$, permute $x,y,z$).
+
+\begin{example}[\src{S1.P2} $=$ \src{S4.W3.1}]\label{ex:3:sym}
+  $X,Y,Z$ are the reflections of the circumcentre $O$ in $BC,CA,AB$. Prove that $AX,BY,CZ$ concur.
+\end{example}
+\begin{proof}
+  By \Cref{lem:refl}, $x=b+c$. The midpoint of $AX$ is $\half(a+b+c)$, symmetric. So the three segments share that
+  midpoint, which is $N_9$.
+\end{proof}
+
+\begin{example}[\src{S2.P5} and \src{S3.P1}]\label{ex:3:four}
+  $ABCD$ is cyclic and $H_A$ is the orthocentre of $BCD$, and so on. Then $H_AH_BH_CH_D$ is cyclic, and
+  $AH_A,BH_B,CH_C,DH_D$ concur.
+\end{example}
+\begin{proof}
+  Let $\sigma=a+b+c+d$ on the unit circle. By \Cref{thm:centres}, $h_A=\sigma-a$, and similarly for the others. So
+  $H_AH_BH_CH_D$ is the image of $ABCD$ under the point reflection $z\mapsto\sigma-z$: it is inscribed in the unit
+  circle about $\sigma$, and each segment $AH_A$ has midpoint $\half\sigma$.
+\end{proof}
+Two problems from two different handouts turned out to be one computation. Once you find a symmetric form, read off everything it says.
+
+
+\subsection{Help, my answer is wrong}
+A long calculation with one wrong sign proves nothing, and you \emph{will} make a wrong sign at some point. Here are cheap tests that find the line where it went wrong.
+
+\begin{enumerate}
+  \item \textbf{Degree} (\Cref{lem:homog}): points have degree $1$, ratios degree $0$.
+  \item \textbf{Special values}: put all variables equal to $1$, or $b=c$, in two consecutive lines.
+  \item \textbf{Symmetry}: a point built symmetrically from $B,C$ is symmetric in $b,c$.
+  \item \textbf{Factor first}, conjugate afterwards. To compare two rational expressions, compare irreducible
+    factors: a factor in one denominator only must cancel against its own numerator.
+  \item \textbf{Predict factors}: if the claim is automatically true when $a=b$, then $a-b$ divides the
+    expression.
+  \item \textbf{Phantom points}: to prove that a complicated point lies on three curves, guess it and verify.
+  \item \textbf{Keep the proof honest}: every denominator you cancel needs a sentence saying why it is not $0$.
+\end{enumerate}
+
+\subsection{Problems for you}
+All together now, roughly from gentle to nasty. Don't rush these.
+\begin{problem}\label{p:4:canada}
+  \tier{Easy} \ Chords $PQ$ of the unit circle pass through $K$. Show that the intersections of the
+  tangents at $P$ and $Q$ lie on a line. ($K\ne0$.)
+\end{problem}
+\begin{problem}\label{p:4:mex}
+  \tier{Medium} \textsf{\small(\src{S6}, Problem 9: Mexico 2018/6.)} $ABC$ is acute with incentre $I$; $M,N$ are the
+  midpoints of minor arcs $AC,AB$, and $M',N'$ their reflections in $AC,AB$. Prove that the circumcentre of
+  $IM'N'$ lies on the altitude from $A$.
+\end{problem}
+\begin{problem}\label{p:4:tw}
+  \tier{Medium} \textsf{\small(\src{S1}, Problem 9 $=$ \src{S3}, Example 14: Taiwan TST 2014.)} In $ABC$ with
+  incentre $I$, the incircle touches $CA,AB$ at $E,F$; $G,H$ are the reflections of $E,F$ in $I$; $GH$ meets $BC$
+  at $Q$; $M$ is the midpoint of $BC$. Prove $IQ\perp IM$. (Assume $AB\ne AC$.)
+\end{problem}
+\begin{problem}\label{p:4:egmo}
+  \tier{Olympiad} \textsf{\small(\src{S6}, Problem 20: EGMO 2015/6.)} $ABC$ is acute with $AB\ne AC$,
+  orthocentre $H$, centroid $G$. Line $AG$ meets the circumcircle again at $P$, and $P'$ is the reflection of $P$
+  in $BC$. Prove that $\angle A=60^\circ$ if and only if $HG=GP'$.
+\end{problem}
+
+\subsection*{What's next?}
+Next is a specialised tool for factoring determinants. On a first read you can jump straight to \Cref{ch:mobius}; nothing after it depends on \Cref{ch:det}.
+
+%% ===== ch05 =====
+\section{Determinants and the bialternant formula}\label{ch:det}
+Determinants sound like something from a boring linear algebra class. But hold on. They let you write an intersection or a circumcentre in one stroke, and they come with a theorem that factors ugly expressions instantly, which is absurdly powerful.
+
+(Credit where it is due: this comes from \textsf{S4}, with help from \textsf{S2}, \textsf{S3} and \textsf{S6}.)
+
+\subsection{Determinants are your friend}
+Cramer's rule writes the solution of a linear system as a quotient of determinants. Collinearity, area, similarity and circumcentres are all linear conditions, so each gets a formula like that, and a determinant shows you its symmetry at a glance.
+
+Recall $[ABC]=\frac i4\det(z,\ol z,1)$ (\Cref{lem:area}), the rows being those of $a,b,c$.
+\begin{theorem}[Circumcentre]\label{thm:circumdet}
+  Let $z_1,z_2,z_3$ be non-collinear. Their circumcentre is
+  \[ o=\frac{\det\left( z_k,\;z_k\ol{z_k},\;1 \right)}{\det\left( z_k,\;\ol{z_k},\;1 \right)}. \]
+\end{theorem}
+\begin{proof}
+  Expanding $\abs{z_k-o}^2=R^2$ gives $z_k\,\ol o+\ol{z_k}\,o+(R^2-o\ol o)=z_k\ol{z_k}$ for $k=1,2,3$. This is a
+  linear system in the unknowns $\ol o$, $o$, $R^2-o\ol o$, with nonzero determinant by \Cref{lem:area}.
+  Cramer's rule for the second unknown is the formula.
+\end{proof}
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:5:1}
+  Use \Cref{thm:circumdet} to find the circumcentre of $0,2,2i$.
+\end{exercise}
+
+\subsection{Factoring go brrr: the bialternant}
+If a determinant in $a,b,c$ flips sign whenever you swap two of them, it vanishes when two are equal. So $(a-b)(a-c)(b-c)$ divides it. The quotient is symmetric, and, get this, there is a rule that just writes it down.
+
+For exponents $l_1>l_2>\dots>l_n\ge0$ let $D_l=\det\left( x_i^{\,l_j} \right)_{i,j\le n}$, and
+$\Delta_n=D_{(n-1,\dots,1,0)}=\prod_{i<j}(x_i-x_j)$ (Vandermonde).
+\begin{lemma}\label{lem:symdet}
+  If a polynomial in $x_1,\dots,x_n$ changes sign under every transposition, it equals $\Delta_n$ times a
+  symmetric polynomial.
+\end{lemma}
+\begin{proof}
+  Swapping $x_i,x_j$ and then setting $x_i=x_j$ shows that the polynomial equals its negative there, hence is $0$.
+  So each $x_i-x_j$ divides it; these factors are pairwise non-associate primes, so their product divides it. The
+  quotient is unchanged by transpositions.
+\end{proof}
+\begin{theorem}[Jacobi bialternant, branching form]\label{thm:jacobi}
+  Under the hypotheses on $l$ above, and writing $\abs m=\sum m_j$,
+  \[ \frac{D_l(x_1,\dots,x_n)}{\Delta_n}
+     =\sum_{l_{j+1}\le m_j<l_j}x_n^{\,\abs l-\abs m-(n-1)}\;
+      \frac{D_m(x_1,\dots,x_{n-1})}{\Delta_{n-1}}, \]
+  the sum running over all integers $m_1,\dots,m_{n-1}$ in the stated ranges. Consequently the quotient has
+  non-negative integer coefficients.
+\end{theorem}
+\begin{proof}
+  Both sides are homogeneous of degree $\abs l-\binom n2$, and each term on the right has the right degree, so it
+  suffices to treat $x_n=1$. Suppose first $l_n=0$. Subtract column $j+1$ from column $j$ for
+  $j=1,\dots,n-1$ in turn. Row $n$ becomes $(0,\dots,0,1)$, and in row $i<n$
+  \[ x_i^{l_j}-x_i^{l_{j+1}}=(x_i-1)\sum_{m=l_{j+1}}^{l_j-1}x_i^{m}. \]
+  Expand along row $n$ and take $x_i-1$ out of each row $i<n$. These factors cancel against the factors
+  $x_i-x_n$ of $\Delta_n$. The remaining determinant has columns that are sums, so by multilinearity it is
+  $\sum_m D_m$; the ranges are disjoint and decreasing, so every $m$ is strictly decreasing. If $l_n>0$, factor
+  $(x_1\cdots x_n)^{l_n}$ out of $D_l$ and apply the case just proved to $l-l_n$; shifting $m$ by $l_n$ gives the
+  stated sum. Positivity follows by induction on $n$.
+\end{proof}
+The quotient is the \emph{Schur polynomial} $s_\lambda$ with $\lambda_j=l_j-(n-j)$. For three variables write
+$[p,q,r]=D_{(p,q,r)}$ and $\Delta=[2,1,0]=(a-b)(a-c)(b-c)$. Applying the theorem twice gives
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}\toprule
+  determinant & quotient by $\Delta$\\\midrule
+  $[3,1,0]$ & $a+b+c$\\
+  $[3,2,0]$ & $ab+bc+ca$\\
+  $[4,1,0]$ & $a^2+b^2+c^2+ab+bc+ca$\\
+  $[4,2,0]$ & $(a+b)(b+c)(c+a)$\\
+  $[4,3,0]$ & $a^2b^2+b^2c^2+c^2a^2+abc(a+b+c)$\\\bottomrule
+\end{tabular}
+\end{center}
+A common factor can be shifted out first: $[p+1,q+1,r+1]=abc\,[p,q,r]$.
+
+\begin{example}[Reading off a quotient]\label{ex:5:schur}
+  Factor $\det M$, where the row of $a$ is $(a^4,\;a,\;1)$.
+\end{example}
+\begin{intuition}
+This is $[4,1,0]$, and it is already in the table. We are basically done before starting.
+\end{intuition}
+\begin{proof}
+  $\det M=(a-b)(a-c)(b-c)\,(a^2+b^2+c^2+ab+bc+ca)$.
+\end{proof}
+\Cref{ex:4:rom} was just $[4,2,0]$ wearing a costume. Shuffling columns only changes the sign.
+
+
+\begin{example}[\src{S2.P10} $=$ \src{S3.P8}: WOOT]\label{ex:5:woot}
+  $O$ is the circumcentre of $ABC$. A line through $O$ meets lines $AB,AC$ at $M,N$, and $S,R$ are the midpoints
+  of $BN,CM$, with $R,S\ne O$. Prove $\angle ROS=\angle BAC$.
+\end{example}
+\begin{intuition}
+A line through $0$ is $z=k\ol z$ with $\abs k=1$. One parameter controls both $M$ and $N$.
+\end{intuition}
+\begin{proof}
+  Unit circle $ABC$. From $m=k\ol m$ and $m+ab\,\ol m=a+b$ we get $m=\dfrac{k(a+b)}{k+ab}$ (the line is not
+  parallel to $AB$, so $k+ab\ne0$), and similarly $n$. Then
+  \[ r=\frac{c+m}2=\frac{k(a+b+c)+abc}{2(k+ab)},\qquad s=\frac{k(a+b+c)+abc}{2(k+ac)}. \]
+  Hence $\dfrac sr=w=\dfrac{k+ab}{k+ac}$, and conjugating gives $w/\ol w=b/c$. For $t=\dfrac{c-a}{b-a}$ we get
+  $t/\ol t=c/b$. So $wt$ is real: $\dang(OR,OS)=-\dang(AB,AC)$. The angles are equal in size, with opposite
+  orientation because $R$ is on the $C$ side.
+\end{proof}
+The common numerator cancels before anything needs expanding. Note that what we proved is equality of the unoriented angles between the two pairs of \emph{lines}.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:5:2}
+  Factor $[5,3,1]$.
+\end{exercise}
+
+\subsection{Problems for you}
+\begin{problem}[\tier{Easy}]\label{p:5:area}
+  Show that the triangle with vertices $a,b,c$ on the unit circle has
+  $[ABC]=\dfrac{i\,(a-b)(b-c)(c-a)}{4abc}$.
+\end{problem}
+\begin{problem}[\tier{Medium}]\label{p:5:collin}
+  Distinct complex numbers $a,b,c$ are such that the points $(a,a^3)$, $(b,b^3)$, $(c,c^3)$ lie on one line in
+  $\CC^2$. Show $a+b+c=0$.
+\end{problem}
+\begin{problem}[\tier{Olympiad}, \src{S2.P11}: MOP 2006]\label{p:5:mop}
+  $ABCD$ is a convex cyclic quadrilateral with centre $O$ not on a side, $P=AC\cap BD$, and $O_1,O_2,O_3,O_4$
+  are the circumcentres of $OAB,OBC,OCD,ODA$. Prove $O_1O_3$, $O_2O_4$, $OP$ are concurrent.
+\end{problem}
+\begin{problem}[\tier{Hard Bash}, \src{S6.P15} $=$ \src{S3.P11}: MOP 2006]\label{p:5:mop2}
+  $ABCD$ is cyclic with centre $O$, $P$ is any point, and $O_1,\dots,O_4$ are the circumcentres of
+  $PAB,PBC,PCD,PDA$ (assumed to exist). Prove that the midpoints of $O_1O_3$, $O_2O_4$, $OP$ are collinear.
+\end{problem}
+
+\subsection*{What's next?}
+Enough factoring. Time for a completely different point of view.
+
+%% ===== ch06 =====
+\section{When circles become lines}\label{ch:mobius}
+Up to now we computed everything. Sometimes that is the wrong instinct. This section is about the viewpoint where circles and lines are the same thing, and where you can sometimes delete a whole computation with one observation.
+
+\subsection{M\"obius: circles are lines in disguise}
+Rotations, scalings and translations are $z\mapsto\alpha z+\beta$. Add just one more move, $z\mapsto1/z$, and you can turn circles into lines. A circle through an annoying point becomes a line when you send that point to infinity.
+
+\begin{definition}\label{def:cross}
+  For distinct points, $(a,b;c,d)=\dfrac{a-c}{b-c}\Big/\dfrac{a-d}{b-d}$, extended by limits when one of them is
+  $\infty$. The quadruple is \emph{harmonic} if $(a,b;c,d)=-1$.
+\end{definition}
+\begin{theorem}\label{thm:mobius}
+  A map $f(z)=\dfrac{\alpha z+\beta}{\gamma z+\delta}$ with $\alpha\delta\ne\beta\gamma$ preserves cross-ratios,
+  and sends lines and circles to lines or circles.
+\end{theorem}
+\begin{proof}
+  $f(z)-f(w)=\dfrac{(\alpha\delta-\beta\gamma)(z-w)}{(\gamma z+\delta)(\gamma w+\delta)}$. In the cross-ratio every
+  such denominator and constant cancels. By \Cref{thm:concyclic}, lying on a common line or circle means that the
+  cross-ratio is real, so that property is preserved too.
+\end{proof}
+\begin{theorem}[Inversion]\label{thm:inversion}
+  Inversion with centre $O$ and radius $r$ is $z\mapsto z^*=o+\dfrac{r^2}{\ol z-\ol o}$. It keeps $z^*$ on ray
+  $OZ$ with $OZ\cdot OZ^*=r^2$, conjugates cross-ratios, and satisfies
+  $\abs{z^*-w^*}=\dfrac{r^2\abs{z-w}}{\abs{z-o}\,\abs{w-o}}$. A circle or line through $O$ becomes a line.
+\end{theorem}
+\begin{proof}
+  $z^*-o=r^2(z-o)/\abs{z-o}^2$ gives the first claim. The map is conjugation followed by a M\"obius map, giving the
+  second and, by direct subtraction, the distance formula. A circle through $O$ goes to a set containing $\infty$.
+\end{proof}
+\begin{lemma}[Cross-ratio seen from a point]\label{lem:chasles}
+  Let $X,U_1,\dots,U_4$ lie on a circle, and let a line not through $X$ meet the lines $XU_k$ at $V_k$. Then
+  $(u_1,u_2;u_3,u_4)=(v_1,v_2;v_3,v_4)$.
+\end{lemma}
+\begin{proof}
+  Invert about $X$. The $U_k$ go to points $W_k$ on a line with $W_k$ on $XU_k$; cross-ratios are conjugated, and
+  they are real, so unchanged. Now compare two lines cut by the same four lines through $X=0$. Put
+  $\det[u,v]=\IM(\ol uv)$. If $w_k=p+t_kd$ on a line missing $0$, then $\det[w_j,w_k]=(t_k-t_j)\det[p,d]$, so
+  \[ (w_1,w_2;w_3,w_4)=\frac{\det[w_3,w_1]\,\det[w_4,w_2]}{\det[w_3,w_2]\,\det[w_4,w_1]}. \]
+  The right side does not change when any $w_k$ is rescaled by a real factor, so it is the same for $v_k$.
+\end{proof}
+
+\begin{example}[\src{S2.P7}: TST 2008]\label{ex:6:tst}
+  $P$ varies on side $BC$; $Q\in AC$, $R\in AB$ with $PQ\parallel AB$, $PR\parallel AC$. Prove that circle $AQR$
+  passes through a fixed point $X\ne A$ with $\angle BAG=\angle CAX$, where $G$ is the centroid.
+\end{example}
+\begin{intuition}
+All the circles pass through $A$. So put $a=0$ and apply $z\mapsto1/z$: now they are all lines.
+\end{intuition}
+\begin{proof}
+  Let $a=0$ and $p=tb+(1-t)c$ with $0<t<1$. The parallelogram $AQPR$ gives $r=tb$, $q=(1-t)c$. Circle $AQR$ maps
+  under $z\mapsto1/z$ to the line through $\frac1{(1-t)c}$ and $\frac1{tb}$. The point
+  \[ (1-t)\cdot\frac{1}{(1-t)c}+t\cdot\frac1{tb}=\frac1c+\frac1b \]
+  is an affine combination with real weights summing to $1$, so it lies on every such line. Hence every circle
+  passes through $x=\dfrac{bc}{b+c}$. Since $x(b+c)=bc$, we have $\arg x+\arg(b+c)=\arg b+\arg c$: line $AX$ is
+  the reflection of the median $AG$ in the angle bisector.
+\end{proof}
+One inversion replaced a circumcentre computation by a line through two points. Look how clean that is.
+
+
+\begin{example}[\src{S2.P14}: MOP 2015]\label{ex:6:fixed}
+  $A,B,C$ are fixed on a circle $\Gamma$, and $0<\lambda<1$. For $P$ on $\Gamma$ (not $A,B,C$) let $M\in CP$ with
+  $CM=\lambda\,CP$, and let $Q$ be the second intersection of circles $AMP$ and $BMC$. Prove that $Q$ lies on a
+  fixed circle.
+\end{example}
+\begin{intuition}
+$C$ is on $\Gamma$, on line $CP$ and on circle $BMC$. That is screaming at you to invert there.
+\end{intuition}
+\begin{proof}
+  Invert about $C$ with radius $1$ and choose axes so that $\Gamma$ becomes the real axis, $b'=0$, $a'=\alpha\ne0$,
+  and $c=ih$ with $h\neq0$. Then $p'=p$ is real and, as $CM'=1/(\lambda CP)=CP'/\lambda$,
+  $m'=ih+(p-ih)/\lambda$. Circle $AMP$ becomes circle $A'M'P'$, and circle $BMC$ becomes line $B'M'$. Writing
+  $q'=\tau m'$ with $\tau$ real, the power of $B'$ with respect to circle $A'M'P'$ gives $\tau\abs{m'}^2=\alpha p$.
+  With $\kappa=h(1-\lambda^{-1})\ne0$ we have $\ol{m'}=p/\lambda-i\kappa$, so
+  \[ q'=\frac{\alpha p}{\ol{m'}}=\frac{\alpha\lambda p}{p-i\lambda\kappa},\qquad
+     \abs{q'-\frac{\alpha\lambda}2}=\frac{\abs{\alpha\lambda}}2\cdot\abs{\frac{p+i\lambda\kappa}{p-i\lambda\kappa}}
+     =\frac{\abs{\alpha\lambda}}2. \]
+  So $Q'$ lies on a fixed circle. That circle misses the centre of inversion $c=ih$, because
+  $\abs{ih-\alpha\lambda/2}>\abs{\alpha\lambda}/2$. Hence its inverse, which contains $Q$, is a fixed circle.
+\end{proof}
+$Q'$ is a M\"obius function of the real number $p$, so it has no choice but to trace a line or a circle.
+
+
+\subsubsection*{Try these before moving on}
+\begin{exercise}\label{cp:6:1}
+  Find the image of the line $\RE z=1$ under $z\mapsto1/z$.
+\end{exercise}
+
+\subsection{Put the calculator down}
+Some configurations are projective: only incidences and one cross-ratio matter. There, one invariance argument beats any amount of algebra. Signs you should stop bashing: a ratio like $AN/BN=AM/BM$, a complete quadrilateral, polars. Signs you should keep going: one circle with lots of feet, midpoints and reflections.
+
+\begin{example}[\src{S2.P30} $=$ \src{S6.P17}: ISL 2004]\label{ex:6:g8}
+  $ABCD$ is cyclic, $M$ the midpoint of $CD$, and $N\ne M$ on circle $ABM$ with $AN/BN=AM/BM$. Prove that
+  $E=AC\cap BD$, $F=BC\cap DA$ and $N$ are collinear.
+\end{example}
+\begin{intuition}
+The ratio says $(A,B;M,N)$ is harmonic. And line $EF$ is the polar of $G=AB\cap CD$.
+\end{intuition}
+\begin{proof}
+  If $AB\parallel CD$, the trapezoid is isosceles; its axis contains $M,E,F$, and $MA=MB$ forces $N$ onto the
+  axis. Otherwise let $G=AB\cap CD$ and take $ABCD$ on the unit circle. By \Cref{lem:chordint},
+  \[ g=\frac{ab(c+d)-cd(a+b)}{ab-cd},\qquad e=\frac{ac(b+d)-bd(a+c)}{ac-bd}, \]
+  and substituting shows $e\,\ol g+\ol e\,g=2$. So $E$ lies on the polar $p_G:\ z\ol g+\ol zg=2$. The same identity
+  with $b\leftrightarrow d$ treats $F$ (if $F$ is at infinity, $p_G$ is parallel to $BC$).
+
+  Let $p_G$ meet line $CD$ at $H$ and line $AB$ at $K$. For a secant from $G$ with unit direction $u$, let
+  $h=g+tu$ and let the chord's midpoint be $g+su$. Then $s=-\RE(u\ol g)$ and $\RE(h\ol g)=1$ gives
+  $t\,s=\abs g^2-1$, the power of $G$. On line $CD$ this says $GH\cdot GM=GA\cdot GB$, so $H$ lies on circle
+  $ABM$ (and $H\ne M$). On line $AB$, with coordinates $G=0$, $A=\alpha$, $B=\beta$, it says
+  $K=2\alpha\beta/(\alpha+\beta)$, and then $(A,B;G,K)=-1$.
+
+  Let $N_0$ be the point on circle $ABM$ with $(a,b;m,n_0)=-1$; then $N_0\ne M$. If $N_0=H$, it is on $p_G$.
+  Otherwise apply \Cref{lem:chasles} from $H$: lines $HA,HB,HM,HN_0$ meet line $AB$ at $A$, $B$, $G$ and
+  $V=HN_0\cap AB$. So $(A,B;G,V)=-1$, whence $V=K$ and $N_0\in HK=p_G$. Finally $AN_0/BN_0=AM/BM$; the points
+  with this ratio form a circle or line not through $B$, which meets circle $ABM$ at most twice. So $N=N_0$.
+\end{proof}
+Complex numbers proved two identities and the cross-ratio did everything else.
+
+
+\begin{example}[\src{S4.E4.13} $=$ \src{S6.P18}: IMO 2011, Problem 6]\label{ex:6:imo}
+  $ABC$ is acute with circumcircle $\Gamma$, and $\ell$ is tangent to $\Gamma$. Prove that the circle of the
+  triangle formed by the reflections of $\ell$ in $BC,CA,AB$ is tangent to $\Gamma$.
+\end{example}
+\begin{intuition}
+Two triangles with parallel sides are homothetic. So find a triangle inscribed in $\Gamma$ with sides parallel to the reflected lines. The centre of the homothety had better be on $\Gamma$.
+\end{intuition}
+\begin{proof}
+  Let $\Gamma$ be the unit circle, $\ell$ tangent at $p$. Reflecting the tangent $z+p^2\ol z=2p$ gives
+  \[ \ell_a:\ p^2z+b^2c^2\ol z=(b+c)(p^2+bc)-2pbc. \]
+  Let $A_1=\ell_b\cap\ell_c$. Subtracting the equations of $\ell_b,\ell_c$ and dividing by $c-b$ gives
+  \[ a^2(b+c)\,\ol{a_1}=(p-a)^2+a(b+c),\qquad\text{so}\qquad a_1=a+\frac{bc\,(p-a)^2}{p^2(b+c)} \]
+  ($b+c\ne0$ as $\angle A\ne90^\circ$). Now put $a_2=a^2/p$, and similarly $b_2,c_2$. Since $b_2c_2=(bc/p)^2$,
+  chord $B_2C_2$ is parallel to $\ell_a$. With $K=p(ab+bc+ca)-abc$ one finds
+  \[ a_1-a_2=\frac{(p-a)\,K}{p^2(b+c)}. \]
+  Here $K\ne0$, since $\abs{abc/(ab+bc+ca)}=1/\abs h>1$. Suppose first $p\ne a$. A chord from $a_2$ in the
+  direction $d=a_1-a_2$ ends at $t=-(d/\ol d)/a_2$. Using $\ol K=(a+b+c-p)/(p\,abc)$ this becomes
+  \[ t=\frac{p(ab+bc+ca)-abc}{p\,(a+b+c-p)}, \]
+  which is \emph{symmetric}. So lines $A_1A_2$, $B_1B_2$, $C_1C_2$ all pass through the point $T$ of $\Gamma$.
+  (If $p=a$ then $a_1=a_2=t=a$, and the other two lines suffice.) The triangles $A_1B_1C_1$ and $A_2B_2C_2$ have
+  parallel sides and corresponding vertices on lines through $T$, so the homothety at $T$ maps one to the other.
+  It maps $\Gamma$, the circle $A_2B_2C_2$, to circle $A_1B_1C_1$. A circle through the centre of a homothety is
+  tangent there to its image.
+\end{proof}
+This is an IMO Problem 6. And the whole proof is that one expression for $t$ is symmetric: symmetry replaces the concurrency computation. Bang.
+
+
+\subsection{Problems for you}
+\begin{problem}[\tier{Easy}]\label{p:6:apol}
+  Show that $(0,\infty;1,-1)=-1$ in the sense of limits, and interpret it.
+\end{problem}
+\begin{problem}[\tier{Medium}]\label{p:6:ptolemy}
+  Use inversion to prove Ptolemy's inequality $AC\cdot BD\le AB\cdot CD+AD\cdot BC$.
+\end{problem}
+\begin{problem}[\tier{Olympiad}, \src{S2.P32}: Vietnam 2003]\label{p:6:vn}
+  Circle $k_1$ is larger than $k_2$ and they touch externally at $M$. From $A\in k_2$, off the line of centres,
+  draw tangents $AB,AC$ to $k_1$. Lines $BM,CM$ meet $k_2$ again at $E,F$, and the tangent to $k_2$ at $A$ meets
+  line $EF$ at $D$. Prove that $D$ moves on a fixed line.
+\end{problem}
+
+\subsection*{What's next?}
+That is the whole toolkit. Time to use it.
+
+%% ===== ch07 =====
+\section{Capstones, or: the payoff}\label{ch:cap}
+Now the fun part. We take everything and throw it at problems that look terrifying, including two IMO Problem 6's. Spoiler: most of them fall quite quickly once the setup is right.
+
+\subsection{So, which circle?}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}\toprule
+  the problem is about & take as unit circle & see\\\midrule
+  circumcircle, altitudes, reflections & circumcircle & \Cref{thm:centres}\\
+  incircle, touch points & incircle & \Cref{lem:incircle}, \Cref{ex:7:imo00}\\
+  incentre with circumcircle & circumcircle, $a=x^2$ & \Cref{thm:arcs}\\
+  a circle on diameter $AH$, etc. & that circle & \Cref{ex:4:elmo17}\\
+  many circles through one point & none; invert there & \Cref{ex:6:tst}\\
+  four lines in general position & none; parabola model & \Cref{ex:7:kh}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Boss fights}
+Each solution below turns on one observation: a symmetric answer, a hidden cancellation, or a good model. Try each problem yourself before reading. No really, try it.
+
+Let's warm up with an old friend from \Cref{ch:found}, no circles needed.
+
+\begin{example}[\src{S2}, Problem 24: Iran 2005]\label{ex:iran}
+  Let $n$ be a prime and $H_1$ a convex $n$-gon with vertices $0,\dots,n-1$ clockwise. Vertex $i$ of $H_{k+1}$ is
+  the reflection of vertex $i$ of $H_k$ through vertex $i+k$ of $H_k$ (indices mod $n$). Prove that $H_1$ and $H_n$
+  are similar.
+\end{example}
+\begin{intuition}
+A convex polygon needs $n\ge3$, so $n$ is odd. Every step is linear, and it does not care if you relabel the vertices cyclically. Things like that are diagonalised by the vectors $(\zeta^{ij})_i$. So we only need to know what happens to each of those.
+\end{intuition}
+\begin{proof}
+  Let $z_i^{(k)}$ be the affix of vertex $i$ of $H_k$. Then $z_i^{(k+1)}=2z_{i+k}^{(k)}-z_i^{(k)}$. For
+  $0\le j<n$ define $c_j=\frac1n\sum_i z_i^{(1)}\zeta^{-ij}$. By \Cref{lem:unity}(a),
+  \[ z_i^{(1)}=\sum_{j=0}^{n-1}c_j\zeta^{ij}. \]
+  If $z_i^{(k)}=\zeta^{ij}$, then $z_i^{(k+1)}=(2\zeta^{jk}-1)\zeta^{ij}$. By linearity,
+  \[ z_i^{(n)}=\sum_{j=0}^{n-1}c_j\lambda_j\zeta^{ij}, \qquad \lambda_j=\prod_{k=1}^{n-1}(2\zeta^{jk}-1). \]
+  Clearly $\lambda_0=1$. For $j\neq0$, primality shows that $jk$ runs over all nonzero residues, so
+  \[ \lambda_j=\prod_{m=1}^{n-1}(2\zeta^m-1)=(-2)^{n-1}\prod_{m=1}^{n-1}\left( \half-\zeta^m \right)
+     =2^{n-1}\left( 1+\half+\dots+\frac1{2^{n-1}} \right)=2^n-1, \]
+  using \Cref{lem:unity}(b) and that $n-1$ is even. With $\lambda=2^n-1$ independent of $j\neq0$,
+  \[ z_i^{(n)}-c_0=\lambda\sum_{j=1}^{n-1}c_j\zeta^{ij}=\lambda\left( z_i^{(1)}-c_0 \right). \]
+  Since $c_0$ is the centroid of $H_1$, the polygon $H_n$ is the image of $H_1$ under a homothety of ratio
+  $2^n-1$ about that centroid.
+\end{proof}
+Following the coordinates step by step is hopeless. Convexity was used only to force $n\ge3$. And expanding in roots of unity? That is the discrete Fourier transform, in case you wanted to sound fancy.
+
+
+\begin{example}[\src{S2.P29} $=$ \src{S6.P16}: IMO 2000, Problem 6]\label{ex:7:imo00}
+  $AH_1,BH_2,CH_3$ are altitudes of acute $ABC$, and the incircle $\omega$ touches the sides at $T_1,T_2,T_3$.
+  The reflections of the lines $H_1H_2,H_2H_3,H_3H_1$ in $T_1T_2,T_2T_3,T_3T_1$ respectively form a triangle.
+  Prove its vertices lie on $\omega$.
+\end{example}
+\begin{intuition}
+Make $\omega$ the unit circle with $T_1,T_2,T_3=x,y,z$. Reflections in chords are then easy.
+\end{intuition}
+\begin{proof}
+  $A=2yz/(y+z)$ and so on. The foot from $B$ to the tangent at $y$ and its counterpart on the tangent at $z$ are
+  \[ h_2=y+\frac{xz-y^2}{x+z},\qquad h_3=z+\frac{xy-z^2}{x+y}. \]
+  Reflecting in $T_2T_3$ by $z\mapsto y+z-yz\ol z$ gives
+  \[ h_2'=\frac{x(y^2+z^2)}{y(x+z)},\qquad h_3'=\frac{x(y^2+z^2)}{z(x+y)}. \]
+  Put $d=h_2'-h_3'$; a short computation gives $d/\ol d=-x^2$, and the line through $h_2'$ with this direction is
+  \[ \ell_a:\ z+x^2\ol z=x\left( \frac yz+\frac zy \right). \]
+  Subtracting $\ell_b:\ z+y^2\ol z=y\left( \frac xz+\frac zx \right)$ leaves
+  $(x^2-y^2)\ol z=\dfrac{z\,(x^2-y^2)}{xy}$. Hence $\ell_a\cap\ell_b=xy/z$, which has modulus $1$.
+  (Acuteness gives $y^2+z^2\ne0$, and $x\ne\pm y$ in any triangle.)
+\end{proof}
+Not a single denominator survives: the vertex is $xy/z$. That is an IMO Problem 6, by the way.
+
+
+\begin{example}[\src{S1.P15} $=$ \src{S3.P6} $=$ \src{S6.P5}: Schiffler]\label{ex:7:schiffler}
+  $ABC$ is non-equilateral with incentre $I$. Prove that the Euler lines of $AIB$, $BIC$, $CIA$, $ABC$ concur.
+\end{example}
+\begin{intuition}
+The circumcentre of $BIC$ is the arc midpoint $-yz$. Intersect its Euler line with the line $OH$ of $ABC$. If the answer comes out symmetric, we are done.
+\end{intuition}
+\begin{proof}
+  Use $a=x^2,b=y^2,c=z^2$, so $j=-(xy+yz+zx)$. Let $Q=a+b+c=h\ne0$. Triangle $BIC$ has circumcentre $-yz$ and
+  centroid $g=(y^2+z^2+j)/3$, and $g+yz=w/3$ with $w=(y+z)(y+z-x)\ne0$. A point $tQ$ ($t$ real) lies on the
+  Euler line of $BIC$ iff $(tQ+yz)/w$ is real. Conjugating, with $P=x^2y^2+y^2z^2+z^2x^2$, this reduces to
+  \[ t\,\left[ xQ(xy+xz-yz)-P(y+z-x) \right]=xyz\,(yz-x^2). \]
+  Let $s_1,s_2,s_3$ be the elementary symmetric polynomials of $x,y,z$. Since $Q=s_1^2-2s_2$ and
+  $P=s_2^2-2s_1s_3$, the bracket factors as $(s_1s_2-4s_3)(x^2-yz)$. So the equation holds for
+  \[ t=-\frac{s_3}{s_1s_2-4s_3}, \]
+  which is symmetric and real. ($s_1s_2/s_3=\abs{s_1}^2$, and $\abs{s_1}=OI<1$, so $s_1s_2\ne4s_3$.) Hence all
+  three Euler lines pass through the point $tQ$ of the Euler line of $ABC$.
+\end{proof}
+
+\begin{example}[\src{S1.P16}: ISL 2018 G4]\label{ex:7:g4}
+  $T$ is inside $ABC$; $A_1,B_1,C_1$ are its reflections in the sides, $\Omega$ is the circle $A_1B_1C_1$, and
+  $A_1T,B_1T,C_1T$ meet $\Omega$ again at $A_2,B_2,C_2$. Prove that $AA_2,BB_2,CC_2$ meet on $\Omega$.
+\end{example}
+\begin{intuition}
+Don't start from $ABC$. Start from $\Omega$: call it the unit circle and build $ABC$ out of it.
+\end{intuition}
+\begin{proof}
+  Let $a_1,b_1,c_1$ be $u,v,w$ on the unit circle and $t$ the affix of $T$. Line $BC$ is the perpendicular
+  bisector of $TA_1$, so $A$ is the circumcentre of $TB_1C_1$:
+  \[ a=\frac{vwN}{D},\qquad N=1-t\ol t,\quad D=v+w-t-vw\ol t,\qquad \ol a=\frac{N}{D}. \]
+  By \Cref{lem:second}, $a_2=m/n$ with $m=u-t$, $n=u\ol t-1$. The line $AA_2$ meets $\Omega$ again at
+  \[ q=\frac{a_2-a}{a_2\ol a-1}=\frac{mD-vwNn}{mN-Dn}. \]
+  With $\sigma_1,\sigma_2,\sigma_3$ symmetric in $u,v,w$, expansion gives
+  \[ q=\frac{\sigma_2-\sigma_1t+t^2-2\sigma_3\ol t+\sigma_3t\ol t^{\,2}}
+              {\sigma_1-2t+t^2\ol t-\sigma_2\ol t+\sigma_3\ol t^{\,2}}, \]
+  symmetric in $u,v,w$. So $BB_2$ and $CC_2$ pass through the same point $q$ of $\Omega$. (The problem
+  presupposes that the points and lines named exist.)
+\end{proof}
+We went backwards, and every square root and every line intersection just disappeared.
+
+
+\begin{example}[\src{S4.E4.7} $=$ \src{S6.P19}: IMO 2019, Problem 6]\label{ex:7:imo19}
+  The incircle of $ABC$ ($AB\ne AC$) touches the sides at $D,E,F$. The line through $D$ perpendicular to $EF$
+  meets the incircle again at $R$; line $AR$ meets it again at $P$. Circles $PCE$ and $PBF$ meet again at $Q$.
+  Prove that lines $DI$ and $PQ$ meet on the external bisector of angle $A$.
+\end{example}
+\begin{intuition}
+Line $PQ$ is the radical axis. So name the point $X$ where $DI$ meets the bisector, and compare its powers in the two circles.
+\end{intuition}
+\begin{proof}
+  Incircle as unit circle, $D,E,F=d,e,f$. Then $r=-ef/d$, $a=2ef/(e+f)$, and by \Cref{lem:second}
+  \[ p=\frac{ef\,(2d+e+f)}{N},\qquad N=de+df+2ef. \]
+  Line $DI$ meets the external bisector $\RE(z\ol a)=\abs a^2$ at
+  \[ x=d^2k,\qquad \ol x=k,\qquad k=\frac{4ef}{(e+f)(d^2+ef)}. \]
+  Circle $PCE$ meets the unit circle in line $PE$, so its power function is
+  $z\ol z-1+\lambda_1L_e(z)$ with $L_e(z)=z+pe\ol z-p-e$. Requiring it to vanish at $c=2de/(d+e)$ gives
+  $\lambda_1=\dfrac{d-e}{(d+e)(e-p)}$. Similarly $\lambda_2=\dfrac{d-f}{(d+f)(f-p)}$. From
+  \[ e-p=\frac{e(d+f)(e-f)}{N},\qquad f-p=\frac{f(d+e)(f-e)}{N}, \]
+  equality of the two powers at $x$ becomes $(d-e)f\,L_e(x)+(d-f)e\,L_f(x)=0$. Now
+  \[ N\,L_e(x)=\frac{e\,B(e,f)}{(e+f)(d^2+ef)}, \]
+  where a direct expansion and factorisation gives
+  \[ B(e,f)=-(d-f)(e-f)\left( d^2e+d^2f+4def+e^2f+ef^2 \right). \]
+  The last factor is symmetric in $e,f$, so $(d-e)B(e,f)+(d-f)B(f,e)=0$. Hence $X$ has equal powers and lies on
+  $PQ$.
+\end{proof}
+$Q$ was never computed. Not once.
+
+
+\begin{example}[\src{S4.W3.10} $=$ \src{S6.P13}: ISL 2018 G7]\label{ex:7:g7}
+  $P$ is a point of the circumcircle $\Omega$ of acute $ABC$, not a vertex or antipode of one. $O_A$ is the
+  circumcentre of $AOP$, and $\ell_A$ is the line through $O_A$ perpendicular to $BC$; similarly $\ell_B,\ell_C$.
+  Prove that the circle of the triangle they form is tangent to $OP$.
+\end{example}
+\begin{proof}
+  Unit circle $\Omega$, $p=1$, so $o_A=a/(a+1)$ and $\ell_A:\ z-bc\,\ol z=(a-bc)/(a+1)$. Subtracting
+  $\ell_B,\ell_C$ and simplifying, their intersection $A'$ has
+  \[ \ol{a'}=\frac{(1+a+ab+ac)(a+1)}{a\,\Pi},\qquad \Pi=(a+1)(b+1)(c+1). \]
+  Let $\sigma_k$ be the symmetric polynomials of $a,b,c$. Since $a$ is a root of
+  $t^3-\sigma_1t^2+\sigma_2t-\sigma_3$, we have $a\sigma_1-a^2=\sigma_2-\sigma_3/a$, and so
+  \[ \Pi\,\ol{a'}=2+\sigma_1+\sigma_2+\frac{1-\sigma_3}{a}. \]
+  Conjugating, $a'=\omega_0+\rho\,a$ where $\omega_0=1+\dfrac{\sigma_3-1}{\Pi}$ and $\abs\rho=\abs{\dfrac{1-\sigma_3}{\Pi}}$. So
+  $A',B',C'$ lie on the circle with centre $\omega_0$ and radius $\abs\rho$. Conjugation shows that
+  $(\sigma_3-1)/\Pi$ is purely imaginary. Thus the centre is at distance $\abs\rho$ from the real axis $OP$, with
+  foot $p=1$: the circle touches $OP$ at $P$. (A genuine triangle requires $\sigma_3\ne1$.)
+\end{proof}
+The cubic satisfied by $a,b,c$ lowered the degree for us, and the triangle $A'B'C'$ turns out to be a similar copy of $ABC$.
+
+
+\begin{example}[\src{S6.P22}: Kantor--Hervey]\label{ex:7:kh}
+  Four lines in general position form four triangles with circumcentres $O_m$ and orthocentres $H_m\ne O_m$.
+  Prove that the perpendicular bisectors of the $O_mH_m$ concur.
+\end{example}
+\begin{intuition}
+Four lines have a Miquel point, and it has one common pedal line. Make that point the origin.
+\end{intuition}
+\begin{proof}
+  The circles of the triangles formed by lines $1,2,3$ and $1,2,4$ meet at a point $M$, the Miquel point; by
+  \Cref{lem:miquel} it lies on all four circles. By \Cref{lem:simson} the feet from $M$ to lines $1,2,3$ are
+  collinear, and likewise to $1,2,4$, so all four feet lie on one line. Take $m=0$ and that line as $\RE z=1$, with
+  feet $f_k$. Line $k$ is $\ol{f_k}z+f_k\ol z=2\abs{f_k}^2$, and since $f_k+\ol{f_k}=2$, lines $j,k$ meet at
+  $f_jf_k$. In the triangle of lines $j,k,l$ the circumcentre is $O=f_jf_kf_l/2$, because
+  \[ \abs{f_jf_k-O}=\abs{f_jf_k}\,\frac{\abs{2-f_l}}2=\abs O. \]
+  Now omit line $m$; let $f=f_m$, $s_1,s_2,s_3$ the symmetric polynomials of the other three, and $e_3,e_4$ those
+  of all four. Then $O=s_3/2$ and $H=s_2-s_3$ (vertex sum minus $2O$). For $W=\frac12e_3-\frac34e_4$,
+  \[ W-O=\frac f4\,(2s_2-3s_3),\qquad W-H=\frac{f-2}4\,(2s_2-3s_3). \]
+  Since $\abs{f-2}=\abs{\ol f}=\abs f$, $W$ is equidistant from $O_m$ and $H_m$.
+\end{proof}
+A model where every vertex is just a product is worth more than any amount of computational skill.
+
+\subsection{Your turn}
+\begin{problem}[\tier{Olympiad}, \src{S6.P14}: KoMaL A774]\label{p:7:komal}
+  $O$ is the circumcentre of acute $ABC$ and $D$ is on the circumcircle. $X,Y,Z$ are the projections of $D$ on
+  lines $OA,OB,OC$. Prove that the incentre of $XYZ$ lies on the Simson line of $D$.
+\end{problem}
+\begin{problem}[\tier{Hard Bash}, \src{S6.P6}: TSTST 2018/5]\label{p:7:tstst}
+  $ABC$ is acute with circumcircle $\omega$, $AH$ an altitude, and $P,Q\in\omega$ with $PA=PH$, $QA=QH$. The
+  tangent at $P$ meets lines $AC,AB$ at $E_1,F_1$; that at $Q$ at $E_2,F_2$. Prove that circles $AE_1F_1$ and
+  $AE_2F_2$ are congruent and that their line of centres is parallel to the tangent at $A$.
+\end{problem}
+
+\subsection{To bash or not to bash: That is the question}
+Well, if you haven't noticed already, then see how \Cref{ex:6:tst} is also
+short by spiral similarity; \Cref{ex:6:g8} is mostly synthetic, whereas
+\Cref{ex:7:kh} and \Cref{ex:7:schiffler} are where bashing is at its best.
+Bashing works best when most points can be defined using a few points on a
+unit circle, with decently simple functions. Of course, you will understand
+when you can bash a problem using complex numbers through experience, but
+there are a few red flags you should look out for when deciding whether to
+bash:
+\begin{itemize}
+  \item \textbf{Multiple non-concentric circles.} Complex numbers give
+    control over the unit circle, but offer very little help once several
+    unrelated circles are in the configuration
+  \item \textbf{Arbitrary line intersections.}
+    A Lot of line intersections means a lot of hairy expressions, so not good. Try using standard coordinates instead.
+  \item \textbf{Arbitrary triangle centers.} Centers of secondary or
+    moving triangles---especially random circumcenters or incenters---rarely
+    stay small and nice
+  \item \textbf{Heavy angle-chasing definitions.} If a point is defined by
+    directed angles or spiral similarities that do not immediately translate
+    into clean cross-ratios or unit-circle intersections, synthetic work is
+    usually easier
+\end{itemize}
+
+There are also a few signs you \emph{should} indeed try to use complex bash.
+In most of these cases, bashing works pretty well:
+\begin{itemize}
+  \item \textbf{A dominant circumcircle.} Most points lie on---or can be
+    represented by points on a single circle, ideally with a central triangle such as
+    \(ABC\) set as the unit circle.
+  \item \textbf{Strong rotational or cyclic symmetry.} Permuting vertices
+    preserves the configuration, letting you cut casework and verify
+    identities by symmetry.
+  \item \textbf{Clean algebraic targets.} Collinearity, concurrency,
+    perpendicularity, or concyclicity are phrased in terms of feet,
+    projections, reflections, or harmonic conjugates with low-degree
+    conjugate formulas.
+\end{itemize}
+As a rule of thumb, keep using synthetic lemmas until the problem either
+finishes or lands in a configuration where the algebra stays honest.
+
+That's the whole toolbox. Now go bash something.
+
+%% ===== cheat =====
+\section{The cheat sheet (you know you want it)}\label{ch:cheat}
+Everything in one place. Print this, stare at it before a contest, thank me later.
+
+\subsection*{Criteria (any coordinates)}
+\small
+\begin{longtable}{@{}p{0.3\textwidth}p{0.48\textwidth}p{0.16\textwidth}@{}}
+\toprule
+\textbf{Statement} & \textbf{Test} & \textbf{Proof}\\\midrule\endhead
+$A,B,C$ collinear & $\frac{a-c}{b-c}\in\RR$ & \Cref{lem:collinear}\\
+$AB\parallel CD$, $AB\perp CD$ & $\frac{a-b}{c-d}$ real, resp.\ imaginary & \Cref{lem:perp}\\
+concyclic or collinear & $(a,b;c,d)\in\RR$ & \Cref{thm:concyclic}\\
+directly similar triangles & $\det(a,x,1)=0$ (rows of vertex pairs) & \Cref{lem:similar}\\
+spiral centre $AB\to CD$ & $\dfrac{ad-bc}{a+d-b-c}$ & \Cref{lem:spiral-centre}\\
+area & $[ABC]=\frac i4\det(a,\ol a,1)$ & \Cref{lem:area}\\
+circumcentre of $0,u,v$ & $\dfrac{uv(\ol u-\ol v)}{\ol uv-u\ol v}$ & \Cref{lem:circum0}\\
+circumcentre, general & $\det(z,z\ol z,1)/\det(z,\ol z,1)$ & \Cref{thm:circumdet}\\
+\bottomrule
+\end{longtable}
+\subsection*{Unit circle ($\ol a=1/a$)}
+\begin{longtable}{@{}p{0.3\textwidth}p{0.48\textwidth}p{0.16\textwidth}@{}}
+\toprule
+\textbf{Object} & \textbf{Formula} & \textbf{Proof}\\\midrule\endhead
+chord $AB$ & $z+ab\,\ol z=a+b$ & \Cref{lem:chord}\\
+foot from $Z$ on $AB$ & $\frac12(a+b+z-ab\,\ol z)$ & \Cref{lem:foot}\\
+reflection in $AB$ & $a+b-ab\,\ol z$ & \Cref{lem:refl}\\
+tangents at $A,B$ meet & $2ab/(a+b)$ & \Cref{lem:tangent}\\
+chords $AB$, $CD$ meet & $\dfrac{ab(c+d)-cd(a+b)}{ab-cd}$ & \Cref{lem:chordint}\\
+line $AP$ meets circle again & $(a-p)/(a\ol p-1)$ & \Cref{lem:second}\\
+chord through $K$ & $p+q=k+pq\,\ol k$ & \Cref{lem:pq}\\
+centroid, orthocentre & $(a+b+c)/3$, $a+b+c$ (with $o=0$) & \Cref{thm:centres}\\
+incircle unit, $\Delta$ touching at $d,e,f$ & $a=2ef/(e+f)$ & \Cref{lem:incircle}\\
+arc midpoint, incentre & $a=x^2$ etc.: $-yz$, $-(xy+yz+zx)$ & \Cref{thm:arcs}\\
+\bottomrule
+\end{longtable}
+\normalsize
+\subsection*{Choosing the setup}
+\begin{enumerate}
+  \item List the circles and the points defined last. Make the circle carrying the most free points the unit circle.
+  \item Incircle touch points in play: incircle unit. Incentre with circumcircle: $a=x^2,b=y^2,c=z^2$.
+  \item Spiral similarity: put its centre at $0$. Many circles through one point: put it at $0$ and invert.
+  \item Use at most one normalisation of each kind (translation, rotation, scale); say which.
+  \item Check degrees, a special case and symmetry after each page (\Cref{ch:compress}).
+  \item Before dividing, say why the divisor is not zero.
+\end{enumerate}
+
+
+%% ===== sol01 =====
+\section{Hints and solutions}
+Stuck? Good, that means you tried. See one line, then go back and finish it yourself.
+\subsection*{Section 1}
+\subsubsection*{Try these}
+\cpsol{cp:arith} $8+i$, and $\half-\half i$.
+\cpsol{cp:paradox} The second equality. The rule $(\sqrt a)^2=\sqrt{a^2}$ holds for $a\ge0$, not for $a=-1$.
+\cpsol{cp:unitconj} $\ol{a+b}=\dfrac{a+b}{ab}$ and $\ol{a-b}=-\dfrac{a-b}{ab}$.
+\cpsol{cp:circle} The equation is $(z+1-i)(\ol z+1+i)=4$: centre $-1+i$, radius $2$.
+\cpsol{cp:para} The diagonals must have a common midpoint: $\half(a+c)=\half(b+d)$.
+\cpsol{cp:perp} $u=3+i$, $v=1-3i$, and $\ol uv=(3-i)(1-3i)=-10i$. Yes.
+\cpsol{cp:rot} $(1+i)+i\cdot 2=1+3i$.
+\cpsol{cp:center} $m=2/(1-i)=1+i$: a quarter turn anticlockwise about $1+i$.
+\cpsol{cp:power} $(1+i)^2=2i$, so the value is $(2i)^5=32i$.
+\cpsol{cp:cube} $-1$ and $\half(1\pm i\sqrt3)$; $z^3+1=(z+1)(z^2-z+1)$.
+\cpsol{cp:filter} It is $\omega^{100}(1+\omega+\omega^2)=0$.
+\cpsol{cp:vieta} $(p+q)^2-2pq=(2+i)^2-6i=3-2i$.
+
+\subsubsection*{Problems}
+\prsol{p:11a} $\dfrac{(3+4i)(1+2i)}{5}=\dfrac{-5+10i}{5}=-1+2i$.
+\prsol{p:12a} Both squares are $\abs z^2+\abs w^2\pm2\RE(z\ol w)$; add. In a parallelogram, the squares of the two
+diagonals sum to the squares of the four sides.
+\prsol{p:13a} The midpoints are $\half(a+b),\half(b+c),\half(c+d),\half(d+a)$. The first and third sum to the same
+value as the second and fourth; apply \Cref{cp:para}.
+\prsol{p:14a} $b-a=3+i$. In an anticlockwise square $c-b=i(b-a)=-1+3i$, so $c=3+5i$ and $d=a+(c-b)=4i$.
+\prsol{p:15a} With $a_k=\zeta^k$, $\sum\abs{p-\zeta^k}^2=\sum\left( \abs p^2+1-2\RE(p\,\ol\zeta^k) \right)
+=n(\abs p^2+1)$, because $\sum\zeta^k=0$.
+\prsol{p:12b} Call it $t$. Using $\ol a=1/a$ and $\ol b=1/b$,
+\[ \ol t=\frac{1/a+1/b}{1+1/(ab)}=\frac{b+a}{ab+1}=t. \]
+\prsol{p:12c} $ab+bc+ca=abc\left( \ol a+\ol b+\ol c \right)$, and $\abs{abc}=1$, $\abs{\ol{a+b+c}}=\abs{a+b+c}$.
+\prsol{p:13b} Translate so that $g=0$, hence $a+b+c=0$. Then
+\[ \sum\abs{p-a}^2=3\abs p^2-2\RE\left( p\,\ol{(a+b+c)} \right)+\sum\abs a^2=3PG^2+\sum GA^2. \]
+\prsol{p:14b} Put $a=0$ with $ABC$ anticlockwise. The square on $AB$ lies to the right of $A\to B$, so
+$e=-ib$. The square on $CA$ lies to the right of $C\to A$, which gives $g=ic$. Hence
+\[ g-e=i(b+c)=2i\cdot\frac{b+c}{2}. \]
+So $EG$ is twice the median and perpendicular to it.
+\prsol{p:15b} Divide by $a$: $1+u+v=0$ with $\abs u=\abs v=1$. Then $v=-1-u$ and $\abs{1+u}=1$ gives
+$2+u+\ol u=1$, so $\RE u=-\half$. Thus $u=\omega^{\pm1}$ and $v=\omega^{\mp1}$: the points are $a,a\omega,a\omega^2$.
+\prsol{p:14c} For all $p$ we have the identity $(p-a)(b-c)+(p-b)(c-a)+(p-c)(a-b)=0$ (expand). The three sides
+$\abs{b-c},\abs{c-a},\abs{a-b}$ are equal, so the triangle inequality gives $PA\le PB+PC$. For equality on the arc,
+set $a=1$, $b=\omega$, $c=\omega^2$ and $p=e^{i\theta}$ with $2\pi/3\le\theta\le4\pi/3$. Since
+$\abs{e^{i\theta}-e^{i\varphi}}=2\abs{\sin\half(\theta-\varphi)}$,
+\[ PA=2\sin\frac\theta2, \quad PB=2\sin\left( \frac\theta2-\frac\pi3 \right), \quad
+   PC=2\sin\left( \frac{2\pi}3-\frac\theta2 \right). \]
+By the sum-to-product formula,
+$PB+PC=4\sin\dfrac\pi6\cos\left( \dfrac\theta2-\dfrac\pi2 \right)=2\sin\dfrac\theta2=PA$.
+\prsol{p:15c} \emph{Idea.} Unit sides traversed anticlockwise are unit vectors $e^{i\theta_k}$; closing up means they
+sum to $0$. Each exterior angle $180^\circ$ minus interior angle is a multiple of $20^\circ$, so (with one side
+along the real axis) the sides are $18$th roots of unity. Convexity means they are distinct and used in
+increasing order of argument.
+
+\emph{Construction.} All eighteen roots sum to $0$, so choose five roots to \emph{omit} which themselves sum to
+$0$: the pair $\{0,9\}$ and the equilateral triple $\{1,7,13\}$ (exponents of $e^{2\pi i/18}$). The sides are
+therefore the exponents
+\[ 2,3,4,5,6,8,10,11,12,14,15,16,17 \]
+in this order. The turning angles are $20^\circ$ times $1,1,1,1,2,2,1,1,2,1,1,1,3$. These are positive, sum to
+$18\cdot20^\circ=360^\circ$, and are less than $180^\circ$, so the polygon is convex and nondegenerate. Its
+interior angles are $160^\circ$, $140^\circ$ or $120^\circ$.
+\prsol{p:15d} Let $t=e^{i\pi/7}$, so $t^7=-1$. A chord spanning $k$ sides has length
+$2\sin(k\pi/7)=(t^k-t^{-k})/i$. Cancelling $i$, the claim is
+\[ \frac{t}{t^2-1}=\frac{t^2}{t^4-1}+\frac{t^3}{t^6-1}. \]
+All denominators are nonzero. Moving the first term on the right to the left,
+\[ \frac{t}{t^2-1}-\frac{t^2}{t^4-1}=\frac{t(t^2+1)-t^2}{t^4-1}=\frac{t(t^2-t+1)}{t^4-1}, \]
+so we need this to equal $t^3/(t^6-1)$. Since $t^4-1=(t^2-1)(t^2+1)$ and $t^6-1=(t^2-1)(t^4+t^2+1)$, and $t\ne0$,
+this is
+\[ (t^2-t+1)(t^4+t^2+1)=t^2(t^2+1). \]
+The difference of the two sides is
+\[ t^6-t^5+t^4-t^3+t^2-t+1=\frac{t^7+1}{t+1}=0. \]
+
+%% ===== sol02 =====
+\subsection*{Section 2}
+\subsubsection*{Try these}
+\cpsol{cp:2:line} $(1+i)z-(1-i)\ol z=2i$.
+\cpsol{cp:2:refl} $1+i$.
+\cpsol{cp:2:cyc} The first three lie on the unit circle and $\abs{2+i}\neq1$; they are not collinear. No.
+\cpsol{cp:2:circ} $\abs u=\abs v=2$, so $o=uv/(u+v)=4i/(2+2i)=1+i$.
+\cpsol{cp:2:spiral} $a=0,b=1,c=2,d=2+i$ in \Cref{lem:spiral-centre}: $m=-2/(-1+i)=1+i$.
+\cpsol{cp:2:sim} The second is the first multiplied by $i$. Yes.
+\cpsol{cp:2:area} $[ABC]=\half\IM\left(\ol4(1+3i)\right)=6$.
+\cpsol{cp:2:bary} The centroid; the point of $BC$ two thirds of the way from $B$ to $C$.
+\cpsol{cp:2:dof} Three for the triangle and one more for the point: four.
+\cpsol{cp:2:norm} $f(z)=\half(z-1-i)$, so $f(2+3i)=\half+i$.
+
+\subsubsection*{Problems}
+\prsol{p:2:lineint} Points of the first line are $t(1+i)$; of the second, $x+yi$ with $x+y=2$. So $t=1$:
+the point $1+i$.
+\prsol{p:2:circ} Translate by $1$: the vertices become $0,4,2i$. In \Cref{lem:circum0},
+$\ol u-\ol v=4+2i$ and $\ol uv-u\ol v=16i$, so $o=8i(4+2i)/(16i)=2+i$. Translating back, $3+i$.
+\prsol{p:2:mid} With $f(z)=\alpha z+\beta$, the midpoint of $A$ and $f(A)$ is $g(a)$ where
+$g(z)=\half(1+\alpha)z+\half\beta$. So the midpoints form the image of $ABC$ under $g$: a direct similarity if
+$\alpha\neq-1$, a constant if $\alpha=-1$.
+\prsol{p:2:medial} The medial triangle is the image of $ABC$ under the homothety with ratio $-\half$ at the
+centroid, which preserves orientation and multiplies areas by $\frac14$.
+\prsol{p:2:apoll} Put $m=0$, $c=-b$. Then $\abs{a-b}^2+\abs{a+b}^2=2\abs a^2+2\abs b^2$.
+\prsol{p:2:homo} Write $y-x=k_1(b-a)$, $z-y=k_2(c-b)$, $x-z=k_3(a-c)$ with real nonzero $k_i$. Adding,
+$0=k_1(b-a)+k_2(c-b)+k_3(a-c)=(k_3-k_1)a+(k_1-k_2)b+(k_2-k_3)c$. The real coefficients sum to $0$ and $A,B,C$ are
+not collinear, so $k_1=k_2=k_3=k$. Hence $x-ka=y-kb=z-kc=t$, that is, $f(w)=kw+t$ sends $A,B,C$ to $X,Y,Z$. If
+$k\neq1$, the fixed point of $f$ lies on $AX,BY,CZ$; if $k=1$, the three lines are parallel to $t$.
+\prsol{p:2:tangent} By the tangent-chord theorem, $Z\neq A$ is on the tangent exactly when
+$\dang(AZ,AB)=\dang(CA,CB)$. By \Cref{lem:anglecrit} this says that $\dfrac{b-a}{z-a}\Big/\dfrac{b-c}{a-c}$ is
+real. Its reciprocal is $-\dfrac{(z-a)(b-c)}{(a-b)(a-c)}$. The point $z=a$ satisfies the condition too.
+\prsol{p:2:gauss} By \Cref{lem:area}, $\varphi(P)=[PAB]+[PCD]$ is affine in $P$. It is not constant, since
+$\vec{AB}+\vec{CD}\neq0$ when $AB$ and $CD$ meet. For every $P$,
+$[PAB]+[PBC]+[PCD]+[PDA]=Q$, the area of $ABCD$. If $M$ is the midpoint of $AC$, then
+$\varphi(M)=\half[CAB]+\half[ACD]=\half Q$; similarly for the midpoint of $BD$. At $F$ we have
+$[FBC]=[FDA]=0$, so $\varphi(F)=Q$; at $E$, $\varphi(E)=0$. Hence the midpoint of $EF$ also has $\varphi=\half Q$.
+A level set of a nonconstant affine function is a line.
+\prsol{p:2:right} With $m=0$, $c=-b$:
+$\RE\left((b-a)\ol{(-b-a)}\right)=\abs a^2-\abs b^2$. The left side vanishes exactly when $\angle A=90^\circ$, the
+right side exactly when $AM=BM$.
+\prsol{p:2:rmm} Put the origin at $K=XZ\cap YT$, so $z=-x$ and $t=-y$, and label $ABC$ anticlockwise. For an
+interior point $X$, $\angle AXB=\arg\frac{b-x}{a-x}$ and $\angle AXC=\arg\frac{a-x}{c-x}$, both in $(0,\pi)$. So
+the first two hypotheses say that
+\[ (b-x)(c+x)=s\,w,\qquad(b+x)(c-x)=t'w,\qquad w=a^2-x^2\neq0,\quad s,t'>0. \]
+Half the sum and half the difference give $bc-x^2=\lambda w$ and $x(b-c)=\mu w$ with $\lambda,\mu\in\RR$. Then
+$bc-a^2=(\lambda-1)w$. Let $k=(bc-a^2)/(b-c)$. If $k\neq0$, then $\lambda\neq1$ and $x/k=\mu/(\lambda-1)$ is real.
+The same argument applies to $y$. Then $X,Y,Z=-X,T=-Y$ all lie on the line $\RR k$, contradicting nondegeneracy.
+Hence $a^2=bc$ in coordinates centred at $K$.
+
+Now change coordinates: circle $ABC$ becomes the unit circle and $K$ has affix $k$. The relation reads
+$(a-k)^2=(b-k)(c-k)$, so with $\sigma=b+c-2a\neq0$,
+\[ k=\frac{bc-a^2}{\sigma},\qquad k-b=-\frac{(a-b)^2}{\sigma},\qquad k-c=-\frac{(a-c)^2}{\sigma}. \]
+By \Cref{thm:concyclic}, $K$ is on circle $BOC$ if and only if
+$\dfrac{k-b}{k-c}\cdot\dfrac{c}{b}=\dfrac{(a-b)^2c}{(a-c)^2b}$ is real. Conjugating with $\ol a=1/a$ and so on
+returns the same expression.
+\prsol{p:2:usamo06} Let $AE/AD=BF/BC=\rho$. Let $f$ be the direct similarity with $f(A)=B$, $f(D)=C$. It is not
+a translation, since then $AB\parallel DC$ and $EF\parallel AB$, so $S$ would not exist. Let $M$ be its centre.
+Because $f$ preserves ratios on a line, $f(E)=F$. Apply \Cref{lem:miquel} to $A\to B$, $E\to F$: the lines $AB$
+and $EF$ meet at $S$, so $M$ is on circles $AES$ and $BFS$. Apply it to $D\to C$, $E\to F$: the lines $DC$ and
+$EF$ meet at $T$, so $M$ is on circles $DET$ and $CFT$. (The centre differs from $A,B,D,E$, because $f$ moves
+these points; if $M$ is $S$ or $T$, the claim for that circle is immediate.)
+\prsol{p:2:bicentric} Make the incircle the unit circle and let $w_1,\dots,w_n$ be the points of tangency in
+order (indices mod $n$). The distance from an interior point $P$ to the tangent at $w_k$ is
+$1-\RE(p\,\ol{w_k})$, so the sum is $n-\RE(p\,\ol W)$ with $W=\sum w_k$. We are done once $W$ is shown to be a
+real multiple of $o$.
+
+The vertex on the tangents at $u$ and $v$ is $z=2uv/(u+v)$. Let $R$ be the circumradius and
+$K=\abs o^2-R^2<0$. Substituting $z$ into $z\ol z-\ol oz-o\ol z+K=0$ and multiplying by $\abs{u+v}^2$ shows that
+$s=u+v$ satisfies
+\[ K\abs s^2-2(\ol os+o\ol s)+4=0. \]
+So all the numbers $s_k=w_{k-1}+w_k$ lie on one circle, with centre $m=2o/K$. The equality
+$\abs{s_k-m}=\abs{s_{k+1}-m}$ becomes $\abs{(m-w_k)-w_{k-1}}=\abs{(m-w_k)-w_{k+1}}$, that is,
+$\RE\left((m-w_k)\ol{(w_{k+1}-w_{k-1})}\right)=0$. Use $\ol w=1/w$ and cancel $w_{k+1}-w_{k-1}\neq0$:
+\[ \ol m-\frac{m}{w_{k-1}w_{k+1}}=\frac1{w_k}-\frac{w_k}{w_{k-1}w_{k+1}}. \]
+Multiply by $w_{k-1}$:
+\[ \ol m\,w_{k-1}-\frac{m}{w_{k+1}}=\frac{w_{k-1}}{w_k}-\frac{w_k}{w_{k+1}}. \]
+Summing over $k$, the right side telescopes to $0$, so $\ol mW=m\ol W$. If $o\neq0$, then $m\neq0$ and $W/m$,
+hence $W/o$, is real. Since $p-q\perp o$, we get $\RE\left((p-q)\ol W\right)=0$. (If $O=I$, the hypothesis
+$PQ\perp OI$ is empty of meaning and there is nothing to prove.)
+\prsol{p:2:wop} Take circle $ABCD$ as the unit circle. By \Cref{lem:line} with $\ol a=1/a$, chord $AB$ is
+$z+ab\ol z=a+b$. Solving this with the equation of $CD$, and similarly for the other pair,
+\[ e=\frac{ab(c+d)-cd(a+b)}{ab-cd},\qquad f=\frac{ad(b+c)-bc(a+d)}{ad-bc}. \]
+Subtracting and factoring (expand to check),
+\[ f-e=\frac{(a-c)(b-d)\left(ac(b+d)-bd(a+c)\right)}{(ab-cd)(ad-bc)}. \]
+Now $\ol{a+c-b-d}=\dfrac{bd(a+c)-ac(b+d)}{abcd}$, so the last factor in the numerator has modulus $2MN$. Hence
+\[ \frac{2MN}{EF}=\frac{\abs{ab-cd}\,\abs{ad-bc}}{\abs{a-c}\,\abs{b-d}}. \]
+Finally $AC^2=-(a-c)^2/(ac)$ and $BD^2=-(b-d)^2/(bd)$, and
+\[ AC^2-BD^2=\frac{ac(b-d)^2-bd(a-c)^2}{abcd}=\frac{(ab-cd)(bc-ad)}{abcd}. \]
+Taking moduli, $\abs{AC^2-BD^2}=\abs{ab-cd}\,\abs{ad-bc}$. Divide by $AC\cdot BD$.
+
+%% ===== sol03 =====
+\subsection*{Section 3}
+\subsubsection*{Try these}
+\cpsol{cp:3:par} The point $d$ with $ad=bc$: $d=bc/a$.
+\cpsol{cp:3:tan} Use \Cref{lem:chordint} with chords $AA$, $BC$: $p=\dfrac{a^2(b+c)-2abc}{a^2-bc}$, if $a^2\ne bc$.
+\cpsol{cp:3:foot} Foot $\half(a+b+c-bc/a)$; second point $-bc/a$.
+\cpsol{cp:3:h} $A$. The circle $HBC$ is the reflection of $(ABC)$ in $BC$, with centre $b+c$. Relative to it the
+orthocentre is $(b+c)+(h-b-c)+(b-b-c)+(c-b-c)=a$.
+\cpsol{cp:3:ex} $i_B+i_C=(yx+yz-xz)+(zx+zy-xy)=2yz$.
+\cpsol{cp:3:inc} $d+e+f$, by \Cref{thm:centres}.
+\cpsol{cp:3:pow} Subtract the equations: $\ol m z+m\ol z=k+1$.
+
+\subsubsection*{Problems}
+\prsol{p:3:ohdef} With $s=d+e+f$, \Cref{lem:incircle} gives $o=\lambda s$ where
+$\lambda=2def/((d+e)(e+f)(f+d))$. Conjugating $\lambda$ returns $\lambda$. So $0$, $s$, $o$ are collinear.
+\prsol{p:3:tot} Unit circle $(ABC)$. $h=\half(a+b+c-bc/a)$. Line $CO$ is the chord from $c$ to $-c$, so
+\Cref{lem:foot} gives $p=\half(a+c^2/a)$. With $m=\half(a+b)$,
+\[ m-h=\frac{c(b-a)}{2a}, \qquad m-p=\frac{ab-c^2}{2a}. \]
+If $ab=c^2$ then $P=M$ and we are done. Otherwise $t=c(b-a)/(ab-c^2)$, and conjugating (multiply top and bottom of
+$\ol t$ by $abc^2$) returns $t$. So $H,P,M$ are collinear.
+\prsol{p:3:tst14} $AHE$ is the image of $ADB$ under the homothety at $A$ of ratio $\half$, so by
+\Cref{thm:centres} $w=\half(a+(a+b+d))=a+\half(b+d)$. With $\sigma=\half(a+b+c+d)$ we get
+\[ w,y=\sigma\pm\half(a-c), \qquad x,z=\sigma\pm\half(b-d). \]
+So $WXYZ$ is a parallelogram whose diagonals equal the vectors $CA$ and $DB$. A simple quadrilateral has area
+$\half\abs{\IM\left[ \ol{(\text{diagonal}_1)}\,(\text{diagonal}_2) \right]}$ (split along a diagonal and use
+\Cref{lem:area}). The areas agree.
+\prsol{p:3:euler} Take $r_0=1$ and $\Pi=(d+e)(e+f)(f+d)$. In \Cref{lem:incircle}, $\abs s<1$ gives
+$\abs s^2=1-\abs\Pi$, and $R=2/\abs\Pi$. So $\abs o^2=4\abs s^2/\abs\Pi^2=R^2-4/\abs\Pi=R^2-2R$. Rescaling gives
+$OI^2=R^2-2Rr_0$. (In the circumcircle normalisation $R=1$ this reads $\abs j^2=1-2r_0$.)
+\prsol{p:3:china96} Let the circle with diameter $BC$ be the unit circle with $b=-1$, $c=1$, and $a=\alpha+\beta i$
+with $\beta\ne0$, $\abs a>1$. By \Cref{lem:tangent}, $a=2pq/(p+q)$ and $\ol a=2/(p+q)$, so \Cref{lem:chord} turns
+line $PQ$ into $\ol a z+a\ol z=2$ (the polar of $A$). The altitude from $A$ is $\RE z=\alpha$. The condition
+$(h-b)\perp(a-c)$ reads $(\alpha+1)(\alpha-1)+(\IM h)\beta=0$, so $\IM h=(1-\alpha^2)/\beta$. Therefore
+\[ \ol a h+a\ol h=2\RE(\ol a h)=2\left( \alpha^2+\beta\cdot\frac{1-\alpha^2}{\beta} \right)=2. \]
+\prsol{p:3:china11} Unit circle. $a'=-a$ and $d=\half(b+c+p-bc\,\ol p)$, so
+\[ x=2d-a'=(a+b+c+p)-bc\,\ol p=(h+p)-(abc\,\ol p)\,\ol a. \]
+The same holds cyclically. So $XYZ$ is the image of $ABC$ under $z\mapsto(h+p)-abc\,\ol p\,\ol z$, an
+opposite similarity of ratio $OP\ne0$. (That $P$ is inside is not needed.)
+\prsol{p:3:mop18} Unit circle. $a_2=b+c-a_1=h-(a+a_1)$. Since $P$ lies on chord $AA_1$,
+$a+a_1=p+aa_1\ol p$. Hence $a_2-(h-p)=-aa_1\ol p$, of modulus $\abs p$. Likewise for $B_2,C_2$. Also
+$\abs{h-(h-p)}=\abs p$. So $H,A_2,B_2,C_2$ lie on the circle of centre $h-p$ and radius $\abs p$. (This is
+\Cref{ex:3:canada} in disguise.)
+\prsol{p:3:japan} In \Cref{lem:quadarcs}, the midpoint of the arc $CA$ free of $B$ is opposite to that of arc
+$ABC$, so it is $-pr$; hence the incentre of $ABC$ is the sum of three arc midpoints, $-pq-qr-pr$. In the same
+way the four incentres (of $ABC,BCD,CDA,DAB$) are
+\[ -pq-qr-pr,\quad -qr-rs-qs,\quad -rs+sp+pr,\quad sp-pq+qs. \]
+Consecutive differences are $(s-p)(q+r)$, $-(p+q)(r+s)$, $-(s-p)(q+r)$, so we have a parallelogram. By
+\Cref{cor:slopes}, $(s-p)/\ol{(s-p)}=-sp$, and $(u+v)/\ol{(u+v)}=uv$. So the first two sides have
+$w/\ol w=-pqrs$ and $+pqrs$: they are perpendicular. None vanishes, as the vertices are distinct and no arc is
+the whole circle.
+\prsol{p:3:djgo} Unit circle with $a=1$. $p=\mu b$, $q=\nu c$ with $\mu,\nu$ real. A circle through $O$ has the
+form $w\ol w=\ol k w+k\ol w$, with centre $k$. Circle $APOQ$: $k+\ol k=1$, and with $u=\ol k$ we get
+$\mu=ub+(1-u)/b$, $\nu=uc+(1-u)/c$. Let $\alpha$ be the centre of circle $POM$. Since $P$ and $M$ lie on it (and
+$b\ne-1$ as the triangle is acute),
+\[ \ol\alpha b+\frac{\alpha}{b}=\mu, \qquad \ol\alpha b+\alpha=\frac{1+b}{2}. \]
+(The case $\mu=0$, $P=O$, would not determine a circle.) Subtracting and solving,
+\[ \alpha=\frac{b+2}{2}-u(b+1), \quad\text{and likewise}\quad \beta=\frac{c+2}{2}-u(c+1). \]
+So $\alpha-\beta=(b-c)(\half-u)$, and using $\ol u=1-u$ we get $\ol{\alpha-\beta}=(b-c)(\half-u)/(bc)$. Hence
+$(\alpha-\beta)/\ol{(\alpha-\beta)}=bc$: the line of centres is perpendicular to $BC$ by \Cref{cor:slopes}. The
+common chord $OZ$ is perpendicular to the line of centres, so $OZ\parallel BC$. ($u=\half$ would give $P=M$ and no
+circle $POM$.)
+\prsol{p:3:simson} By \Cref{lem:simson} the direction $u$ of the Simson line of $P$ satisfies $u/\ol u=abc/p$.
+Perpendicularity means $abc/p=-abc/q$, that is $q=-p$. Now both lines have equations $z-m=k(\ol z-\ol m)$ and
+$z-m'=-k(\ol z-\ol m')$, with $k=abc/p$, $m=\half(h+p)$, $m'=\half(h-p)$. Write $w=z-\half h$. They become
+\[ w-\tfrac p2=k\left( \ol w-\tfrac{1}{2p} \right), \qquad w+\tfrac p2=-k\left( \ol w+\tfrac1{2p} \right). \]
+Adding gives $w=-\half k/p$, so $\abs w=\half$: the intersection is on the nine-point circle.
+\prsol{p:3:g4} Incircle unit, contacts on $BC,CA,AB$ at $1,z,\ol z$. Then $b=2/(z+1)$, line $BI$ is
+$\ol w=zw$, and $AC$ is $w+z^2\ol w=2z$, so $d=2z/(z^3+1)$. The perpendicular to $AC$ at $D$ has direction $z$;
+$E$ is real with $(e-d)/z$ real, giving $e(1-z^2)=d-z^2\ol d$, so
+\[ e=\frac{2z(z^2+z+1)}{(z^3+1)(z+1)}. \]
+The reflection of $I$ is $2z$. Apply $w\mapsto\half(z+1)w$ (a similarity) and set $c=z+1/z\in\RR$, noting
+$c\ne1$ since the triangle is not equilateral. The images are
+\[ B'=1,\quad D'=\frac1{c-1},\quad E'=\frac{z(c+1)}{(c-1)(z+1)},\quad R'=z(z+1). \]
+One finds
+\[ \frac{R'-B'}{R'-D'}=\frac{(z^2+z-1)(z^2-z+1)}{z^4}, \qquad \frac{E'-B'}{E'-D'}=\frac{z^2+z-1}{z^3}. \]
+The quotient is $(z^2-z+1)/z=c-1$, real. So the four points are concyclic or collinear
+(\Cref{thm:concyclic}); here $z^2+z-1\ne0$ on the unit circle. They are not collinear: reality of
+$(z^2+z-1)/z^3$ reduces to $(z^2-1)(z-1)^2(z^2+z+1)=0$, which occurs only for a degenerate or equilateral
+triangle.
+
+%% ===== sol04 =====
+\subsection*{Section 4}
+\subsubsection*{Try these}
+\cpsol{cp:4:quot} By \Cref{lem:quot}, $\tau=\dfrac{(-ab)(-ac)(bc)}{(a^2bc)(-bc)}=-1$: imaginary (or $0$).
+\cpsol{cp:4:pq} $p+q=k+pq\,\ol k=\half-\half=0$.
+
+\subsubsection*{Problems}
+\prsol{p:4:canada} The tangents meet at $t=2pq/(p+q)$ with $\ol t=2/(p+q)$. Dividing $p+q=k+pq\,\ol k$ by $p+q$
+gives $1=k\ol t/2+\ol kt/2$, that is, $\ol kt+k\ol t=2$: a line.
+\prsol{p:4:mex} Use $a=x^2$, $b=y^2$, $c=z^2$, $N=-xy$, $M=-zx$, $j=-(xy+yz+zx)$. The reflection of $N$ in
+$AB$ is $a+b-ab\,\ol N=x^2+y^2+xy$. With $\sigma=x+y+z$ this gives $u=n'-j=(x+y)\sigma$, and similarly
+$v=m'-j=(x+z)\sigma$. The circumcentre $j+o'$ of $IM'N'$ satisfies $\ol uo'+u\ol{o'}=u\ol u$ and the same for $v$.
+With $\sigma_2=xy+yz+zx$, $\ol\sigma=\sigma_2/(xyz)$ and $K=xyz\sigma/\sigma_2$, these are
+\[ o'+xyK\,\ol{o'}=(x+y)\sigma,\qquad o'+xzK\,\ol{o'}=(x+z)\sigma. \]
+Subtracting, $\ol{o'}=\sigma/(xK)$, and then $o'=x\sigma$. So the centre is $w=j+x\sigma=x^2-yz$. Now
+$w-a=-yz$ and the altitude from $A$ has direction $h-a=y^2+z^2\neq0$. The quotient $-yz/(y^2+z^2)$ is real
+(\Cref{lem:quot}), so $w$ lies on the altitude. (Here $\sigma\ne0$ and $\sigma_2\neq0$, since the incentre
+$-\sigma_2$ is not the circumcentre in a non-equilateral triangle; for an equilateral one the claim is clear by
+symmetry.)
+\prsol{p:4:tw} Take the incircle as unit circle with contact points $d,e,f$. Then $b=2df/(d+f)$,
+$c=2de/(d+e)$, $g=-e$, $h=-f$. The chord formula for $DD$ and $GH$ gives
+\[ q=\frac{d^2(g+h)-gh(2d)}{d^2-gh}=\frac{-d^2(e+f)-2def}{d^2-ef}=-\frac{d(de+df+2ef)}{d^2-ef}. \]
+Also $m=\dfrac{df}{d+f}+\dfrac{de}{d+e}=\dfrac{d(de+df+2ef)}{(d+e)(d+f)}$. Hence
+$m/q=-\dfrac{d^2-ef}{(d+e)(d+f)}$. By \Cref{lem:quot}, $\tau(d^2-ef)=-d^2ef$ and
+$\tau\left((d+e)(d+f)\right)=d^2ef$, so $\tau(m/q)=-1$.
+\prsol{p:4:egmo} Unit circle $ABC$, and rotate so that $a=1$. Put $u=b+c$, $v=bc$, so $\ol u=u/v$,
+$\ol v=1/v$. With $M$ the midpoint of $BC$, \Cref{lem:second} gives $p=v(2-u)/(u-2v)$, and then
+\[ p'=b+c-v\,\ol p=u-\frac{2v-u}{u-2}=\frac{u^2-u-2v}{u-2}. \]
+Since $h=u+1$ and $g=h/3$, the condition $HG=GP'$ reads $\abs{2h}=\abs{h-3p'}$, where
+\[ h-3p'=\frac{-2\left(u^2-u+1-3v\right)}{u-2}. \]
+So it is $\abs{u^2-u+1-3v}=\abs{(u+1)(u-2)}$. Squaring, conjugating and multiplying by $v^2$, the difference of
+the two sides is
+\[ (u^2-u+1-3v)(u^2-uv+v^2-3v)-(u+1)(u-2)(u+v)(u-2v)=3\,(u^2-v)(v-1)^2. \]
+Here $v\neq1$ because $AB\neq AC$. And $u^2-v=b^2+bc+c^2=0$ exactly when $b/c=\omega^{\pm1}$, that is,
+$\angle A\in\{60^\circ,120^\circ\}$, so $\angle A=60^\circ$ by acuteness. (Note $u\neq2$ since $B,C\neq A$.)
+
+%% ===== sol05 =====
+\subsection*{Section 5}
+\subsubsection*{Try these}
+\cpsol{cp:5:1} Numerator rows $(0,0,1),(2,4,1),(2i,4,1)$ give $8-8i$. Denominator rows
+$(0,0,1),(2,2,1),(2i,-2i,1)$ give $-8i$. So $o=1+i$.
+\cpsol{cp:5:2} $[5,3,1]=abc\,[4,2,0]=abc\,(a+b)(b+c)(c+a)\,\Delta$.
+
+\subsubsection*{Problems}
+\prsol{p:5:area} $\det(z,1/z,1)$ becomes $\det(a^2,1,a)/(abc)$ on multiplying each row by its letter. This is
+$[2,0,1]/(abc)=-\Delta/(abc)$, and $-\Delta=(a-b)(b-c)(c-a)$. Apply \Cref{lem:area}.
+\prsol{p:5:collin} Collinearity is $[3,1,0]=0$, that is, $\Delta\,(a+b+c)=0$, and $\Delta\ne0$.
+\prsol{p:5:mop} Unit circle $ABCD$. By \Cref{lem:circum0}, $o_1=\frac{ab}{a+b}$ and $o_3=\frac{cd}{c+d}$. By
+\Cref{lem:chordint} $p=\frac{ac(b+d)-bd(a+c)}{ac-bd}$. Put $w=p/2$. A direct subtraction gives
+\[ \frac{w-o_1}{o_3-o_1}=\frac{(a-b)(c+d)}{2(ac-bd)}, \]
+which equals its own conjugate. So the midpoint of $OP$ lies on $O_1O_3$. Since $p$ is unchanged under
+$a\to b\to c\to d\to a$, it also lies on $O_2O_4$.
+\prsol{p:5:mop2} Unit circle $ABCD$; put $q=\ol p$. The centre $o_1$ lies on the perpendicular bisector of $AB$,
+so $\ol{o_1}=o_1/(ab)$, and $\abs{o_1-a}=\abs{o_1-p}$ then gives $o_1=\dfrac{abN}{-D_{ab}}$, where $N=1-pq$ and
+$D_{ab}=abq-a-b+p$. Hence, with $u=o_1+o_3-p$,
+\[ u\,D_{ab}D_{cd}=-N\left( abD_{cd}+cdD_{ab} \right)-pD_{ab}D_{cd}. \]
+Expanding, with $e_k$ the elementary symmetric polynomials of $a,b,c,d$, the right side is
+\[ \Phi=e_4\,q(pq-2)+e_3-pe_2+p^2e_1-p^3, \]
+which is symmetric. Also $\ol{D_{ab}}=D_{ab}/(ab)$. Therefore
+\[ \frac{u}{\ol u}=\frac{\Phi}{\ol\Phi\,e_4} \]
+is symmetric in $a,b,c,d$. So $v=o_2+o_4-p$ has $v/\ol v=u/\ol u$, that is, $u/v$ is real (if $\Phi=0$ then
+$u=v=0$). Measured from $p/2$, the three midpoints are $u/2$, $v/2$, $0$: they are collinear.
+
+%% ===== sol06 =====
+\subsection*{Section 6}
+\subsubsection*{Try these}
+\cpsol{cp:6:1} $z=1/w$ satisfies $z+\ol z=2$ iff $w+\ol w=2w\ol w$, that is, $\abs{w-\half}=\half$.
+
+\subsubsection*{Problems}
+\prsol{p:6:apol} As $b\to\infty$ we get $(b-d)/(b-c)\to1$, so the cross-ratio is $(a-c)/(a-d)=(-1)/1$. A segment's
+ends, its midpoint and the point at infinity are harmonic.
+\prsol{p:6:ptolemy} Invert about $A$ with radius $1$. The triangle inequality $B^*D^*\le B^*C^*+C^*D^*$ and
+\Cref{thm:inversion} give
+\[ \frac{BD}{AB\cdot AD}\le\frac{BC}{AB\cdot AC}+\frac{CD}{AC\cdot AD}. \]
+Multiply by $AB\cdot AC\cdot AD$.
+\prsol{p:6:vn} Let $k_1$ be the unit circle, $m=1$, and $s<1$ the radius of $k_2$. The homothety
+$z\mapsto1-s(z-1)$ takes $k_1$ to $k_2$, so it takes $B,C$ to $E,F$. Line $BC$, the polar of $A$, is
+$\ol az+a\ol z=2$. Claim: the tangent at $A$ to $k_2$ meets the common tangent $\RE z=1$ on $EF$. Let $d=1+i\tau$
+and $a=1+s+w$ with $\abs w=s$. That $d$ lies on the tangent means $\RE\left( (d-a)\ol w \right)=0$, that is,
+\[ \tau\,\IM w=s\,(s+\RE w). \]
+That $d$ lies on $EF$ means that its preimage $1-i\tau/s$ satisfies the polar equation:
+\[ a+\ol a-2+\frac{i\tau}{s}(a-\ol a)=0\iff 2(s+\RE w)-\frac{2\tau\,\IM w}{s}=0. \]
+These are the same condition, and $\IM w\ne0$. So $D$ moves on the common tangent at $M$.
+
+%% ===== sol07 =====
+\subsection*{Section 7}
+\subsubsection*{Problems}
+\prsol{p:7:komal} Unit circle $ABC$, $d=1$. Name the vertices $\alpha=a^2$, $\beta=b^2$, $\gamma=c^2$ with the
+signs of \Cref{thm:arcs}. The projection of $d=1$ on line $OA$ is $(1+\alpha^2)/2$. So $XYZ$ is the image under
+$z\mapsto(1+z)/2$ of the triangle with vertices $\alpha^2,\beta^2,\gamma^2$, and we need its incentre.
+
+The points $\pm\beta\gamma$ are the arc midpoints of chord $\beta^2\gamma^2$. That chord is perpendicular to the
+direction $\beta\gamma$, at signed height $\RE(\beta\ol\gamma)=\cos2A$, while $\alpha^2$ has height
+$\RE(\alpha^2\ol{\beta\gamma})=\cos(2B-2C)$. As
+\[ \cos(2B-2C)-\cos2A=2\sin2B\,\sin2C>0, \]
+$\alpha^2$ lies on the side of $+\beta\gamma$, so $-\beta\gamma$ is the midpoint of the other arc. Hence the
+incentre is $-(\alpha\beta+\beta\gamma+\gamma\alpha)$, and that of $XYZ$ is
+$\iota=\half(1-\alpha\beta-\beta\gamma-\gamma\alpha)$.
+
+The Simson line of $D$ joins the midpoint $\half(1+\alpha+\beta+\gamma)$ of $DH$ (\Cref{lem:simson}) to the foot
+$\half(\beta+\gamma+1-\beta\gamma)$ on $BC$. Their difference is $\half(\alpha+\beta\gamma)$, and $\iota$ minus the
+foot is $-\half(\alpha+1)(\beta+\gamma)$. The quotient
+$(\alpha+1)(\beta+\gamma)/(\alpha+\beta\gamma)$ equals its conjugate. (Choose the side so that
+$\alpha+\beta\gamma\ne0$.)
+\prsol{p:7:tstst} Unit circle, $a=1$. Then $h=(1+b+c-bc)/2$. Since $PQ$ is the perpendicular bisector of $AH$, it is
+parallel to $BC$, so $pq=bc$; comparing with that bisector's equation gives $p+q=(1+b+c+bc)/2$, that is,
+$b+c=2p+2q-pq-1$. The tangent at $p$ meets line $AB$ at $f$ with
+\[ f-1=\frac{b\,(p-1)^2}{p^2-b},\qquad\text{and similarly}\qquad e-1=\frac{c\,(p-1)^2}{p^2-c}. \]
+Translate $A$ to $0$: $u=f-1$ satisfies $u/\ol u=-b$, and $v=e-1$ satisfies $v/\ol v=-c$. So \Cref{lem:circum0}
+gives
+\[ o_1-1=\frac{bc\,(\ol u-\ol v)}{b-c}=-\frac{bc\,(p-1)^2}{(p^2-b)(p^2-c)}. \]
+Now $(p^2-b)(p^2-c)=p^4-(b+c)p^2+pq=p\,(p+q)(p-1)^2$. Hence $o_1-1=-q/(p+q)$, so $o_1=p/(p+q)$, and
+$o_2=q/(p+q)$. Both radii equal $\abs{o_i-1}=1/\abs{p+q}$. Also $o_1-o_2=(p-q)/(p+q)$ is purely imaginary, hence
+parallel to the tangent at $A$. Here $p+q\ne0$, since otherwise $PQ$ passes through $O$ and $OH=OA$.
+
+\end{document}
