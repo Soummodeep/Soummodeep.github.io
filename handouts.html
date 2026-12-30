@@ -14,6 +14,10 @@
             --text-muted: #5a6268;
             --accent: #2563eb;
             --border: #e9ecef;
+            --tier-s: #dc2626;
+            --tier-a: #d97706;
+            --tier-b: #059669;
+            --tier-c: #6366f1;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -24,6 +28,10 @@
                 --text-muted: #a0a6ad;
                 --accent: #60a5fa;
                 --border: #2d2d2d;
+                --tier-s: #f87171;
+                --tier-a: #fbbf24;
+                --tier-b: #34d399;
+                --tier-c: #a5b4fc;
             }
         }
 
@@ -40,7 +48,7 @@
 
         .container {
             position: relative;
-            max-width: 680px;
+            max-width: 720px;
             width: 100%;
             background-color: var(--card-bg);
             padding: 2.5rem;
@@ -83,21 +91,114 @@
             font-size: 1.05rem;
         }
 
+        .section-heading {
+            font-size: 1.45rem;
+            margin: 0 0 1rem 0;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid var(--border);
+            letter-spacing: -0.015em;
+        }
+
+        .section-heading + .tier-group {
+            margin-top: 0.75rem;
+        }
+
+        .problemsets-section {
+            margin-top: 2.5rem;
+        }
+
+        .tier-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.2rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: 1px solid currentColor;
+            background: transparent;
+        }
+
+        .tier-s .tier-badge {
+            color: var(--tier-s);
+            background: color-mix(in srgb, var(--tier-s) 12%, transparent);
+        }
+
+        .tier-a .tier-badge {
+            color: var(--tier-a);
+            background: color-mix(in srgb, var(--tier-a) 12%, transparent);
+        }
+
+        .tier-b .tier-badge {
+            color: var(--tier-b);
+            background: color-mix(in srgb, var(--tier-b) 12%, transparent);
+        }
+
+        .tier-c .tier-badge {
+            color: var(--tier-c);
+            background: color-mix(in srgb, var(--tier-c) 12%, transparent);
+        }
+
+        .tier-label {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .tier-empty {
+            margin: 0;
+            padding: 0.85rem 1.15rem;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            font-style: italic;
+        }
+
         .handout {
             background: var(--bg-color);
             padding: 1.25rem 1.5rem;
             border-radius: 8px;
             border-left: 3px solid var(--accent);
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.9rem;
         }
 
-        .handout:last-of-type {
-            margin-bottom: 1.75rem;
+        .handout:last-child {
+            margin-bottom: 0;
+        }
+
+        .tier-s .handout {
+            border-left-color: var(--tier-s);
+        }
+
+        .tier-a .handout {
+            border-left-color: var(--tier-a);
+        }
+
+        .tier-b .handout {
+            border-left-color: var(--tier-b);
+        }
+
+        .tier-c .handout {
+            border-left-color: var(--tier-c);
         }
 
         .handout h2 {
             margin: 0 0 0.75rem 0;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
         }
 
         .download-links {
@@ -108,11 +209,12 @@
 
         .download-link {
             display: inline-block;
-            padding: 0.55rem 0.85rem;
+            padding: 0.5rem 0.85rem;
             border: 1px solid var(--accent);
             border-radius: 6px;
             color: var(--accent);
             text-decoration: none;
+            font-size: 0.93rem;
             font-weight: 500;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
@@ -124,6 +226,7 @@
 
         .back-link {
             display: inline-block;
+            margin-top: 2rem;
             font-size: 0.95rem;
             font-weight: 500;
             color: var(--accent);
@@ -135,6 +238,10 @@
         }
 
         @media (max-width: 480px) {
+            .container {
+                padding: 1.75rem 1.25rem;
+            }
+
             .corner-logo {
                 width: 44px;
                 height: 44px;
@@ -153,29 +260,63 @@
             <img src="Infinity.png" alt="Infinity Logo" class="corner-logo">
         </header>
 
-        <section>
+        <section aria-labelledby="handouts-heading">
+            <h2 id="handouts-heading" class="section-heading">Handouts</h2>
 
-             <div class="handout">
-                <h2> Analytic Number Theory Handout</h2>
-                <div class="download-links">
-                    <a href="handouts/analyticnthandout/analyticnthandout.tex" class="download-link" download> Download .tex template</a> 
-                    <a href="handouts/analyticnthandout/analyticnthandout.pdf" class="download-link" download> Download Pdf Version</a>
+            <div class="tier-group tier-s">
+                <div class="tier-header">
+                    <span class="tier-badge">S</span>
+                    <span class="tier-label">S-Tier</span>
+                </div>
+                <div class="handout">
+                    <h2>Analytic Number Theory Handout</h2>
+                    <div class="download-links">
+                        <a href="handouts/analyticnthandout/analyticnthandout.tex" class="download-link" download>Download .tex template</a>
+                        <a href="handouts/analyticnthandout/analyticnthandout.pdf" class="download-link" download>Download Pdf Version</a>
+                    </div>
                 </div>
             </div>
-            <div class="handout">
-                <h2> Generating Functions</h2>
-                <div class="download-links">
-                    <a href="handouts/Generating-Functions/genfunc.tex" class="download-link" download> Download .tex template </a>'
-                    <a href="handouts/Generating-Functions/genfunc.pdf" class="download-link" download> Download Pdf Version </a>
+
+            <div class="tier-group tier-a">
+                <div class="tier-header">
+                    <span class="tier-badge">A</span>
+                    <span class="tier-label">A-Tier</span>
+                </div>
+                <div class="handout">
+                    <h2>Generating Functions</h2>
+                    <div class="download-links">
+                        <a href="handouts/Generating-Functions/genfunc.tex" class="download-link" download>Download .tex template</a>
+                        <a href="handouts/Generating-Functions/genfunc.pdf" class="download-link" download>Download Pdf Version</a>
+                    </div>
                 </div>
             </div>
-             <div class="handout">
-                <h2> Quadratic Residues Handout </h2>
-                <div class="download-links">
-                    <a href="handouts/quadratic_residues/quadratic_residues.tex" class="download-link" download> Download .tex template</a> 
-                    <a href="handouts/quadratic_residues/quadratic_residues.pdf" class="download-link" download> Download Pdf Version</a>
+
+            <div class="tier-group tier-b">
+                <div class="tier-header">
+                    <span class="tier-badge">B</span>
+                    <span class="tier-label">B-Tier</span>
+                </div>
+                <div class="handout">
+                    <h2>Quadratic Residues Handout</h2>
+                    <div class="download-links">
+                        <a href="handouts/quadratic_residues/quadratic_residues.tex" class="download-link" download>Download .tex template</a>
+                        <a href="handouts/quadratic_residues/quadratic_residues.pdf" class="download-link" download>Download Pdf Version</a>
+                    </div>
                 </div>
             </div>
+
+            <div class="tier-group tier-c">
+                <div class="tier-header">
+                    <span class="tier-badge">C</span>
+                    <span class="tier-label">C-Tier</span>
+                </div>
+                <p class="tier-empty">No handouts in C-tier yet.</p>
+            </div>
+        </section>
+
+        <section class="problemsets-section" aria-labelledby="problemsets-heading">
+            <h2 id="problemsets-heading" class="section-heading">Problemsets</h2>
+
             <div class="handout">
                 <h2>Complex Bashing Problemset</h2>
                 <div class="download-links">
@@ -183,17 +324,17 @@
                     <a href="handouts/complex_bash_pset/complex_bash_pset.pdf" class="download-link" download>Download Pdf version</a>
                 </div>
             </div>
+
             <div class="handout">
-                <h2> Bary Bashing Problemset</h2>
+                <h2>Bary Bashing Problemset</h2>
                 <div class="download-links">
-                    <a href="handouts/bary_bash_pset/bary_bash_pset.tex" class="download-link" download> Download .tex template</a>
-                    <a href="handouts/bary_bash_pset/bary_bash_pset.pdf" class="download-link" download> Download Pdf Version</a>
+                    <a href="handouts/bary_bash_pset/bary_bash_pset.tex" class="download-link" download>Download .tex template</a>
+                    <a href="handouts/bary_bash_pset/bary_bash_pset.pdf" class="download-link" download>Download Pdf Version</a>
                 </div>
             </div>
-           
-
-            <a href="index.html" class="back-link">&larr; Back to Home</a>
         </section>
+
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
     </main>
 
 </body>
